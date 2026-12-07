@@ -591,7 +591,7 @@ body.plain-top main{padding-top:110px}
 .qtabs{display:flex;gap:8px;width:max-content;max-width:100%;margin:26px auto 0;padding:6px;background:#fff;border-radius:20px;overflow-x:auto;scrollbar-width:none}
 .qtabs::-webkit-scrollbar{display:none}
 .qtabs button{flex:0 0 auto;min-height:48px;padding:0 22px;border:0;border-radius:15px;background:#F4F2F6;color:#323232;font:600 14px var(--font);text-transform:uppercase;cursor:pointer;transition:background-color .2s,color .2s}
-.qtabs button.is-on{background:var(--yellow);color:#fff}
+.qtabs button.is-on{background:var(--yellow);color:var(--ink)}
 @media (hover:hover){.qtabs button:not(.is-on):hover{background:#e9e4f0}}
 .qtabs button:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
 @media (max-width:560px){.qtabs{width:calc(100% - 40px);margin-left:20px;margin-right:20px}.qtabs button{flex:1 1 0;padding:0 10px;font-size:12px;min-height:52px;white-space:normal;line-height:1.15}}
@@ -1026,3 +1026,7 @@ h1,h2,h3,.h1like{text-wrap:balance}
 }
 /* Мало карточек (2–3) — растягиваем на всю ширину, чтобы ряд не висел слева с пустотой справа */
 @media (min-width:641px){.tbq .qgrid:not(:has(.qc:nth-child(4))){grid-template-columns:repeat(auto-fit,minmax(0,1fr))}}
+/* открытое меню или окно заявки — страница под ним не прокручивается */
+html.is-locked,html.is-locked body{overflow:hidden}
+/* поля 16px на телефоне: iOS не увеличивает страницу при вводе */
+@media (max-width:640px){.form input,.form textarea,.form select{font-size:16px}}
