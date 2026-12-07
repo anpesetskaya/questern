@@ -72,10 +72,10 @@ main{position:relative;z-index:0}
 .intro{position:fixed;inset:0;z-index:300;transition:opacity .35s ease}
 .intro.is-out{opacity:0}
 .i7{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ilogo{position:absolute;z-index:3;opacity:0}
+.ilogo{position:absolute;z-index:3;opacity:0;will-change:transform,opacity}
 .ilogo .qsvg{display:block;width:100%;height:100%;overflow:visible}
 .ilogo .qray,.ilogo .qbeam{display:none}
-.idust{position:absolute;left:0;top:0;border-radius:50%;background:#FFE7A8;box-shadow:0 0 6px #F9AF15;opacity:0;pointer-events:none;z-index:2}
+.idust{position:absolute;left:0;top:0;border-radius:50%;background:#FFE7A8;box-shadow:0 0 6px #F9AF15;will-change:transform,opacity;opacity:0;pointer-events:none;z-index:2}
 .intro__skip{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:4;min-height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:transparent;color:#fff;font:500 13px var(--font);cursor:pointer;opacity:.75;animation:skipIn 4s both}
 @media (hover:hover){.intro__skip:hover{opacity:1}}
 @keyframes skipIn{0%,10%{opacity:0}18%,60%{opacity:.75}75%,100%{opacity:0}}
@@ -702,6 +702,9 @@ form .consent+button,form .consent+.btn{margin-top:4px}
 .form label.consent{position:static;width:auto;height:auto;overflow:visible;clip:auto}
 
 .form .consent input,.consent input[type=checkbox]{width:20px!important;height:20px!important;min-height:0!important;padding:0!important;margin:1px 0 0!important;border-radius:4px;flex:none;box-shadow:none}
+
+/* пока идёт интро, фон под тёмным оверлеем не анимируем — Safari и так на пределе */
+html.intro-on main *,html.intro-on .hdr *{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -1133,27 +1136,37 @@ form .consent+button,form .consent+.btn{margin-top:4px}
     var W=innerWidth,H=innerHeight,r=hl.getBoundingClientRect(),k=r.width/1024,O={x:r.left+176*k,y:r.top+207*k},big=Math.hypot(W,H)*1.5,rest=Math.atan2(581,434);
     var lg=document.getElementById('ilogo').style;lg.left=r.left+'px';lg.top=r.top+'px';lg.width=r.width+'px';lg.height=r.height+'px';
     var bl=(4*k+2).toFixed(1);
-    sv.setAttribute('viewBox','0 0 '+W+' '+H);
-    sv.innerHTML='<defs><filter id="f7" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="'+bl+'"/></filter>'+
-      '<mask id="m7" maskUnits="userSpaceOnUse" x="0" y="0" width="'+W+'" height="'+H+'"><rect width="'+W+'" height="'+H+'" fill="#fff"/><polygon id="h7" fill="#000" filter="url(#f7)"/>'+
-      /* собственный луч логотипа под оверлеем остаётся закрытым, чтобы два луча не накладывались */
-      '<path d="M166.60 242.76C165.66 242.37 165.00 241.28 165.00 240.08C165.00 239.47 164.78 238.54 164.50 238.00C164.22 237.46 164.00 236.79 164.00 236.50C164.00 236.22 163.55 235.09 163.00 234.00C162.45 232.91 162.00 231.78 162.00 231.50C162.00 231.21 161.78 230.54 161.50 230.00C161.22 229.46 161.00 228.79 161.00 228.50C161.00 228.21 160.78 227.54 160.50 227.00C160.22 226.46 160.00 225.79 160.00 225.50C160.00 225.21 159.78 224.54 159.50 224.00C159.22 223.46 159.00 222.79 159.00 222.50C159.00 222.21 158.78 221.54 158.50 221.00C157.45 218.94 158.00 217.05 159.96 215.99C160.46 215.72 161.44 215.10 162.12 214.63C163.57 213.62 165.25 212.48 166.50 211.66C169.53 209.67 170.93 208.72 172.88 207.37C173.56 206.90 174.52 206.29 175.01 206.02C175.50 205.76 176.46 205.04 177.14 204.43C177.82 203.82 179.17 202.92 180.13 202.43C181.10 201.95 182.45 201.05 183.13 200.43C183.82 199.82 185.17 198.92 186.13 198.43C187.10 197.95 188.50 197.00 189.24 196.34C190.52 195.19 190.66 195.12 192.00 195.12C193.34 195.12 193.49 195.19 194.75 196.33C195.49 196.99 196.44 197.71 196.86 197.93C197.28 198.15 198.18 198.82 198.86 199.43C199.54 200.04 200.50 200.76 200.99 201.02C202.26 201.71 204.16 203.05 205.76 204.38C206.52 205.01 207.55 205.78 208.06 206.08C210.08 207.29 211.35 208.18 212.71 209.34C213.49 210.00 214.46 210.72 214.87 210.94C215.28 211.15 216.18 211.82 216.87 212.43C217.56 213.03 218.54 213.77 219.05 214.08C221.05 215.27 222.35 216.18 223.71 217.34C224.49 218.00 225.46 218.72 225.88 218.94C226.29 219.15 227.18 219.82 227.86 220.43C228.54 221.04 229.44 221.71 229.86 221.93C230.28 222.14 231.02 222.63 231.50 223.00C231.98 223.37 232.71 223.87 233.12 224.09C234.29 224.73 236.24 226.12 237.76 227.38C238.52 228.01 239.55 228.78 240.06 229.08C242.08 230.29 243.35 231.18 244.71 232.34C245.49 233.00 246.46 233.72 246.88 233.94C247.29 234.15 248.18 234.82 248.86 235.43C249.54 236.04 250.50 236.76 250.99 237.02C251.91 237.53 253.88 238.84 255.06 239.76C255.96 240.45 255.97 241.45 255.10 242.27L254.46 242.88L210.79 242.92C186.78 242.95 166.89 242.87 166.60 242.76Z" transform="translate('+r.left+' '+r.top+') scale('+k+')" fill="#fff" stroke="#fff" stroke-width="10"/></mask>'+
-      '<radialGradient id="g7" gradientUnits="userSpaceOnUse" cx="'+O.x+'" cy="'+O.y+'" r="'+Math.max(W,H)+'"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".75"/><stop offset=".35" stop-color="#F9AF15" stop-opacity=".25"/><stop offset="1" stop-color="#F9AF15" stop-opacity="0"/></radialGradient></defs>'+
-      '<rect width="'+W+'" height="'+H+'" fill="#2F2E2E" mask="url(#m7)"/><polygon id="w7" fill="url(#g7)" filter="url(#f7)" style="mix-blend-mode:screen"/>';
-    var hole=document.getElementById('h7'),warm=document.getElementById('w7'),logo=document.getElementById('ilogo');
+    /* Canvas вместо SVG-маски с размытием: Safari/Telegram пересчитывали фильтр по всему экрану каждый кадр и дёргались.
+       Рисуем в уменьшенном буфере — масштабирование само даёт мягкий край луча, кадр стоит копейки. */
+    var Q=Math.min(.35,420/Math.max(W,H)),cw=Math.ceil(W*Q),ch=Math.ceil(H*Q);
+    sv.style.display='none';
+    function mk(blend){var c=document.createElement('canvas');c.className='i7';c.width=cw;c.height=ch;c.style.imageRendering='auto';if(blend)c.style.mixBlendMode='screen';c.style.transform='translateZ(0)';intro.insertBefore(c,sv);return c}
+    var dc=mk(false),dx=dc.getContext('2d'),wx=dx;
+    var beam=new Path2D('M166.60 242.76C165.66 242.37 165.00 241.28 165.00 240.08C165.00 239.47 164.78 238.54 164.50 238.00C164.22 237.46 164.00 236.79 164.00 236.50C164.00 236.22 163.55 235.09 163.00 234.00C162.45 232.91 162.00 231.78 162.00 231.50C162.00 231.21 161.78 230.54 161.50 230.00C161.22 229.46 161.00 228.79 161.00 228.50C161.00 228.21 160.78 227.54 160.50 227.00C160.22 226.46 160.00 225.79 160.00 225.50C160.00 225.21 159.78 224.54 159.50 224.00C159.22 223.46 159.00 222.79 159.00 222.50C159.00 222.21 158.78 221.54 158.50 221.00C157.45 218.94 158.00 217.05 159.96 215.99C160.46 215.72 161.44 215.10 162.12 214.63C163.57 213.62 165.25 212.48 166.50 211.66C169.53 209.67 170.93 208.72 172.88 207.37C173.56 206.90 174.52 206.29 175.01 206.02C175.50 205.76 176.46 205.04 177.14 204.43C177.82 203.82 179.17 202.92 180.13 202.43C181.10 201.95 182.45 201.05 183.13 200.43C183.82 199.82 185.17 198.92 186.13 198.43C187.10 197.95 188.50 197.00 189.24 196.34C190.52 195.19 190.66 195.12 192.00 195.12C193.34 195.12 193.49 195.19 194.75 196.33C195.49 196.99 196.44 197.71 196.86 197.93C197.28 198.15 198.18 198.82 198.86 199.43C199.54 200.04 200.50 200.76 200.99 201.02C202.26 201.71 204.16 203.05 205.76 204.38C206.52 205.01 207.55 205.78 208.06 206.08C210.08 207.29 211.35 208.18 212.71 209.34C213.49 210.00 214.46 210.72 214.87 210.94C215.28 211.15 216.18 211.82 216.87 212.43C217.56 213.03 218.54 213.77 219.05 214.08C221.05 215.27 222.35 216.18 223.71 217.34C224.49 218.00 225.46 218.72 225.88 218.94C226.29 219.15 227.18 219.82 227.86 220.43C228.54 221.04 229.44 221.71 229.86 221.93C230.28 222.14 231.02 222.63 231.50 223.00C231.98 223.37 232.71 223.87 233.12 224.09C234.29 224.73 236.24 226.12 237.76 227.38C238.52 228.01 239.55 228.78 240.06 229.08C242.08 230.29 243.35 231.18 244.71 232.34C245.49 233.00 246.46 233.72 246.88 233.94C247.29 234.15 248.18 234.82 248.86 235.43C249.54 236.04 250.50 236.76 250.99 237.02C251.91 237.53 253.88 238.84 255.06 239.76C255.96 240.45 255.97 241.45 255.10 242.27L254.46 242.88L210.79 242.92C186.78 242.95 166.89 242.87 166.60 242.76Z');
+    function poly(ctx,pts){ctx.beginPath();for(var i=0;i<pts.length;i++){var q=pts[i];i?ctx.lineTo(q[0]*Q,q[1]*Q):ctx.moveTo(q[0]*Q,q[1]*Q)}ctx.closePath()}
+    var logo=document.getElementById('ilogo');
+    /* заплатка над собственным лучом логотипа и градиент — рисуются один раз */
+    var bp=document.createElement('canvas');bp.width=cw;bp.height=ch;var bx=bp.getContext('2d');bx.translate(r.left*Q,r.top*Q);bx.scale(k*Q,k*Q);bx.fillStyle=bx.strokeStyle='#2F2E2E';bx.lineWidth=10;bx.fill(beam);bx.stroke(beam);
+    var grd=wx.createRadialGradient(O.x*Q,O.y*Q,0,O.x*Q,O.y*Q,Math.max(W,H)*Q);grd.addColorStop(0,'rgba(255,231,168,.75)');grd.addColorStop(.35,'rgba(249,175,21,.25)');grd.addColorStop(1,'rgba(249,175,21,0)');
+    var lastKey='';
+    function draw(pts,holeOn,wOp,key,pa){if(key===lastKey)return;lastKey=key;
+      dx.globalCompositeOperation='copy';dx.fillStyle='#2F2E2E';dx.fillRect(0,0,cw,ch);dx.globalCompositeOperation='source-over';
+      if(holeOn){dx.globalCompositeOperation='destination-out';dx.shadowColor='#000';dx.shadowBlur=Math.max(3,(4*k+2)*Q*2.2);poly(dx,pts);dx.fill();dx.shadowBlur=0;dx.shadowColor='transparent';dx.globalCompositeOperation='source-over'}
+      if(wOp>.01){wx.globalAlpha=wOp*.42;wx.shadowColor='rgba(249,175,21,.4)';wx.shadowBlur=Math.max(3,(4*k+2)*Q*2.2);wx.fillStyle=grd;poly(wx,pts);wx.fill();wx.globalAlpha=1;wx.shadowBlur=0}
+      if(holeOn&&pa>.01){dx.globalAlpha=pa;dx.drawImage(bp,0,0);dx.globalAlpha=1}}
     function clamp(v,a,b){return Math.max(a,Math.min(b,v))}function seg(t,a,b){return clamp((t-a)/(b-a),0,1)}
-    function cone(ang,half){if(half>=Math.PI*.98)return (O.x-big)+','+(O.y-big)+' '+(O.x+big)+','+(O.y-big)+' '+(O.x+big)+','+(O.y+big)+' '+(O.x-big)+','+(O.y+big);
-      var p=[O.x+','+O.y];for(var i=0;i<=12;i++){var a=ang-half+2*half*i/12;p.push((O.x+Math.cos(a)*big)+','+(O.y+Math.sin(a)*big))}return p.join(' ')}
+    function cone(ang,half){if(half>=Math.PI*.98)return [[O.x-big,O.y-big],[O.x+big,O.y-big],[O.x+big,O.y+big],[O.x-big,O.y+big]];
+      var p=[[O.x,O.y]];for(var i=0;i<=12;i++){var a=ang-half+2*half*i/12;p.push([O.x+Math.cos(a)*big,O.y+Math.sin(a)*big])}return p}
     var dots=[];for(var i=0;i<26;i++){var d=document.createElement('i'),z=1.5+Math.random()*3;d.className='idust';d.style.width=d.style.height=z+'px';intro.appendChild(d);
       dots.push({e:d,r:.15+Math.random()*.8,a:Math.random()-.5,sp:.2+Math.random()*.6,ph:Math.random()*6})}
     var t0=performance.now(),L=Math.min(W,H)*.9;
     (function f(now){if(!intro.parentNode)return;var t=(now-t0)/1000;
-      var e=1-Math.pow(1-seg(t,0,.5),3);logo.style.opacity=t<3.5?e:1-seg(t,3.5,3.75);logo.style.transform='translateY('+((1-e)*10*k)+'px)';
+      var e=1-Math.pow(1-seg(t,0,.5),3);logo.style.opacity=t<3.5?e:1-seg(t,3.5,3.75);logo.style.transform='translate3d(0,'+((1-e)*10*k).toFixed(2)+'px,0)';
       var on=t<.6?0:t<.7?1:t<.78?.25:t<.9?1:t<.95?.6:1;
       var sway=Math.sin(seg(t,.9,2.3)*Math.PI*2)*.12*(1-seg(t,2.1,2.4));
       var open=Math.pow(seg(t,2.3,3.4),2.2),half=.2+open*(Math.PI-.2),ang=rest+sway,pts=cone(ang,half);
-      hole.setAttribute('points',on>.5?pts:O.x+','+O.y);warm.setAttribute('points',pts);warm.style.opacity=on*(1-seg(t,3.1,3.8));
-      dots.forEach(function(d){var a=ang+d.a*half*1.6,rr=L*((d.r+t*d.sp*.15)%1);d.e.style.transform='translate('+(O.x+Math.cos(a)*rr)+'px,'+(O.y+Math.sin(a)*rr+Math.sin(t*2+d.ph)*6)+'px)';d.e.style.opacity=on*(1-open)*(.35+.5*Math.pow(Math.sin(t*3+d.ph),2))});
+      var wop=on*(1-seg(t,3.1,3.8));draw(pts,on>.5,wop,(on>.5?1:0)+'|'+ang.toFixed(3)+'|'+half.toFixed(3)+'|'+wop.toFixed(2),1-open);
+      dots.forEach(function(d){var a=ang+d.a*half*1.6,rr=L*((d.r+t*d.sp*.15)%1);d.e.style.transform='translate3d('+(O.x+Math.cos(a)*rr).toFixed(1)+'px,'+(O.y+Math.sin(a)*rr+Math.sin(t*2+d.ph)*6).toFixed(1)+'px,0)';d.e.style.opacity=on*(1-open)*(.35+.5*Math.pow(Math.sin(t*3+d.ph),2))});
       if(t<4)requestAnimationFrame(f)})(t0);
   }
   /* прямая полоса шапки должна кончаться ровно там же, где прямой край «наклейки» под логотипом */
@@ -1178,12 +1191,12 @@ form .consent+button,form .consent+.btn{margin-top:4px}
 
   var intro=document.getElementById('intro'),seen=location.hash==='#nointro';
 
-  function endIntro(){if(!intro.parentNode)return;intro.classList.add('is-out');setTimeout(function(){intro.remove()},360);try{sessionStorage.setItem('q_intro','1')}catch(e){}}
+  function endIntro(){root.classList.remove('intro-on');if(!intro.parentNode)return;intro.classList.add('is-out');setTimeout(function(){intro.remove()},360);try{sessionStorage.setItem('q_intro','1')}catch(e){}}
   /* заставка только если страница открыта в самом верху: при перезагрузке посреди страницы браузер
      возвращает прокрутку, и луч с логотипом оказывались поверх других блоков */
   var hlr=document.getElementById('heroLogo').getBoundingClientRect();
   if(reduce||seen||scrollY>40||location.hash||hlr.top<0||hlr.top>innerHeight*.5){intro.remove()}else{
-    playIntro();
+    root.classList.add('intro-on');playIntro();
     addEventListener('scroll',function sc(){if(scrollY>40){skip();removeEventListener('scroll',sc)}},{passive:true});var tmr=setTimeout(endIntro,3950);
     function skip(){clearTimeout(tmr);endIntro()}
     document.getElementById('introSkip').addEventListener('click',skip);
