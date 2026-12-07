@@ -1,0 +1,200 @@
+# Админка сайта Questern (Pages CMS: https://app.pagescms.org)
+# Здесь описано, что можно менять через форму. После сохранения сайт сам пересобирается за 1–2 минуты.
+
+media:
+  input: img/uploads
+  output: img/uploads
+
+content:
+  - name: quests
+    label: Квесты
+    type: collection
+    path: content/quests
+    format: json
+    filename: '{fields.slug}.json'
+    view:
+      primary: name
+      fields: [name, order, hidden]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - { name: name, label: Название, type: string, required: true, description: 'Как на карточке, например «Агент 007». В заголовках сайт сам сделает его заглавными.' }
+      - { name: slug, label: Адрес страницы, type: string, required: true, description: 'Только латиница и дефисы, например agent007. Не меняйте у существующих квестов — сломаются ссылки.' }
+      - { name: order, label: Порядок в каталоге, type: number, description: '1 — первый' }
+      - { name: hidden, label: Скрыть с сайта, type: boolean }
+      - name: card
+        label: Карточка в каталоге
+        type: object
+        fields:
+          - { name: image, label: Фото, type: image }
+          - { name: position, label: Фокус фото, type: string, description: 'Необязательно. Например «50% 20%» — какая часть фото видна при обрезке' }
+          - { name: text, label: Короткое описание, type: text }
+          - { name: tags, label: Ярлыки, type: string, list: true }
+          - name: genre
+            label: Жанр (для фильтра)
+            type: select
+            options: { values: [Экшен, Страшный, Квест-сюрприз] }
+          - name: audience
+            label: Для кого (для фильтра)
+            type: select
+            options:
+              multiple: true
+              values:
+                - { value: all, label: Детям от 10 лет }
+                - { value: adult, label: Для взрослых }
+                - { value: corp, label: На корпоратив }
+          - name: place
+            label: Где (для фильтра)
+            type: select
+            options:
+              values:
+                - { value: out, label: На улице }
+                - { value: in, label: В помещении }
+      - name: cover
+        label: Обложка
+        type: object
+        fields:
+          - { name: image, label: Фото, type: image }
+          - { name: position, label: Фокус фото, type: string }
+          - { name: text, label: Текст под заголовком, type: text, description: 'Перенос строки — новая строка. **так** — жирный.' }
+          - name: tags
+            label: Ярлыки
+            type: object
+            list: true
+            fields:
+              - { name: text, label: Текст, type: string }
+              - name: color
+                label: Цвет
+                type: select
+                options: { values: [{ value: magenta, label: Малиновый }, { value: purple, label: Фиолетовый }] }
+      - name: story
+        label: Сюжет
+        type: object
+        fields:
+          - { name: text, label: Текст сюжета, type: text }
+          - { name: photo, label: Фото, type: image }
+          - { name: position, label: Фокус фото, type: string }
+          - name: tasks
+            label: Игрокам предстоит
+            type: object
+            list: true
+            fields:
+              - { name: action, label: Что сделать, type: string, description: 'Например «Попытать удачу»' }
+              - { name: detail, label: Где / как, type: string, description: 'Например «в казино Рояль»' }
+      - name: facts
+        label: Коротко о квесте
+        type: object
+        fields:
+          - { name: for_whom, label: Для кого, type: text }
+          - { name: people, label: Сколько человек, type: text }
+          - { name: duration, label: Сколько длится, type: text }
+          - { name: place, label: Где провести, type: text }
+      - { name: gallery_title, label: Заголовок галереи, type: string }
+      - name: gallery
+        label: Фотографии
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Фото, type: image }
+          - { name: position, label: Фокус фото, type: string }
+      - { name: price_subtitle, label: Текст под «Сколько стоит», type: text }
+      - name: tabs
+        label: Цены (вкладки)
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Название вкладки, type: string, description: 'Например «Для взрослых»' }
+          - { name: duration, label: Длительность, type: string }
+          - { name: place, label: Где, type: string }
+          - { name: price, label: Цена, type: string }
+          - { name: age, label: Возраст, type: string }
+          - { name: includes, label: Что входит в стоимость, type: string, list: true }
+      - { name: seo_title, label: Заголовок для поисковиков, type: string }
+      - { name: seo_description, label: Описание для поисковиков, type: text }
+
+  - name: cases
+    label: Кейсы (портфолио)
+    type: file
+    path: content/cases.json
+    fields:
+      - name: items
+        label: Кейсы
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Название, type: string, required: true }
+          - { name: year, label: Год, type: number, required: true }
+          - { name: hidden, label: Скрыть, type: boolean }
+          - { name: client, label: Клиент, type: string }
+          - { name: date, label: Дата, type: string }
+          - { name: players, label: Количество игроков, type: string }
+          - { name: place, label: Место проведения, type: string }
+          - { name: text, label: Текст, type: text, description: 'Пустая строка — новый абзац. Строки, начинающиеся с «- », станут списком.' }
+          - name: photos
+            label: Фото
+            type: object
+            list: true
+            fields:
+              - { name: image, label: Фото, type: image }
+              - { name: position, label: Фокус фото, type: string }
+
+  - name: reviews
+    label: Отзывы
+    type: file
+    path: content/reviews.json
+    fields:
+      - name: items
+        label: Отзывы
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Скриншот или обложка видео, type: image, required: true }
+          - { name: quest, label: Квест, type: string, description: 'Название без кавычек' }
+          - { name: video, label: Ссылка на видео, type: string, description: 'Если отзыв — видео. Иначе оставьте пустым' }
+
+  - name: team
+    label: Команда
+    type: file
+    path: content/team.json
+    fields:
+      - name: items
+        label: Люди
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Имя, type: string }
+          - { name: role, label: Роль, type: string }
+          - { name: photo, label: Фото, type: image }
+          - { name: position, label: Фокус фото, type: string }
+          - { name: hidden, label: Скрыть, type: boolean }
+
+  - name: faq
+    label: Вопросы и ответы
+    type: file
+    path: content/faq.json
+    fields:
+      - name: items
+        label: Вопросы
+        type: object
+        list: true
+        fields:
+          - { name: question, label: Вопрос, type: string }
+          - { name: answer, label: Ответ, type: text, description: 'Пустая строка — новый абзац. «- » — список. [текст](ссылка) — ссылка.' }
+
+  - name: site
+    label: Контакты и реквизиты
+    type: file
+    path: content/site.json
+    fields:
+      - { name: phone, label: Телефон, type: string }
+      - { name: email, label: E-mail, type: string }
+      - { name: telegram, label: Telegram (ссылка), type: string }
+      - { name: whatsapp, label: WhatsApp (ссылка), type: string }
+      - { name: vk, label: ВКонтакте, type: string }
+      - { name: instagram, label: Instagram, type: string }
+      - { name: youtube, label: YouTube, type: string }
+      - { name: address, label: Адрес, type: string }
+      - { name: company, label: ИП, type: string }
+      - { name: ogrnip, label: ОГРНИП, type: string }
+      - { name: lead_url, label: Адрес приёма заявок, type: string, description: 'Ссылка на обработчик заявок (Telegram-бот). Пусто — формы работают в режиме превью.' }
