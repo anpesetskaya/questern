@@ -192,7 +192,7 @@
     f.addEventListener('submit',function(e){
       e.preventDefault();var name=f.elements.name.value.trim(),phone=f.elements.phone.value.replace(/\D/g,'');ok.hidden=false;
       if(!name){ok.textContent='Укажите, как к вам обращаться.';f.elements.name.focus();return}
-      if(phone.length<10){ok.textContent='Проверьте номер телефона: нужно 10–11 цифр.';f.elements.phone.focus();return}
+      if(phone.length<10){ok.textContent='Проверьте номер телефона: нужно 10–11 цифр.';f.elements.phone.focus();return}if(f.elements.consent&&!f.elements.consent.checked){ok.textContent='Отметьте согласие на обработку персональных данных — без него мы не можем принять заявку.';f.elements.consent.focus();return}
       ok.textContent='Это превью: заявка не отправлена. На сайте здесь будет отправка в Telegram или на почту.';
     });
   });
