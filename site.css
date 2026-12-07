@@ -968,3 +968,33 @@ form .consent+button,form .consent+.btn{margin-top:4px}
 .form label.consent{position:static;width:auto;height:auto;overflow:visible;clip:auto}
 
 .form .consent input,.consent input[type=checkbox]{width:20px!important;height:20px!important;min-height:0!important;padding:0!important;margin:1px 0 0!important;border-radius:4px;flex:none;box-shadow:none}
+/* SEO-блок на внутренних страницах — как на главной */
+.seo--sub{position:relative;padding-block:calc(var(--sp-sec) / 2)}
+.seo--sub .wrap{width:var(--tcol,1160px);max-width:calc(100% - 40px);margin:0 auto}
+.seo--sub .h2{text-align:left;font-size:var(--fs-h2);line-height:var(--lh-h2,1.1);margin:0 0 var(--gap-h)}
+.seo--sub .seo__cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px;font-size:var(--fs-small,13px);line-height:1.55;color:var(--ink-soft,#575457)}
+.seo--sub .seo__cols>div{display:flex;flex-direction:column;gap:12px;min-width:0}
+.seo--sub .seo__cols>div>:first-child{margin-top:0}
+.seo--sub h3{margin:12px 0 0;font-size:var(--fs-h3);line-height:1.2;font-weight:800;text-transform:uppercase;color:var(--ink,#313030)}
+.seo--sub h4{margin:0;font-size:13.5px;color:var(--ink,#313030)}
+.seo--sub ul,.seo--sub ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.seo--sub strong{color:var(--ink,#313030)}
+.seo--sub .accent{color:var(--magenta,#B33359);font-weight:700}
+.seo--sub .cta{font-weight:700;color:var(--ink,#313030);font-size:15px}
+@media (max-width:767px){.seo--sub .seo__cols{grid-template-columns:1fr;gap:12px}}
+.cx__orbit.orbit{position:relative}.cx__orbit.orbit>svg{position:absolute;inset:0;width:100%;height:100%}
+/* фото квестов: в колонке сайта, последний ряд без «сирот» */
+@media (min-width:768px){.tb979 .wrap{width:var(--tcol,1160px)!important;max-width:calc(100% - 40px)!important}
+.gal.gal--fill::after{display:none}
+.gal .gal__i.is-last{flex-grow:1!important;aspect-ratio:auto!important;height:var(--rowh)!important}}
+/* «Сколько стоит»: всё по левому краю колонки, вкладки тоже */
+.tbprice .sub{margin-left:0!important;margin-right:0!important;text-align:left!important;max-width:720px}
+.tbprice h2,.tbprice h2 strong{text-align:left}
+.tbtabs .qtabs{margin-left:max(20px,calc((100% - var(--tcol,1160px)) / 2))!important;margin-right:auto!important}
+.case__list{margin:.4em 0 .8em;padding-left:1.2em}.case__list li{margin:.15em 0}
+/* статья в блоге: читаемая колонка, фото не во весь экран */
+@media (min-width:900px){
+body:has(.tb255) .tb3 .wrap,body:has(.tb255) .tb106 .wrap,body:has(.tb255) .tb278 .wrap,body:has(.tb255) .tb255 .wrap{max-width:800px!important}
+body:has(.tb255) .tb3 img{max-height:640px;width:100%;object-fit:cover;border-radius:16px}
+body:has(.tb255) .tb106,body:has(.tb255) .tb106 p{font-size:var(--fs-lead,17px);line-height:1.6}
+}

@@ -688,7 +688,7 @@ main h2+.sub,main .h2+.sub,.ph1+.sub,main h2+p.sub{margin-top:calc(var(--gap-h) 
 .cats.mflow .card--color .gbtn{justify-content:center;padding:0 12px 0 52px;overflow:hidden}
 .cats.mflow .card--color .gbtn .gbtn__txt{padding:0!important;overflow:hidden;text-overflow:clip}
 @media (max-width:1100px){.cats.mflow .card--color .gbtn{font-size:14px!important;padding:0 10px!important}.cats.mflow .card--color .gbtn .gbtn__arr{display:none}}
-@media (max-width:1100px){.cats.mflow .card--color p{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}}
+@media (min-width:768px) and (max-width:1100px){.cats.mflow .card--color p{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}}
 
 /* согласие на обработку ПД: отдельный чекбокс, по умолчанию не отмечен */
 .consent{display:flex;align-items:flex-start;gap:10px;margin:4px 0 2px;font-size:13px;line-height:1.45;color:inherit;opacity:.9;cursor:pointer;text-align:left;grid-column:1/-1}
@@ -705,6 +705,12 @@ form .consent+button,form .consent+.btn{margin-top:4px}
 
 /* пока идёт интро, фон под тёмным оверлеем не анимируем — Safari и так на пределе */
 html.intro-on main *,html.intro-on .hdr *{animation-play-state:paused!important}
+
+/* слоган на планшете/телефоне: орбиты нет — блок по высоте текста */
+@media (max-width:959px){
+.zb.slogan{height:auto!important;min-height:0!important;padding:calc(var(--sp-sec) / 2) 0!important}
+.zb.slogan>p{position:relative!important;left:auto!important;top:auto!important;width:var(--col,calc(100% - 40px))!important;max-width:calc(100% - 40px);height:auto!important;margin:0 auto!important}
+}
 </style>
 </head>
 <body>
@@ -958,7 +964,7 @@ html.intro-on main *,html.intro-on .hdr *{animation-play-state:paused!important}
           <h3>Для каких событий подходят выездные квесты?</h3>
           <h4>Для корпоративных мероприятий и частных праздников</h4>
           <ul>
-            <li>Выездной квест на корпоратив для компании в Москве — это возможность сплотить коллектив, развить командный дух, поздравить коллег с 8 Марта или 23 Февраля и просто весело провести время.</li>
+            <li>Выездной квест на корпоратив для компании в Москве — это возможность сплотить коллектив, развить командный дух, поздравить коллег с 8 Марта или 23 февраля и просто весело провести время.</li>
             <li>Если вы ищете идеи для корпоратива или семейного праздника, квест-игра с уникальной концепцией станет лучшим выбором.</li>
             <li>Выездной квест на день рождения, разработанный специально для вас, поможет оригинально поздравить именинника или устроить запоминающееся торжество.</li>
           </ul>
@@ -997,8 +1003,8 @@ html.intro-on main *,html.intro-on .hdr *{animation-play-state:paused!important}
   </section>
 
   <!-- Слоган -->
-  <section class="zb slogan" data-h="210,190,120,140,140" data-up="ggggg" data-fit aria-label="Если квест, то Questern">
-    <p data-reveal data-z="24,120,568,240,80|23,90,517,,70|20,40,321,,40|13,40,320,,40|15,10,300,,40">Если квест,<br>то<br class="br-d"> <em>Questern</em></p>
+  <section class="zb slogan" data-h="210,190,120,140,95" data-up="ggggg" data-fit aria-label="Если квест, то Questern">
+    <p data-reveal data-z="147,120,568,160,80|94,90,517,,70|82,40,321,,40|80,40,320,,40|15,10,300,,40">Если квест,<br><span style="white-space:nowrap">то <em>Questern</em></span></p>
     <div class="orbit" aria-hidden="true" style="z-index:2" data-z="24,684,406,406|19,587,290,290|19,363,206,206|30,260,180,180|175,10,280,280"><svg class="spin" style="animation-duration:40s" viewBox="0 0 300 300"><circle cx="150.5" cy="150.5" r="142.5" fill="none" stroke="#313030" stroke-width="3" stroke-linecap="round" stroke-dasharray="16 16"/></svg><svg class="spin" style="animation-duration:30s" viewBox="0 0 300 300"><circle cx="212" cy="23" r="20" fill="#6A4897"/></svg><svg class="spin" style="animation-duration:15s" viewBox="0 0 300 300"><circle cx="212" cy="23" r="20" fill="#B33359"/></svg><svg class="spin" style="animation-duration:10s" viewBox="0 0 300 300"><circle cx="212" cy="23" r="20" fill="#F9AF15"/></svg></div>
   </section>
 </main>
@@ -1018,7 +1024,7 @@ html.intro-on main *,html.intro-on .hdr *{animation-play-state:paused!important}
         <a href="privatepolicy.html">Политика обработки персональных данных</a>
         <a href="consent.html">Согласие на обработку персональных данных</a>
         <span>Москва, ул. Новоданиловская, 8</span>
-        <span>ИП Кузнецова Е.&nbsp;В. · ОГРНИП 313774633900196</span>
+        <span>ИП Кузнецова Е.&nbsp;В. · ОГРНИП&nbsp;313774633900196</span>
       </div>
     </div>
     <div class="ftr__col">
@@ -1035,9 +1041,9 @@ html.intro-on main *,html.intro-on .hdr *{animation-play-state:paused!important}
     <ul>
       <li><a href="corporate-quests.html">Квесты и тимбилдинги на корпоратив</a></li>
       <li><a href="teenager-quests.html">Квесты для детей и подростков</a></li>
-      <li><a href="adult-corporate-quests.html">Квесты для взрослых на праздники</a></li>
+      <li><a href="adult-corporate-quests.html">Квесты для взрослых компаний</a></li>
       <li><a href="horror-quests.html">Страшные квесты</a></li>
-      <li><a href="interactive-quests.html">Квесты-сюрпризы</a></li>
+      <li><a href="interactive-quests.html">Квесты-интерактивы</a></li>
       <li><a href="city-quests.html">Квесты по городу</a></li>
     </ul>
   </div>
