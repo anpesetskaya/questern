@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Главная — вариант B «Подбор квеста»</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/favicon-180.png">
+<link rel="preload" href="fonts/montserrat-cyrillic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="home.css">
+</head>
+<body class="sub hx">
+<!--#header active="index"-->
+<main id="top">
+<section class="hxb-hero"><div class="hxb-hero__bg" aria-hidden="true"><img src="img/t/tild3238-3261-4834-b839-653031343863.webp" alt="" fetchpriority="high"></div>
+<div class="hx-wrap hxb-hero__in">
+<div>
+<p class="hx-eyebrow">Выездные квесты в Москве и области</p>
+<h1 class="hx-h1">Подберём квест<br>за&nbsp;10&nbsp;секунд</h1>
+<p class="hx-lead">Ответьте на три вопроса — покажем сценарии, которые подойдут именно вашей компании. Не нашлось — придумаем свой.</p>
+<div class="hxb-stats" style="margin-top:var(--s5)"><ul class="hx-stats">
+<li><b>14</b><span>лет на рынке</span></li>
+<li><b>&gt;1000</b><span>проведённых квестов</span></li>
+<li><b>1500</b><span>участников в одном квесте</span></li>
+</ul></div>
+</div>
+<form class="hxb-pick" id="pick" onsubmit="return false">
+<p class="hxb-pick__t">Какой квест нужен?</p>
+<fieldset class="hxb-q"><legend>Кто играет</legend><div class="hxb-chips"><button type="button" data-k="aud" data-v="corp" aria-pressed="false">Коллеги</button><button type="button" data-k="aud" data-v="all" aria-pressed="false">Дети и подростки</button><button type="button" data-k="aud" data-v="adult" aria-pressed="false">Взрослые друзья</button></div></fieldset>
+<fieldset class="hxb-q"><legend>Где</legend><div class="hxb-chips"><button type="button" data-k="place" data-v="out" aria-pressed="false">На улице</button><button type="button" data-k="place" data-v="in" aria-pressed="false">В помещении</button></div></fieldset>
+<fieldset class="hxb-q"><legend>Настроение</legend><div class="hxb-chips"><button type="button" data-k="genre" data-v="Экшен" aria-pressed="false">Драйв и экшен</button><button type="button" data-k="genre" data-v="Страшный" aria-pressed="false">Пострашнее</button><button type="button" data-k="genre" data-v="Квест-сюрприз" aria-pressed="false">Сюрприз</button></div></fieldset>
+<a class="hx-btn hx-btn--main" href="#res" id="pickGo">Показать квесты</a>
+<span class="hxb-pick__n" id="pickN" aria-live="polite">Подходит квестов: 8</span>
+</form>
+</div></section>
+<section class="hx-sec" id="res"><div class="hx-wrap">
+<div class="hxb-res__bar"><h2 class="hx-h2" id="resH">Все квесты</h2><button class="hxb-reset" type="button" id="pickReset" hidden>Сбросить подбор</button></div>
+<div class="qgrid" id="resGrid"><!--#quest-cards--><div class="hxb-empty" id="resEmpty" hidden>Под такой набор готового сценария нет — но мы создаём квесты на любой сюжет.<br><button class="hx-btn hx-btn--main" type="button" data-open-modal>Придумать свой квест</button></div></div>
+</div></section>
+<section class="hx-sec hx-paper"><div class="hx-wrap"><p class="hx-eyebrow">Как это работает</p><h2 class="hx-h2" data-reveal>От звонка до игры —<br>четыре шага</h2><ol class="hx-steps">
+<li data-reveal><h3 class="hx-h3">Заявка</h3><p>Оставляете телефон — перезваниваем и уточняем повод, дату и количество гостей.</p></li>
+<li data-reveal><h3 class="hx-h3">Подбор</h3><p>Предлагаем сюжеты под ваш повод, возраст гостей, площадку и бюджет.</p></li>
+<li data-reveal><h3 class="hx-h3">Подготовка</h3><p>Адаптируем сценарий, готовим реквизит и актёров, согласуем тайминг.</p></li>
+<li data-reveal><h3 class="hx-h3">Игра</h3><p>Приезжаем, проводим квест, вы просто отдыхаете вместе с гостями.</p></li>
+</ol></div></section>
+<section class="hx-sec--tight hx-dark hx-clients" aria-label="Нам доверяют"><div class="hx-wrap"><p class="hx-eyebrow">Нам доверяют</p></div>
+<!--#clients-->
+</section>
+<section class="hx-sec hx-paper"><div class="hx-wrap">
+<div class="hx-head"><h2 class="hx-h2" data-reveal>Что говорят<br>после игры</h2><a class="hx-link" href="{{vk}}" target="_blank" rel="noopener">Все отзывы во ВКонтакте</a></div>
+<!--#reviews-carousel-->
+</div></section>
+<section class="hx-sec faq hx-faq"><div class="hx-wrap"><h2 class="hx-h2" data-reveal>Частые вопросы</h2>
+<!--#faq-->
+</div></section>
+<section class="hx-sec" style="padding-top:0"><div class="hx-wrap"><div class="hx-cta" data-reveal>
+<div><h2 class="hx-h2">Не нашли подходящий? Сделаем под вас</h2><p>Расскажите про повод и гостей — предложим сюжет, площадку и тайминг. Это ни к чему не обязывает.</p></div>
+<div class="hx-cta__side"><button class="hx-btn hx-btn--main" type="button" data-open-modal>Оставить заявку</button>
+<div class="hx-cta__alt"><a href="{{telegram}}" target="_blank" rel="noopener">Telegram</a><a href="{{whatsapp}}" target="_blank" rel="noopener">WhatsApp</a><a href="{{phone_tel}}">{{phone}}</a></div></div>
+</div></div></section>
+</main><!--#footer--><!--#scripts-->
+<script>
+(function(){
+  var sel={}, cards=[].slice.call(document.querySelectorAll('#resGrid .qc')), n=document.getElementById('pickN'),
+      h=document.getElementById('resH'), rs=document.getElementById('pickReset'), em=document.getElementById('resEmpty');
+  function match(c){
+    if(sel.aud && (' '+c.dataset.aud+' ').indexOf(' '+sel.aud+' ')<0) return false;
+    if(sel.place && c.dataset.place!==sel.place) return false;
+    if(sel.genre && c.dataset.genre!==sel.genre) return false;
+    return true;
+  }
+  function plural(k){var a=k%10,b=k%100;return (a===1&&b!==11)?'квест':(a>=2&&a<=4&&(b<10||b>=20))?'квеста':'квестов'}
+  function apply(){
+    var k=0; cards.forEach(function(c){var ok=match(c);c.hidden=!ok;if(ok)k++});
+    var any=Object.keys(sel).some(function(x){return sel[x]});
+    n.textContent=k?('Подходит '+k+' '+plural(k)):'Готовых нет — сделаем под вас';
+    h.textContent=any?(k?('Вам подойдёт '+k+' '+plural(k)):'Сделаем квест под вас'):'Все квесты';
+    rs.hidden=!any; em.hidden=!!k;
+  }
+  document.querySelectorAll('.hxb-chips button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.dataset.k, on=b.getAttribute('aria-pressed')!=='true';
+      document.querySelectorAll('.hxb-chips button[data-k="'+k+'"]').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      if(on)b.setAttribute('aria-pressed','true'); sel[k]=on?b.dataset.v:''; apply();
+    });
+  });
+  rs.addEventListener('click',function(){sel={};document.querySelectorAll('.hxb-chips button').forEach(function(x){x.setAttribute('aria-pressed','false')});apply()});
+  apply();
+})();
+</script>
