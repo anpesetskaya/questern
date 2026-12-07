@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Questern — варианты заставки</title>
+<style>
+/*
+VOICE: студия показывает клиенту 5 вариантов заставки прямо на живом сайте
+IDEA: «примерочная» — настоящая главная, поверх неё проигрывается выбранная заставка
+PICTURE: сама главная страница во всё окно
+COLOUR and TYPE: фирменные #6A4897 / #B6345A / #F9AF15 / #2F2E2E, Montserrat
+LAYOUT: страница на весь экран, снизу плавающая панель выбора
+*/
+@font-face{font-family:"Montserrat";font-weight:700;src:url(fonts/montserrat-cyrillic-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:500;src:url(fonts/montserrat-cyrillic-500-normal.woff2) format("woff2")}
+:root{--p:#6A4897;--m:#B6345A;--y:#F9AF15;--ink:#2F2E2E;--bg:#1e1d1d}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#2f2e2e;overflow:hidden;font-family:Montserrat,system-ui,sans-serif}
+#site{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+#stage{position:fixed;inset:0;pointer-events:none;z-index:5}
+#stage.on{pointer-events:auto}
+.ov{position:absolute;inset:0}
+.logo{position:absolute;line-height:0}
+.logo svg{width:100%;height:auto;display:block;overflow:visible}
+.bar{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10;display:flex;gap:6px;align-items:center;padding:6px;border-radius:14px;background:rgba(20,19,19,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center;width:max-content}
+.bar::-webkit-scrollbar{display:none}
+.bar button{flex:0 0 auto;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:transparent;color:#fff;font:500 14px Montserrat,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.bar button b{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:rgba(255,255,255,.14);font-size:12px}
+.bar button[aria-pressed="true"]{background:var(--y);color:var(--ink)}
+.bar button[aria-pressed="true"] b{background:rgba(0,0,0,.12)}
+.bar button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.bar .again{background:rgba(255,255,255,.1)}
+.cap{position:fixed;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 66px);transform:translateX(-50%);z-index:10;color:#fff;font:500 13px Montserrat,sans-serif;background:rgba(20,19,19,.7);padding:8px 14px;border-radius:10px;text-align:center;max-width:calc(100vw - 20px);transition:opacity .3s}
+@media (max-width:640px){.bar button{padding:0 10px;font-size:13px}.bar button span{display:none}.bar button b{margin-right:0}}
+</style>
+</head>
+<body>
+<iframe id="site" src="index.html#nointro" title="Главная страница Questern"></iframe>
+<div id="stage" aria-hidden="true"></div>
+<p class="cap" id="cap" role="status"></p>
+<nav class="bar" aria-label="Варианты заставки">
+  <button type="button" data-v="1"><b>1</b><span>Прожектор</span></button>
+  <button type="button" data-v="2"><b>2</b><span>Наклейка</span></button>
+  <button type="button" data-v="3"><b>3</b><span>Орбита</span></button>
+  <button type="button" data-v="4"><b>4</b><span>Замочная скважина</span></button>
+  <button type="button" data-v="5"><b>5</b><span>Ленты</span></button>
+  <button type="button" data-v="6"><b>6</b><span>Луч читает надпись</span></button>
+  <button type="button" data-v="7"><b>7</b><span>Луч открывает сайт</span></button>
+  <button type="button" data-v="8"><b>8</b><span>Золотой контур</span></button>
+  <button type="button" class="again" id="again">↻ Ещё раз</button>
+</nav>
+<script>
+{
+const stage=document.getElementById('stage'),site=document.getElementById('site'),cap=document.getElementById('cap');
+const CAPS={
+ 1:'Прожектор: в темноте луч фонаря ищет логотип, останавливается на букве Q и заливает экран светом.',
+ 2:'Наклейка: логотип падает сверху и «прилипает» на место, от удара разлетаются фирменные шарики.',
+ 3:'Орбита: пунктирный круг с тремя шариками, как на странице контактов, стягивается в линзу Q, логотип прорисовывается контуром и заливается.',
+ 4:'Замочная скважина: сквозь светящуюся скважину видно сайт, камера «влетает» в неё.',
+ 5:'Ленты: фирменные диагональные полосы, как плашки «Почему Questern», проносятся по экрану и уносят логотип на место.',
+ 6:'Луч читает надпись: в темноте видна только тень логотипа, фонарик-Q включается и луч проходит по буквам, зажигая их одну за другой, потом свет раскрывает страницу.',
+ 7:'Луч открывает сайт: фонарик включается, в луче видна сама страница и летает пыль, луч покачивается и раскрывается веером на весь экран.',
+ 8:'Золотой контур: логотип прорисовывается золотой линией, заливается белым слева направо, по нему пробегает блик, фонарик вспыхивает, тёмный фон уезжает вверх.'
+};
+let SVG='',cur=(+location.hash.slice(2)||6),timers=[],anims=[];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+fetch('img/logo-hero.svg').then(r=>r.text()).then(t=>{SVG=t;ready()});
+site.addEventListener('load',ready);
+let loaded=0;function ready(){if(++loaded>=2)play(cur)}
+
+function geo(){
+  const d=site.contentDocument,el=d&&d.getElementById('heroLogo');
+  const r=el?el.getBoundingClientRect():{left:innerWidth*.1,top:innerHeight*.15,width:innerWidth*.8,height:innerWidth*.19};
+  const k=r.width/1024;
+  return {x:r.left,y:r.top,w:r.width,h:r.height,k,lx:r.left+205*k,ly:r.top+222*k,cx:r.left+r.width/2,cy:r.top+r.height/2};
+}
+function logoAt(g,parent){
+  const l=document.createElement('div');l.className='logo';l.innerHTML=SVG;
+  Object.assign(l.style,{left:g.x+'px',top:g.y+'px',width:g.w+'px'});
+  const ps=l.querySelectorAll('path');ps[0]&&ps[0].classList.add('beam');ps[1]&&ps[1].classList.add('stick');ps[2]&&ps[2].classList.add('body');
+  (parent||stage).appendChild(l);return l;
+}
+function el(tag,css,parent){const e=document.createElement(tag);Object.assign(e.style,css||{});(parent||stage).appendChild(e);return e}
+function A(e,k,o){const a=e.animate(k,o);anims.push(a);return a}
+function T(fn,ms){timers.push(setTimeout(fn,ms))}
+function clear(){timers.forEach(clearTimeout);timers=[];anims.forEach(a=>a.cancel());anims=[];stage.innerHTML='';stage.className=''}
+function finish(ms){T(()=>{stage.className='';stage.innerHTML=''},ms)}
+
+/* 1. Прожектор */
+function v1(g){
+  const W=innerWidth,H=innerHeight,ov=el('div',{position:'absolute',inset:'0',background:'#141313'});
+  const glow=el('div',{position:'absolute',inset:'0',pointerEvents:'none'});
+  const R=Math.max(90,g.h*.75),pts=[[-R,H*.85],[g.x+g.w*.85,g.cy],[g.x+g.w*.35,g.cy-g.h*.1],[g.lx,g.ly]];
+  const big=Math.hypot(W,H);
+  const dur=2600,t0=performance.now();
+  function frame(now){
+    let t=Math.max(0,(now-t0)/dur);if(t>1.25){ov.remove();glow.remove();return}
+    let x,y,r=R;
+    if(t<.75){const u=t/.75,seg=Math.min(2,Math.floor(u*3)),f=u*3-seg,e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;
+      x=pts[seg][0]+(pts[seg+1][0]-pts[seg][0])*e;y=pts[seg][1]+(pts[seg+1][1]-pts[seg][1])*e;r=R*(1+.08*Math.sin(u*20))}
+    else{x=g.lx;y=g.ly;const f=Math.min(1,(t-.75)/.5);const e=f*f*f;r=R+(big-R)*e}
+    const m=`radial-gradient(circle ${r}px at ${x}px ${y}px, transparent 0, transparent ${r*.82}px, #000 ${r}px)`;
+    ov.style.webkitMaskImage=ov.style.maskImage=m;
+    glow.style.background=`radial-gradient(circle ${r*1.05}px at ${x}px ${y}px, rgba(249,175,21,.28), rgba(249,175,21,.08) 70%, transparent 100%)`;
+    glow.style.opacity=t>.9?Math.max(0,1-(t-.9)*3):1;
+    raf=requestAnimationFrame(frame);
+  }
+  let raf=requestAnimationFrame(frame);
+  T(()=>cancelAnimationFrame(raf),4000);
+}
+/* 2. Наклейка */
+function v2(g){
+  const ov=el('div',{position:'absolute',inset:'0',background:'#2f2e2e'});
+  const l=logoAt(g);l.style.transformOrigin='50% 60%';
+  A(l,[{transform:'translateY(-60vh) scale(1.6) rotate(-14deg)',opacity:0},{offset:.55,transform:'translateY(0) scale(.94) rotate(3deg)',opacity:1},{offset:.72,transform:'scale(1.04) rotate(-1.5deg)'},{offset:.86,transform:'scale(.99) rotate(.5deg)'},{transform:'none',opacity:1}],{duration:1100,easing:'cubic-bezier(.3,1.2,.4,1)',fill:'both'});
+  T(()=>{
+    A(ov,[{transform:'translate(0,0)'},{transform:'translate(-6px,4px)'},{transform:'translate(5px,-3px)'},{transform:'translate(0,0)'}],{duration:220});
+    const C=['#6A4897','#B6345A','#F9AF15','#fff'];
+    for(let i=0;i<18;i++){const s=8+Math.random()*16,a=(i/18)*Math.PI*2+Math.random()*.3,d=g.w*(.35+Math.random()*.35);
+      const dot=el('div',{position:'absolute',left:(g.cx-s/2)+'px',top:(g.cy-s/2)+'px',width:s+'px',height:s+'px',borderRadius:'50%',background:C[i%4]});
+      A(dot,[{transform:'translate(0,0) scale(.3)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d*.6}px) scale(1)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*d*1.15}px,${Math.sin(a)*d*.7+40}px) scale(.6)`,opacity:0}],{duration:1000,easing:'cubic-bezier(.2,.8,.3,1)',fill:'both'})}
+  },600);
+  T(()=>{A(ov,[{opacity:1},{opacity:0}],{duration:600,fill:'both',easing:'ease'});A(l,[{opacity:1},{opacity:0}],{duration:300,delay:500,fill:'both'})},1500);
+  finish(2500);
+}
+/* 3. Орбита */
+function v3(g){
+  const W=innerWidth,H=innerHeight,ov=el('div',{position:'absolute',inset:'0',background:'#F4F2F6'});
+  const R=Math.min(W,H)*.28,ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg');svg.setAttribute('width',W);svg.setAttribute('height',H);svg.style.cssText='position:absolute;inset:0';
+  const ring=document.createElementNS(ns,'circle');ring.setAttribute('cx',W/2);ring.setAttribute('cy',H/2);ring.setAttribute('r',R);ring.setAttribute('fill','none');ring.setAttribute('stroke','#2F2E2E');ring.setAttribute('stroke-width','4');ring.setAttribute('stroke-dasharray','14 16');ring.setAttribute('stroke-linecap','round');
+  svg.appendChild(ring);ov.appendChild(svg);
+  const dots=['#6A4897','#B6345A','#F9AF15'].map((c,i)=>{const d=el('div',{position:'absolute',left:(W/2-14)+'px',top:(H/2-14)+'px',width:'28px',height:'28px',borderRadius:'50%',background:c},ov);return d});
+  const t0=performance.now();let raf;
+  (function f(now){const t=Math.max(0,(now-t0)/1000);const sp=t*t*2.2+t*1.2;const k=t<1.1?1:Math.max(0,1-(t-1.1)/.45);
+    const cx=W/2+(g.lx-W/2)*(1-k),cy=H/2+(g.ly-H/2)*(1-k),r=R*k;
+    ring.setAttribute('cx',cx);ring.setAttribute('cy',cy);ring.setAttribute('r',Math.max(0,r));ring.setAttribute('stroke-dashoffset',-t*60);
+    dots.forEach((d,i)=>{const a=sp+i*2.1;d.style.transform=`translate(${cx-W/2+Math.cos(a)*r}px,${cy-H/2+Math.sin(a)*r}px) scale(${.4+.6*k})`;d.style.opacity=k>0?1:0});
+    if(t<1.6)raf=requestAnimationFrame(f)})(t0);
+  T(()=>cancelAnimationFrame(raf),2000);
+  T(()=>{
+    svg.remove();dots.forEach(d=>d.remove());ov.style.background='#2f2e2e';
+    const l=logoAt(g);const body=l.querySelector('.body'),st=l.querySelector('.stick'),bm=l.querySelector('.beam');
+    [body,st].forEach(p=>{p.setAttribute('pathLength','1');p.style.stroke='#fff';p.style.strokeWidth='2';p.style.strokeDasharray='1';p.style.strokeDashoffset='1';p.style.fillOpacity='0'});
+    bm.style.opacity=0;
+    [body,st].forEach(p=>{A(p,[{strokeDashoffset:1},{strokeDashoffset:0}],{duration:900,easing:'ease-in-out',fill:'both'});A(p,[{fillOpacity:0},{fillOpacity:1}],{duration:400,delay:800,fill:'both'})});
+    A(bm,[{opacity:0},{opacity:1}],{duration:400,delay:1100,fill:'both'});
+    A(ov,[{opacity:1},{opacity:0}],{duration:600,delay:1500,fill:'both'});A(l,[{opacity:1},{opacity:0}],{duration:250,delay:1900,fill:'both'});
+  },1550);
+  finish(3800);
+}
+/* 4. Замочная скважина */
+function v4(g){
+  const W=innerWidth,H=innerHeight,ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg');svg.setAttribute('width',W);svg.setAttribute('height',H);svg.style.cssText='position:absolute;inset:0';
+  svg.innerHTML=`<defs><mask id="kh"><rect width="${W}" height="${H}" fill="#fff"/><g id="kg"><path fill="#000" d="M0,-34a26,26 0 1 1 0.01,0Z M-11,-14 L11,-14 L19,46 L-19,46Z"/></g></mask></defs><rect width="${W}" height="${H}" fill="#121111" mask="url(#kh)"/><g id="kr"><path fill="none" stroke="#F9AF15" stroke-width="2.5" d="M0,-34a26,26 0 1 1 0.01,0Z M-11,-14 L11,-14 L19,46 L-19,46Z" opacity=".9"/></g>`;
+  stage.appendChild(svg);
+  const kg=svg.querySelector('#kg'),kr=svg.querySelector('#kr'),t0=performance.now(),dur=2300;let raf;
+  (function f(now){const t=Math.min(1,Math.max(0,(now-t0)/dur));let s,x,y,glow;
+    if(t<.45){const u=t/.45;s=1+u*.25;x=W/2;y=H/2;glow=u}
+    else{const u=(t-.45)/.55,e=u*u*u;s=1.25+e*Math.max(W,H)/9;x=W/2+(g.lx-W/2)*Math.min(1,u*1.6);y=H/2+(g.ly-H/2)*Math.min(1,u*1.6);glow=Math.max(0,1-u*4)}
+    const tr=`translate(${x} ${y}) scale(${s})`;kg.setAttribute('transform',tr);kr.setAttribute('transform',tr);kr.setAttribute('opacity',Math.max(0,glow));
+    if(t<1)raf=requestAnimationFrame(f);else svg.remove()})(t0);
+  T(()=>cancelAnimationFrame(raf),3000);
+}
+/* 5. Ленты */
+function v5(g){
+  const W=innerWidth,H=innerHeight,cols=['#F9AF15','#B6345A','#6A4897','#2F2E2E'];
+  const bh=H*.42,bands=cols.map((c,i)=>el('div',{position:'absolute',left:'-25vw',width:'150vw',height:(bh)+'px',top:(i*H/3.2-bh*.25)+'px',background:c,borderRadius:'999px',transform:'rotate(-5deg) translateX(110vw)'}));
+  bands.forEach((b,i)=>A(b,[{transform:'rotate(-5deg) translateX(110vw)'},{transform:'rotate(-5deg) translateX(0)'}],{duration:520,delay:i*110,easing:'cubic-bezier(.7,0,.2,1)',fill:'both'}));
+  const full=el('div',{position:'absolute',inset:'0',background:'#2F2E2E',opacity:0});
+  A(full,[{opacity:0},{opacity:1}],{duration:10,delay:900,fill:'both'});
+  const l=logoAt({x:W/2-g.w*.45,y:H/2-g.h*.45,w:g.w*.9});
+  A(l,[{transform:'translateX(40vw)',opacity:0},{transform:'none',opacity:1}],{duration:600,delay:700,easing:'cubic-bezier(.2,.9,.3,1)',fill:'both'});
+  T(()=>{
+    A(full,[{opacity:1},{opacity:0}],{duration:10,fill:'both'});
+    bands.slice().reverse().forEach((b,i)=>A(b,[{transform:'rotate(-5deg) translateX(0)'},{transform:'rotate(-5deg) translateX(-130vw)'}],{duration:560,delay:i*90,easing:'cubic-bezier(.7,0,.3,1)',fill:'both'}));
+    const dx=g.x-(W/2-g.w*.45),dy=g.y-(H/2-g.h*.45),sc=g.w/(g.w*.9);
+    l.style.transformOrigin='0 0';
+    A(l,[{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${sc})`}],{duration:700,easing:'cubic-bezier(.6,0,.2,1)',fill:'both'});
+    A(l,[{opacity:1},{opacity:0}],{duration:200,delay:700,fill:'both'});
+  },1650);
+  finish(2700);
+}
+
+/* общие помощники для 6–8: точка фонарика и конус луча */
+function lamp(g){return {x:g.x+176*g.k,y:g.y+207*g.k}}
+function conePts(o,ang,half,len){const a1=ang-half,a2=ang+half;
+  if(half>=Math.PI*.98){return `${o.x-len},${o.y-len} ${o.x+len},${o.y-len} ${o.x+len},${o.y+len} ${o.x-len},${o.y+len}`}
+  const n=12,pts=[`${o.x},${o.y}`];for(let i=0;i<=n;i++){const a=a1+(a2-a1)*i/n;pts.push(`${o.x+Math.cos(a)*len},${o.y+Math.sin(a)*len}`)}return pts.join(' ')}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), seg=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+function hideBeam(l){const b=l.querySelector('.beam');if(b)b.style.opacity=0}
+function svgLayer(W,H){const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg');s.setAttribute('width',W);s.setAttribute('height',H);s.style.cssText='position:absolute;inset:0;overflow:visible';return s}
+function irisOut(ov,o,dur,done){const big=Math.hypot(innerWidth,innerHeight)*1.1,t0=performance.now();
+  (function f(now){const u=clamp((now-t0)/dur,0,1),e=u*u*u,r=10+big*e;
+    const m=`radial-gradient(circle ${r}px at ${o.x}px ${o.y}px, transparent 0, transparent ${r*.7}px, #000 ${r}px)`;
+    ov.style.webkitMaskImage=ov.style.maskImage=m;if(u<1)requestAnimationFrame(f);else done&&done()})(t0)}
+
+/* 6. Луч читает надпись */
+function v6(g){
+  const W=innerWidth,H=innerHeight,O=lamp(g);
+  const ov=el('div',{position:'absolute',inset:'0',background:'#2F2E2E'});
+  const dim=logoAt(g,ov);hideBeam(dim);dim.style.opacity=.1;
+  const lit=logoAt(g,ov);hideBeam(lit);
+  const sv=svgLayer(W,H);ov.appendChild(sv);
+  sv.innerHTML=`<defs><radialGradient id="c6" gradientUnits="userSpaceOnUse" cx="${O.x}" cy="${O.y}" r="${g.w}"><stop offset="0" stop-color="#FFE29A" stop-opacity=".85"/><stop offset=".6" stop-color="#F9AF15" stop-opacity=".35"/><stop offset="1" stop-color="#F9AF15" stop-opacity="0"/></radialGradient><filter id="b6"><feGaussianBlur stdDeviation="${3*g.k+1}"/></filter></defs><polygon id="p6" fill="url(#c6)" filter="url(#b6)"/>`;
+  const p=sv.querySelector('#p6');
+  const spot=el('div',{position:'absolute',width:g.h*1.1+'px',height:g.h*1.1+'px',borderRadius:'50%',pointerEvents:'none',background:'radial-gradient(circle,rgba(255,226,150,.55),rgba(249,175,21,.18) 45%,transparent 70%)',mixBlendMode:'screen'},ov);
+  ov.appendChild(lit);
+  const yT=g.y+g.h*.5,x0=g.x+g.w*.2,x1=g.x+g.w*1.04,rest=Math.atan2(581,434),t0=performance.now();let raf;
+  (function f(now){const t=(now-t0)/1000;
+    let on=t<.5?0:t<.62?.9:t<.7?.2:t<.8?1:t<.86?.5:1;
+    const u=ease(seg(t,.8,2.4)),tx=x0+(x1-x0)*u,ty=yT;
+    let ang=Math.atan2(ty-O.y,tx-O.x),half=.1,len=Math.hypot(tx-O.x,ty-O.y)*1.25;
+    const back=ease(seg(t,2.5,3.1));ang=ang+(rest-ang)*back;len=len+(g.w*1.2-len)*back;half=.1+.08*back;
+    p.setAttribute('points',conePts(O,ang,half,len));p.style.opacity=on;
+    spot.style.left=(tx-g.h*.55)+'px';spot.style.top=(ty-g.h*.55)+'px';spot.style.opacity=on*(1-back);
+    const edge=t<.8?-1:((tx-g.x)/g.w*100);
+    const mk=back>0?'none':`linear-gradient(90deg,#000 ${edge-6}%,rgba(0,0,0,.25) ${edge+2}%,transparent ${edge+8}%)`;
+    lit.style.webkitMaskImage=lit.style.maskImage=mk;lit.style.opacity=t<.8?0:1;
+    if(t<3.2)raf=requestAnimationFrame(f)})(t0);
+  T(()=>{cancelAnimationFrame(raf);irisOut(ov,{x:O.x+40*g.k,y:O.y+40*g.k},1100,()=>ov.remove())},3250);
+  finish(4500);
+}
+/* 7. Луч открывает сайт */
+function v7(g){
+  const W=innerWidth,H=innerHeight,O=lamp(g),big=Math.hypot(W,H)*1.5,rest=Math.atan2(581,434);
+  const sv=svgLayer(W,H);stage.appendChild(sv);
+  sv.innerHTML=`<defs><mask id="m7" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/><polygon id="h7" fill="#000" filter="url(#f7)"/></mask><filter id="f7" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${4*g.k+2}"/></filter><radialGradient id="g7" gradientUnits="userSpaceOnUse" cx="${O.x}" cy="${O.y}" r="${Math.max(W,H)}"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".75"/><stop offset=".35" stop-color="#F9AF15" stop-opacity=".25"/><stop offset="1" stop-color="#F9AF15" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="#2F2E2E" mask="url(#m7)"/><polygon id="w7" fill="url(#g7)" filter="url(#f7)" style="mix-blend-mode:screen"/>`;
+  const hole=sv.querySelector('#h7'),warm=sv.querySelector('#w7');
+  const l=logoAt(g);hideBeam(l);
+  A(l,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});
+  const dots=[];for(let i=0;i<26;i++){const s=1.5+Math.random()*3;dots.push({e:el('div',{position:'absolute',left:'0',top:'0',width:s+'px',height:s+'px',borderRadius:'50%',background:'#FFE7A8',boxShadow:'0 0 6px #F9AF15',opacity:0}),r:.15+Math.random()*.8,a:(Math.random()-.5),sp:.2+Math.random()*.6,ph:Math.random()*6})}
+  const t0=performance.now();let raf;
+  (function f(now){const t=(now-t0)/1000;
+    const on=t<.6?0:t<.7?1:t<.78?.25:t<.9?1:t<.95?.6:1;
+    const sway=Math.sin(seg(t,.9,2.3)*Math.PI*2)*.12*(1-seg(t,2.1,2.4));
+    const open=Math.pow(seg(t,2.3,3.4),2.2),half=.2+open*(Math.PI-.2),ang=rest+sway;
+    const pts=conePts(O,ang,half,big);
+    hole.setAttribute('points',on>.5?pts:`${O.x},${O.y}`);warm.setAttribute('points',pts);warm.style.opacity=on*(1-seg(t,3.1,3.8));
+    const L=Math.min(W,H)*.9;
+    dots.forEach(d=>{const a=ang+d.a*half*1.6,rr=L*((d.r+t*d.sp*.15)%1);d.e.style.transform=`translate(${O.x+Math.cos(a)*rr}px,${O.y+Math.sin(a)*rr+Math.sin(t*2+d.ph)*6}px)`;d.e.style.opacity=on*(1-open)*(.35+.5*Math.sin(t*3+d.ph)**2)});
+    if(t<3.9)raf=requestAnimationFrame(f)})(t0);
+  T(()=>{A(l,[{opacity:1},{opacity:0}],{duration:250,fill:'both'})},3500);
+  finish(4000);
+}
+/* 8. Золотой контур */
+function v8(g){
+  const W=innerWidth,H=innerHeight,O=lamp(g);
+  const ov=el('div',{position:'absolute',inset:'0',background:'#2F2E2E'});
+  const line=logoAt(g,ov),fill=logoAt(g,ov);
+  const lb=line.querySelector('.body'),ls=line.querySelector('.stick');hideBeam(line);
+  [lb,ls].forEach(p=>{p.setAttribute('pathLength','1');p.style.fill='none';p.style.stroke='#F9AF15';p.style.strokeWidth='1.6';p.style.strokeDasharray='1';p.style.strokeDashoffset='1';
+    A(p,[{strokeDashoffset:1},{strokeDashoffset:0}],{duration:1500,easing:'cubic-bezier(.65,0,.35,1)',fill:'both'})});
+  const fb=fill.querySelector('.beam');fb.style.opacity=0;
+  fill.style.webkitMaskImage=fill.style.maskImage='linear-gradient(90deg,#000 45%,transparent 55%)';
+  fill.style.webkitMaskSize=fill.style.maskSize='220% 100%';fill.style.webkitMaskRepeat=fill.style.maskRepeat='no-repeat';
+  A(fill,[{maskPosition:'100% 0',webkitMaskPosition:'100% 0'},{maskPosition:'0 0',webkitMaskPosition:'0 0'}],{duration:800,delay:1300,easing:'cubic-bezier(.5,0,.2,1)',fill:'both'});
+  A(line,[{opacity:1},{opacity:0}],{duration:400,delay:2000,fill:'both'});
+  const sh=el('div',{position:'absolute',left:g.x+'px',top:g.y+'px',width:g.w+'px',height:g.h+'px',pointerEvents:'none',background:'linear-gradient(105deg,rgba(255,224,140,0) 40%,rgba(255,236,180,.95) 50%,rgba(255,224,140,0) 60%) 0 0/300% 100% no-repeat',webkitMaskImage:'url(img/logo-hero.svg)',maskImage:'url(img/logo-hero.svg)',webkitMaskSize:'100% 100%',maskSize:'100% 100%',opacity:0},ov);
+  A(sh,[{opacity:0,backgroundPosition:'0 0'},{opacity:1,offset:.15},{opacity:1,backgroundPosition:'100% 0',offset:.85},{opacity:0,backgroundPosition:'100% 0'}],{duration:800,delay:2150,easing:'ease-in-out',fill:'both'});
+  A(fb,[{opacity:0},{opacity:1}],{duration:300,delay:2700,fill:'both'});
+  const gl=el('div',{position:'absolute',left:(O.x+30*g.k-90*g.k)+'px',top:(O.y+22*g.k-90*g.k)+'px',width:180*g.k+'px',height:180*g.k+'px',borderRadius:'50%',pointerEvents:'none',background:'radial-gradient(circle,rgba(255,236,170,1),rgba(249,175,21,.55) 30%,rgba(249,175,21,0) 70%)',mixBlendMode:'screen',opacity:0},ov);
+  A(gl,[{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(1)',offset:.4},{opacity:0,transform:'scale(2.4)'}],{duration:900,delay:2750,fill:'both'});
+  T(()=>{A(ov,[{clipPath:'inset(0 0 0 0)'},{clipPath:`inset(0 0 ${H-(g.y+g.h*1.05)}px 0)`}],{duration:900,easing:'cubic-bezier(.7,0,.2,1)',fill:'both'});
+    A(ov,[{opacity:1},{opacity:0}],{duration:350,delay:850,fill:'both'})},3100);
+  finish(4400);
+}
+function play(v){
+  cur=v;clear();cap.textContent=CAPS[v];
+  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===v)));
+  try{site.contentWindow.scrollTo(0,0)}catch(e){}
+  if(reduce){cap.textContent+=' (У вас включено «уменьшить движение» — на сайте заставка в этом режиме не показывается.)';return}
+  stage.className='on';const g=geo();[0,v1,v2,v3,v4,v5,v6,v7,v8][v](g);
+}
+document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>play(+b.dataset.v)));
+document.getElementById('again').addEventListener('click',()=>play(cur));
+function capPos(){cap.style.bottom=(document.querySelector('.bar').getBoundingClientRect().height+parseFloat(getComputedStyle(document.querySelector('.bar')).bottom)+10)+'px'}capPos();addEventListener('resize',capPos);
+addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='8')play(+e.key);if(e.key==='r'||e.key==='к')play(cur)});
+}
+</script>
+</body>
+</html>

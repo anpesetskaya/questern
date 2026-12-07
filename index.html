@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script>if(location.hash==='#intro-lab')location.replace('intro-lab.html')</script>
+<link rel="preload" href="fonts/montserrat-cyrillic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Questern — выездные квесты</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Агентство выездных квестов в Москве и Подмосковье: корпоративные тимбилдинги, квесты для детей и подростков, страшные, городские и QR-квесты с чат-ботом.">
+
+<style>
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/montserrat-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/montserrat-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/montserrat-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/montserrat-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/montserrat-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/montserrat-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/montserrat-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/montserrat-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/montserrat-cyrillic-800-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/montserrat-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:900;font-display:swap;src:url(fonts/montserrat-cyrillic-900-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:900;font-display:swap;src:url(fonts/montserrat-latin-900-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Layout: блоки перенесены 1:1 из Zero-блоков Тильды — у каждого элемента свои координаты для ширин 1200 / 960 / 640 / 480 / 320.
+   Блоки «по сетке» не масштабируются и стоят по центру, блоки «по окну» тянутся на всю ширину (как в Тильде). */
+@property --r{syntax:'<length>';inherits:false;initial-value:0px}
+@property --hx{syntax:'<length>';inherits:false;initial-value:0px}
+@property --hy{syntax:'<length>';inherits:false;initial-value:0px}
+:root{
+  --bg:#F4F2F6;--paper:#FFFFFF;--ink:#313030;--ink2:#343232;--ink-soft:#575457;
+  --dark:#313030;--dark-2:#444242;--on-dark-soft:#CFCBD3;
+  --purple:#6A4897;--magenta:#B33359;--yellow:#F9AF15;--line:#E4E0E8;
+  --font:"Montserrat","Gotham Pro","Helvetica Neue",Arial,sans-serif;
+  --wrap:1200px;--r8:8px;--io:cubic-bezier(.45,0,.55,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:none;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:900;text-transform:uppercase}
+main{position:relative;z-index:0}
+.wrap{position:relative;width:var(--col);max-width:calc(100% - 20px);margin:0 auto;padding:0}
+:root{--col:1160px}
+@media (max-width:1199px){:root{--col:calc(100% - 40px)}}
+/* до 960 px колонка резиновая: раньше была фиксированные 400/300 px и на 450-px телефоне висела узкой полосой посередине */
+@media (max-width:959px){:root{--col:calc(100% - 40px)}}
+.h2{font-size:clamp(28px,3.4vw,46px);font-weight:900;line-height:1.06}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+
+/* Zero-блок */
+.zb{position:relative;--zs:1}
+.zb [data-z]{position:absolute}
+.zb [data-z]>img,.zb [data-z]>svg{display:block;width:100%;height:100%}
+.zl{z-index:4}
+
+/* Появление (fadein / fadeinright Тильды) */
+.pre{opacity:0}
+.pre-right{opacity:0;transform:translateX(calc(var(--dist) * var(--zs) * -1px))}
+.run{transition:opacity 1s ease,transform 1s ease}
+
+/* ——— Интро «Луч открывает сайт» (≈4 с, один раз за визит): логотип проявляется, фонарик-Q включается,
+   в луче видна сама страница и летает золотая пыль, луч покачивается и раскрывается веером на весь экран ——— */
+.intro{position:fixed;inset:0;z-index:300;transition:opacity .35s ease}
+.intro.is-out{opacity:0}
+.i7{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ilogo{position:absolute;z-index:3;opacity:0}
+.ilogo .qsvg{display:block;width:100%;height:100%;overflow:visible}
+.ilogo .qray,.ilogo .qbeam{display:none}
+.idust{position:absolute;left:0;top:0;border-radius:50%;background:#FFE7A8;box-shadow:0 0 6px #F9AF15;opacity:0;pointer-events:none;z-index:2}
+.intro__skip{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:4;min-height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:transparent;color:#fff;font:500 13px var(--font);cursor:pointer;opacity:.75;animation:skipIn 4s both}
+@media (hover:hover){.intro__skip:hover{opacity:1}}
+@keyframes skipIn{0%,10%{opacity:0}18%,60%{opacity:.75}75%,100%{opacity:0}}
+
+
+/* ——— Телефон и планшет (<960): блоки «О компании», «Почему Questern», каталог — обычной вёрсткой, а не уменьшенной копией десктопа ——— */
+.zb.mflow{height:auto!important;padding:0 20px}
+.zb.mflow [data-z]{position:static}
+.mflow .pill{display:none!important}
+/* фото на телефоне: отдельными блоками той же ширины и скругления, что и карточки; у детской карточки фото сверху */
+.cats.mflow .card--photo{display:block;padding:0!important;aspect-ratio:16/10}
+.cats.mflow .card--photo>img{width:100%;height:100%;object-fit:cover}
+.cats.mflow .card .img{display:block;width:calc(100% + 40px);max-width:none;margin:-22px -20px 18px;aspect-ratio:16/10;height:auto;object-fit:cover}
+.about.mflow{display:grid;grid-template-columns:4px 1fr;column-gap:16px;padding-top:36px;padding-bottom:40px}
+.about.mflow h1,.about.mflow .lead-txt,.about.mflow .zbtn{grid-column:1/-1}
+.about.mflow h1{font-size:clamp(26px,7vw,34px);margin:0 0 14px}
+.about.mflow .lead-txt{font-size:16px;line-height:1.35;margin:0 0 22px}
+.about.mflow .vline{grid-column:1;grid-row:span 2;width:4px;margin:2px 0 18px}
+.about.mflow .num{grid-column:2;font-size:40px}
+.about.mflow .lbl{grid-column:2;font-size:17px;line-height:1.2;margin:6px 0 18px}
+.about.mflow .zbtn{order:9;height:48px;font-size:16px;border-radius:8px;margin-top:6px}
+.why.mflow{background:var(--dark);padding:44px 20px 48px;margin:12px 0 0}
+.why.mflow{display:grid;grid-template-columns:22px 1fr;column-gap:14px;row-gap:18px;align-items:start}
+.why.mflow h2{grid-column:1/-1;font-size:clamp(26px,7vw,34px);margin:0 0 8px}
+.why.mflow .dot{width:22px;height:22px;margin-top:1px}
+.why.mflow .t{font-size:16px;line-height:1.3;margin:0}
+.cats.mflow{display:grid;grid-template-columns:1fr;gap:14px;padding-top:48px;padding-bottom:56px}
+@media (min-width:640px){.cats.mflow .card--photo{aspect-ratio:auto;min-height:240px;position:relative}.cats.mflow .card--photo>img{position:absolute;inset:0}.cats.mflow .card--photo:nth-last-child(2){grid-column:1/-1;aspect-ratio:21/9}.cats.mflow{grid-template-columns:1fr 1fr}.about.mflow .lead-txt{max-width:560px}.cats.mflow h2,.cats.mflow .card--all{grid-column:1/-1}}
+.cats.mflow h2{font-size:clamp(26px,7vw,34px);margin:0 0 10px}
+.cats.mflow .card{display:flex;flex-direction:column;border-radius:16px;padding:22px 20px 20px}
+.cats.mflow .card h3{font-size:20px;line-height:1.2;margin:0 0 10px}
+.cats.mflow .card p{font-size:15px;line-height:1.35;margin:0 0 18px;flex:1}
+/* кнопки на телефоне как на десктопе: на белых карточках — заливка, на цветных — прозрачная «пилюля» со стрелкой в кружке */
+.cats.mflow .zbtn{align-self:stretch;height:48px;padding:0 30px;border-radius:8px;font-size:15px;font-weight:600}
+.cats.mflow .gbtn{position:relative;align-self:stretch;justify-content:center;height:48px;--zh:48px;width:auto;font-size:15px;font-weight:600;border-width:1.5px}
+.cats.mflow .gbtn__txt{padding:0}
+/* на телефоне «пилюля» не заливается белым и стрелка не уезжает — остаётся как есть */
+.cats.mflow .gbtn:hover,.cats.mflow .gbtn:focus-visible{background:transparent;color:#fff}
+.cats.mflow .card--yellow .gbtn:hover,.cats.mflow .card--yellow .gbtn:focus-visible{color:var(--ink)}
+.cats.mflow .gbtn:hover .gbtn__arr,.cats.mflow .gbtn:focus-visible .gbtn__arr{transform:translate(1px,-50%);background:#fff;color:var(--c)}
+.cats.mflow .card--yellow .gbtn:hover .gbtn__arr,.cats.mflow .card--yellow .gbtn:focus-visible .gbtn__arr{background:var(--ink);color:var(--yellow)}
+.cats.mflow .gbtn:hover .gbtn__txt,.cats.mflow .gbtn:focus-visible .gbtn__txt{padding:0}
+.cats.mflow .card--all{display:flex;flex-direction:column;position:relative;padding:22px 20px;background:var(--dark)}
+.cats.mflow .card--all>*{position:relative}
+.cats.mflow .card--all small{font-size:15px;color:var(--on-dark-soft);margin-bottom:6px}
+.cats.mflow .card--all strong{font-size:24px}
+.cats.mflow .go{position:absolute;right:20px;top:50%;width:40px;height:40px;transform:translateY(-50%)}
+/* FAQ на телефоне: сначала 6 главных вопросов, остальные по кнопке */
+.faq__more{display:none}
+@media (max-width:959px){
+  .faq:not(.is-all) .faq__col:nth-child(2),.faq:not(.is-all) .faq__col:first-child details:nth-child(n+7){display:none}
+  .faq:not(.is-all) .faq__more{display:flex;align-items:center;justify-content:center;width:100%;height:48px;margin-top:12px;border:1px solid rgba(49,48,48,.35);border-radius:8px;background:transparent;color:var(--ink);font:500 15px var(--font);cursor:pointer}
+  summary{padding:16px 18px;font-size:15px}
+}
+/* ——— Шапка как в оригинале: тёмная полупрозрачная, прячется при прокрутке вниз, возвращается при прокрутке вверх ——— */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top,0px);background:rgba(30,29,29,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;transition:transform .35s ease,background-color .3s}
+.hdr.hide{transform:translateY(-100%)}
+.hdr__bar{display:flex;align-items:center;height:80px;padding:0 40px;gap:24px}
+.logo{display:block;width:180px;flex:0 0 auto;line-height:0}
+.logo img{width:100%;height:auto}
+.nav{flex:1;display:flex;justify-content:center}
+.nav a{padding:0 15px;color:#fff;text-decoration:none;font-size:16px;font-weight:400;white-space:nowrap;transition:color .3s ease-in-out,opacity .3s ease-in-out}
+.nav a[aria-current]{color:var(--yellow);opacity:.7}
+@media (hover:hover){.nav a:hover{color:var(--yellow)}}
+.hdr__side{display:flex;align-items:center;gap:20px;flex:0 0 auto}
+.soc{display:flex;gap:10px}
+.soc a{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--purple);text-decoration:none;transition:transform .2s,background-color .2s,color .2s}
+@media (hover:hover){.soc a:hover{background:var(--yellow);color:var(--ink)}}
+.soc svg{width:17px;height:17px}
+.hdr .phone{color:#fff;font-weight:500;font-size:14px;text-decoration:none;white-space:nowrap;text-transform:uppercase;transition:color .3s}
+@media (hover:hover){.hdr .phone:hover{color:var(--yellow)}}
+.btn--cta{min-height:40px;width:202px;padding:0 10px;border-radius:5px;background:var(--purple);color:#fff;font-weight:900;font-size:14px;text-transform:uppercase;transition:background-color .2s ease-in-out,filter .2s,transform .12s}
+@media (hover:hover){.btn--cta:hover{filter:brightness(1.15)}}
+.burger{display:none;width:44px;height:44px;margin-right:-10px;border:0;background:transparent;cursor:pointer;color:#fff;place-items:center;-webkit-tap-highlight-color:transparent}
+.burger i{position:relative;display:block;width:28px;height:2px;background:currentColor;transition:background-color .2s}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:28px;height:2px;background:currentColor;transition:transform .3s ease}
+.burger i::before{top:-8px}.burger i::after{top:8px}
+.burger[aria-expanded="true"] i{background:transparent}
+.burger[aria-expanded="true"] i::before{transform:translateY(8px) rotate(45deg)}
+.burger[aria-expanded="true"] i::after{transform:translateY(-8px) rotate(-45deg)}
+.mnav{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease;background:var(--purple)}
+.mnav>div{overflow:hidden;display:flex;flex-direction:column;padding:0 20px;visibility:hidden;transition:visibility 0s .35s}
+.mnav.open>div{visibility:visible;transition:none}
+.mnav{max-height:calc(100dvh - 64px);overflow:auto}
+.mnav.open{grid-template-rows:1fr}
+.mnav>div>a{padding:13px 0;color:#fff;text-decoration:none;font-size:18px;border-bottom:1px solid rgba(255,255,255,.15)}
+.mnav>div>a[aria-current]{color:var(--yellow)}
+.mnav .mnav__row{display:flex;align-items:center;gap:14px;padding:18px 0 22px}
+.mnav .btn{background:#fff;color:var(--purple);margin-left:auto}
+@media (max-width:1439px){.hdr__bar{padding:0 24px}.logo{width:160px}.nav a{padding:0 10px;font-size:15px}.hdr__side{gap:14px}.btn--cta{width:auto;padding:0 18px}}
+@media (max-width:1279px){.hdr__side .phone{display:none}}
+@media (max-width:1180px){.hdr__side .soc{display:none}}
+.mnav .phone{color:#fff;font-size:16px;text-decoration:none}
+@media (max-width:1100px){
+  .hdr{background:var(--purple);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .hdr__bar{height:64px;padding:0 20px}
+  .nav,.hdr__side{display:none}
+  .burger{display:grid;margin-left:auto}
+  .logo{width:150px}
+}
+@media (max-width:959px){main{padding-top:calc(64px + env(safe-area-inset-top,0px))}}
+
+/* ——— Кнопки ——— */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 24px;border-radius:var(--r8);border:0;font:600 13.5px/1 var(--font);text-decoration:none;cursor:pointer;transition:filter .2s}
+@media (hover:hover){.btn:hover{filter:brightness(1.1)}}
+.btn--magenta{background:var(--magenta);color:#fff}
+.btn--purple{background:var(--purple);color:#fff}
+.btn--yellow{background:var(--yellow);color:var(--ink)}
+.btn--glass{background:rgba(255,255,255,.16);color:#fff;min-height:40px;padding:0 18px}
+.zbtn{display:flex;align-items:center;justify-content:center;border-radius:calc(5px * var(--zs));color:#fff;text-decoration:none;font-weight:500;line-height:1;transition:filter .2s}
+@media (hover:hover){.zbtn:hover{filter:brightness(1.1)}}
+.gbtn{--c:var(--purple);display:flex;align-items:center;border-radius:999px;border:max(1px,calc(1.5px * var(--zs))) solid #fff;color:#fff;text-decoration:none;font-weight:500;font-size:calc(var(--zh) * .37);transition:background-color .3s,color .3s}
+.gbtn__txt{padding-left:calc(var(--zh) + 6px);white-space:nowrap;transition:padding .3s ease}
+.gbtn__arr{position:absolute;left:1px;top:50%;width:calc(var(--zh) - 6px);height:calc(var(--zh) - 6px);transform:translate(1px,-50%);border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;transition:transform .3s ease,background-color .3s,color .3s}
+.gbtn__arr svg{width:45%;height:45%}
+.gbtn:focus-visible{background:#fff;color:var(--c)}
+.gbtn:focus-visible .gbtn__txt{padding-left:calc(var(--zh) * .55)}
+.gbtn:focus-visible .gbtn__arr{transform:translate(calc(var(--zw) - var(--zh) - 1px),-50%);background:var(--c);color:#fff}
+@media (hover:hover){
+  .gbtn:hover{background:#fff;color:var(--c)}
+  .gbtn:hover .gbtn__txt{padding-left:calc(var(--zh) * .55)}
+  .gbtn:hover .gbtn__arr{transform:translate(calc(var(--zw) - var(--zh) - 1px),-50%);background:var(--c);color:#fff}
+}
+/* отклик на нажатие (особенно на телефоне) */
+.btn,.zbtn,.gbtn,.card--all,.x{-webkit-tap-highlight-color:transparent}
+.btn:active,.zbtn:active,.gbtn:active{transform:scale(.96)}
+.card--all:active{transform:scale(.985)}
+.btn,.zbtn,.gbtn,.card--all{transition-property:filter,background-color,color,transform;transition-duration:.2s,.3s,.3s,.12s}
+
+@media (min-width:960px),(max-width:479px){.about .lbl{white-space:nowrap}}
+/* ——— Герой ——— */
+.hero{z-index:4}
+.fl{border-radius:50%;background:var(--dark-2)}
+/* шары живут под шапкой: у её нижнего края мягко растворяются, а не уходят под полупрозрачную шапку */
+.flwrap{position:absolute;inset:-600px;z-index:3;pointer-events:none;-webkit-mask-image:linear-gradient(#0000 0,#0000 calc(600px + var(--hh,80px)),#000 calc(600px + var(--hh,80px) + 24px),#000 calc(600px + var(--bb,330px)),#0000 calc(600px + var(--bb,330px)));mask-image:linear-gradient(#0000 0,#0000 calc(600px + var(--hh,80px)),#000 calc(600px + var(--hh,80px) + 24px),#000 calc(600px + var(--bb,330px)),#0000 calc(600px + var(--bb,330px)))}
+.flin{position:absolute;inset:600px}
+.fl.flm{animation:flm 14s ease-in-out infinite alternate}.fl.flm:nth-child(2){animation-duration:17s;animation-delay:-5s}.fl.flm:nth-child(3){animation-duration:12s;animation-delay:-8s}.fl.flm:nth-child(4){animation-duration:19s;animation-delay:-3s}
+@keyframes flm{0%{transform:translate(0,0)}33%{transform:translate(26px,-3px)}66%{transform:translate(-18px,3px)}100%{transform:translate(12px,-2px)}}
+.fl1{animation:fl1 25.5s linear infinite}.fl2{animation:fl2 29s linear infinite}.fl3{animation:fl3 23.5s linear infinite}.fl4{animation:fl4 21.3s linear infinite}
+@keyframes fl1{0%{transform:none}15.69%{transform:translate(calc(455px * var(--k)),calc(241px * var(--k)))}39.22%{transform:translate(calc(1226px * var(--k)),calc(155px * var(--k)))}62.75%{transform:translate(calc(345px * var(--k)),calc(-204px * var(--k)))}76.47%{transform:translate(calc(457px * var(--k)),calc(235px * var(--k)))}92.16%{transform:translate(calc(-197px * var(--k)),calc(148px * var(--k)))}100%{transform:none}}
+@keyframes fl2{0%{transform:none}13.79%{transform:translate(calc(401px * var(--k)),calc(186px * var(--k)))}37.93%{transform:translate(calc(-939px * var(--k)),calc(9px * var(--k)))}55.17%{transform:translate(calc(-53px * var(--k)),calc(-177px * var(--k)))}72.41%{transform:translate(calc(137px * var(--k)),calc(240px * var(--k)))}86.21%{transform:translate(calc(-346px * var(--k)),calc(-178px * var(--k)))}100%{transform:none}}
+@keyframes fl3{0%{transform:none}10.64%{transform:translate(calc(-160px * var(--k)),calc(124px * var(--k)))}38.3%{transform:translate(calc(-907px * var(--k)),calc(-294px * var(--k)))}57.45%{transform:translate(calc(-728px * var(--k)),calc(121px * var(--k)))}82.98%{transform:translate(calc(-236px * var(--k)),calc(-290px * var(--k)))}95.74%{transform:translate(calc(139px * var(--k)),calc(-118px * var(--k)))}100%{transform:none}}
+@keyframes fl4{0%{transform:none}14.08%{transform:translate(calc(-649px * var(--k)),calc(49px * var(--k)))}31.92%{transform:translate(calc(-282px * var(--k)),calc(205px * var(--k)))}55.4%{transform:translate(calc(-28px * var(--k)),calc(-199px * var(--k)))}76.53%{transform:translate(calc(464px * var(--k)),calc(217px * var(--k)))}100%{transform:none}}
+
+/* Жёлтый шар */
+.ball-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+@media (max-width:959px){.ball-layer{display:none}}
+.ball{position:absolute;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;background:var(--yellow);opacity:0;will-change:transform,opacity}
+
+/* ——— Цифры ——— */
+.about{z-index:4}
+.about h1{font-weight:900;line-height:1.1;color:var(--ink)}
+.about .lead-txt{line-height:1.25;color:#323232}
+.about .zbtn{background:var(--magenta)}
+.num{font-weight:900;line-height:1}
+.lbl{font-weight:800;line-height:1;letter-spacing:-.01em}
+.num{white-space:nowrap}
+.vline{background:var(--ink);border-radius:3px}
+.ph{color:var(--magenta)}
+
+/* ——— Почему Questern ——— */
+.why{z-index:4}
+.pill>img{transform:rotate(5deg)}
+@media (max-width:479px){.pill2{display:none}}
+.why h2{color:#fff;line-height:1.1}
+.why .t{color:#fff;line-height:1.05}
+.dot{border-radius:50%}
+
+/* ——— Каталог ——— */
+.cats{z-index:4}
+.cats h2{line-height:1.06;letter-spacing:-.02em;color:var(--ink)}
+.card{border-radius:calc(7px * var(--zs));background:var(--paper);overflow:hidden}
+.card h3{font-weight:700;line-height:1.08;color:var(--ink)}
+.card p{line-height:1.07;color:var(--ink)}
+.card--color h3,.card--color p{color:#fff}
+.card--purple{background:var(--purple)}
+.card--magenta{background:var(--magenta)}
+.card--magenta .gbtn{--c:var(--magenta)}
+.card--yellow{background:var(--yellow)}
+.card--yellow .gbtn{--c:#E39C0C}
+.card .img{object-fit:cover}
+.card--photo>img{object-fit:cover}
+.card--all{display:block;background:var(--yellow);color:#fff;text-decoration:none}
+.card--all::before{content:"";position:absolute;inset:0;background:var(--dark);transition:opacity .2s}
+.card--all:focus-visible::before{opacity:0}
+@media (hover:hover){.card--all:hover::before{opacity:0}}
+.card--all strong{font-weight:900;text-transform:uppercase;line-height:1}
+.card--all small{line-height:1}
+.go{border-radius:50%;background:#fff;color:var(--ink);display:grid!important;place-items:center}
+.go svg{width:50%!important;height:50%!important}
+
+/* ——— Тёмный блок ——— */
+.dark{background:var(--dark);color:#fff;overflow:hidden}
+.dtop .el,.dbot .el{z-index:3}.dtop .el2,.dbot .el2{z-index:4}.cap{z-index:5}
+.m1{animation:m1 18s linear infinite}.y1{animation:y1 19s linear infinite}.p3{animation:p3 14s linear infinite}.y2{animation:y2 22s linear infinite}
+@keyframes m1{0%{transform:none}16.67%{transform:translate(calc(392px * var(--k)),calc(-2px * var(--k)))}33.33%{transform:translate(calc(887px * var(--k)),calc(-17px * var(--k)))}50%{transform:translate(calc(392px * var(--k)),calc(12px * var(--k)))}66.67%{transform:translate(calc(-53px * var(--k)),calc(-5px * var(--k)))}83.33%{transform:translate(calc(-532px * var(--k)),calc(-53px * var(--k)))}100%{transform:none}}
+@keyframes y1{0%{transform:none}21.05%{transform:translate(calc(-486px * var(--k)),calc(7px * var(--k)))}42.11%{transform:translate(calc(-1146px * var(--k)),calc(-53px * var(--k)))}63.16%{transform:translate(calc(-308px * var(--k)),calc(13px * var(--k)))}84.21%{transform:translate(calc(447px * var(--k)),calc(-63px * var(--k)))}100%{transform:none}}
+@keyframes p3{0%{transform:none}21.43%{transform:translate(calc(465px * var(--k)),calc(-22px * var(--k)))}42.86%{transform:translate(calc(1007px * var(--k)),calc(-3px * var(--k)))}64.29%{transform:translate(calc(455px * var(--k)),calc(-21px * var(--k)))}85.71%{transform:translate(calc(-120px * var(--k)),calc(-3px * var(--k)))}100%{transform:none}}
+@keyframes y2{0%{transform:none}22.73%{transform:translate(calc(-446px * var(--k)),calc(-2px * var(--k)))}45.45%{transform:translate(calc(-961px * var(--k)),calc(13px * var(--k)))}68.18%{transform:translate(calc(-351px * var(--k)),calc(-11px * var(--k)))}90.91%{transform:translate(calc(271px * var(--k)),calc(25px * var(--k)))}100%{transform:none}}
+.trust{position:relative;z-index:4;padding-block:10px 40px}
+.trust .h2{margin-bottom:26px}
+.marquee{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:12px;width:max-content;animation:slide 70s linear infinite}
+.row--rev{animation-direction:reverse;animation-duration:80s}
+.row span{flex:0 0 auto;width:200px;height:80px;border-radius:7px;background:var(--dark-2);display:grid;place-items:center}
+.row img{height:auto;max-width:170px}
+@keyframes slide{to{transform:translateX(-50%)}}
+.dbot h2{color:var(--ink);text-align:center;line-height:1.06;z-index:6}
+
+/* ——— Отзывы ——— */
+.reviews{position:relative;z-index:4;padding-block:10px 80px}
+.rv{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 54px)/4);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:4px;outline:0}
+.rv::-webkit-scrollbar{display:none}
+.rv{align-items:start}
+.rv__card{margin:0;scroll-snap-align:start;background:#232323;color:#f1f1f1;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.rv blockquote{margin:0;font-size:14px;line-height:1.6}
+.rv blockquote p{margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:11;overflow:hidden}
+.rv__card.open blockquote p{-webkit-line-clamp:unset;display:block}
+.rv__toggle{align-self:flex-start;border:0;background:none;padding:6px 0;margin-top:-6px;color:var(--yellow);font:600 13px var(--font);cursor:pointer;min-height:32px}
+@media (hover:hover){.rv__toggle:hover{text-decoration:underline}}
+.rv blockquote::before{content:"“";display:block;font-size:52px;line-height:.6;font-weight:900;color:var(--c);margin-bottom:8px}
+.rv figcaption{margin-top:auto;min-height:78px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;color:rgba(255,255,255,.6)}
+.rv figcaption b{display:block;color:#fff;font-size:14px;margin-top:2px}
+.rv__nav{display:flex;justify-content:center;gap:14px;margin-top:22px}
+.rv__btn{width:44px;height:44px;border-radius:50%;border:0;background:var(--yellow);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .15s,opacity .2s,filter .2s;-webkit-tap-highlight-color:transparent}
+.rv__btn svg{width:20px;height:20px}
+.rv__btn:disabled{opacity:.35;cursor:default}
+.rv__btn:active{transform:scale(.92)}
+@media (hover:hover){.rv__btn:not(:disabled):hover{filter:brightness(1.08)}}
+@media (max-width:1199px){.rv{grid-auto-columns:calc((100% - 18px)/2)}}
+@media (max-width:639px){.rv{grid-auto-columns:86%}}
+
+/* ——— Заявка ——— */
+.leadz{overflow:hidden}
+.band{background:#343232;border-radius:calc(300px * var(--zs));z-index:2;will-change:transform}
+.leadz h2{color:#fff;line-height:1;z-index:4}
+.leadz .note{flex-basis:100%;max-width:330px;color:#fff;line-height:1.15;font-size:13px;margin-top:4px}
+.leadz form{height:auto!important}
+.leadz h2,.leadz form,.leadz .mark{opacity:clamp(0,calc((var(--lp,1) - .5) * 4),1);transform:translateY(calc((1 - clamp(0,calc((var(--lp,1) - .5) * 4),1)) * 14px))}
+.leadz .note a{color:#fff}
+.leadz form{z-index:4}
+.form{display:flex;flex-wrap:wrap;gap:12px}
+.leadz .form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:stretch}
+.leadz .form .note,.leadz .form .form__ok{grid-column:1/-1}
+@media (max-width:639px){.leadz .form{grid-template-columns:1fr}}
+.form label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.form input{flex:1 1 200px;min-width:0;min-height:50px;border-radius:var(--r8);border:0;padding:0 16px;font:500 14px var(--font);color:var(--ink);background:#fff}
+.form .btn{flex:0 0 auto;min-height:50px;padding:0 34px;text-transform:uppercase;font-weight:800;letter-spacing:.02em}
+.form__note{font-size:12px;color:var(--on-dark-soft);margin-top:12px;max-width:380px}
+.form__ok{margin-top:10px;font-size:14px;color:var(--yellow)}
+.mark{display:flex;align-items:flex-end;gap:10px;pointer-events:none;z-index:4}
+.mark i{display:block;width:30px;height:84px;border-radius:15px;transform:skewX(-24deg)}
+.mark i:nth-child(1){background:#77797A}.mark i:nth-child(2){background:var(--purple)}
+.mark b{display:block;width:34px;height:34px;border-radius:50%;background:var(--yellow)}
+@media (max-width:1199px){.leadz .mark{display:none}}
+
+/* ——— FAQ / SEO ——— */
+.faq{position:relative;z-index:4;padding-block:72px}
+.faq .h2{margin-bottom:34px}
+.faq__cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;align-items:start}
+.faq__col{display:flex;flex-direction:column;gap:12px}
+details{background:var(--paper);border-radius:var(--r8)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 20px;font-weight:500;font-size:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:0 0 14px;height:14px;background:linear-gradient(var(--ink),var(--ink)) center/14px 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.5px 14px no-repeat;transition:transform .3s ease}
+details[open] summary::after{transform:rotate(45deg)}
+.ans{padding:0 20px 20px;font-size:14px;color:var(--ink-soft);display:flex;flex-direction:column;gap:8px}
+.ans ul{margin:0;padding-left:18px}
+.ans a{color:var(--purple);font-weight:600}
+@media (max-width:959px){.faq__cols{grid-template-columns:1fr}}
+.seo{position:relative;z-index:4;padding-block:24px 56px}
+.seo .h2{text-align:center;margin-bottom:40px;font-size:clamp(24px,3vw,38px)}
+.seo__cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px;font-size:13.5px;color:var(--ink-soft)}
+.seo__cols>div{display:flex;flex-direction:column;gap:12px;min-width:0}
+.seo h3{font-size:14px;text-transform:none;color:var(--magenta);font-weight:700;margin-top:6px}
+.seo h4{margin:0;font-size:13.5px;color:var(--ink)}
+.seo ul,.seo ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.seo strong{color:var(--ink)}
+.seo .accent{color:var(--magenta);font-weight:700}
+.seo .cta{font-weight:700;color:var(--ink);font-size:15px}
+@media (max-width:959px){.seo__cols{grid-template-columns:1fr}}
+
+/* ——— Слоган ——— */
+.slogan{overflow:hidden}
+.slogan p{white-space:nowrap;font-weight:900;line-height:1;text-transform:uppercase;color:var(--ink2);z-index:4}
+.slogan p em{font-style:normal;color:var(--purple)}
+.orbit>*{position:absolute;inset:0;width:100%;height:100%}
+.spin{animation:spin linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ——— Футер ——— */
+.ftr{position:relative;z-index:5;background:var(--dark);color:#fff;padding-block:60px 44px;font-size:13.5px}
+.ftr__grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.3fr;gap:32px}
+.ftr__col{display:flex;flex-direction:column;gap:14px}
+.ftr .logo{width:170px}
+.ftr h4{margin:0 0 4px;font-size:13px;color:var(--on-dark-soft);font-weight:600}
+.ftr a{text-decoration:none;color:#EEEBF0}
+@media (hover:hover){.ftr a:hover{color:var(--yellow)}}
+.ftr ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ftr .soc a{background:#fff;color:var(--ink);width:34px;height:34px}
+@media (hover:hover){.ftr .soc a:hover{background:var(--yellow)}}
+.legal{color:var(--on-dark-soft);font-size:12px;display:flex;flex-direction:column;gap:4px}
+.legal a{text-decoration:underline;color:var(--on-dark-soft)}
+@media (max-width:1199px){.ftr__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:959px){.ftr__grid{grid-template-columns:1fr}}
+/* подвал на телефоне: логотип и соцсети, контакты, две колонки ссылок, реквизиты внизу за линией */
+@media (max-width:959px){
+  .ftr{padding-block:44px 32px}
+  .ftr__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 20px}
+  .ftr__col:first-child{display:contents}
+  .ftr .logo{grid-column:1/-1;order:1;width:180px}
+  .ftr .soc{grid-column:1/-1;order:2;gap:12px;margin-top:-8px}
+  .ftr .soc a{width:44px;height:44px}
+  .ftr .soc svg{width:21px;height:21px}
+  /* почта и телефон стоят ровно над колонками «Компания» и «Квесты» */
+  .ftr__col:nth-child(2){display:contents}
+  .ftr__col:nth-child(2)>div{order:3;min-width:0}
+  .ftr__col:nth-child(2) a{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+  .ftr ul{order:4;gap:12px;font-size:14px;line-height:1.3}
+  .ftr ul::before{content:"Компания";display:block;font-size:13px;font-weight:600;color:var(--on-dark-soft);margin-bottom:2px}
+  .ftr ul+ul::before{content:"Квесты"}
+  .ftr .legal{grid-column:1/-1;order:5;border-top:1px solid rgba(255,255,255,.12);padding-top:20px;gap:6px;line-height:1.35}
+}
+
+
+/* ——— Окно ——— */
+.modal{position:fixed;inset:0;z-index:400;background:rgba(30,29,29,.72);display:grid;place-items:center;padding:16px;animation:fadeIn .25s ease}
+.modal__box{position:relative;width:min(860px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;overflow-x:hidden;background:#F3F1F6;border-radius:24px;padding:36px 34px 34px;display:grid;grid-template-columns:1fr 1fr;gap:28px 48px}
+.modal .x{position:absolute;right:14px;top:14px;z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background-color .2s}
+@media (hover:hover){.modal .x:hover{background:var(--magenta)}}
+.modal__l{position:relative;min-height:330px;overflow:hidden;margin:-36px 0 -34px -34px;padding:36px 0 0 34px}
+.modal__slogan{margin:0;font-weight:900;font-size:40px;line-height:1.08;text-transform:uppercase;color:var(--ink)}
+.modal__slogan span{color:var(--purple)}
+.modal__orbit{position:absolute;width:300px;height:300px;left:34px;top:170px}
+.modal__orbit>*{position:absolute;inset:0;width:100%;height:100%}
+.modal__r h3{margin:4px 0 14px;font-size:24px;font-weight:900;text-transform:uppercase}
+.modal__contacts{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.modal__contacts>div:first-child{display:flex;flex-direction:column}
+.modal__phone{color:var(--purple);font-weight:700;font-size:17px;text-decoration:none}
+.modal__mail{color:var(--ink);font-weight:500;font-size:15px;text-decoration:none}
+@media (hover:hover){.modal__phone:hover,.modal__mail:hover{text-decoration:underline}}
+.modal__soc{display:flex;gap:8px}
+.modal__soc a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--purple);transition:background-color .2s,color .2s}
+.modal__soc svg{width:30px;height:30px}
+@media (hover:hover){.modal__soc a:hover{background:var(--purple);color:#fff}}
+.modal__lead{margin:26px 0 12px;font-size:14px;line-height:1.4}
+.form--stack{flex-direction:column;gap:10px}
+.form--stack input,.form--stack .btn{flex:0 0 auto;width:100%}
+.btn--call{background:var(--purple);color:#fff;font-weight:900;text-transform:uppercase;font-size:14px;border-radius:5px}
+@media (hover:hover){.btn--call:hover{filter:brightness(1.15)}}
+.modal .form input{background:#fff;border-radius:5px}
+.modal .form__note{color:var(--ink-soft)}
+.modal .form__note a{color:var(--ink)}
+.modal .form__ok{color:var(--purple)}
+@media (max-width:719px){
+  .modal__box{grid-template-columns:1fr;padding:56px 22px 26px;gap:0}
+  .modal__l{min-height:0;margin:0;padding:0}
+  .modal__slogan{font-size:30px}
+  .modal__orbit{display:none}
+  .modal__r h3{margin-top:22px;font-size:20px}
+}
+@keyframes fadeIn{from{opacity:0}}
+.modal__box{animation:boxIn .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes boxIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.modal.closing{transition:opacity .2s ease;opacity:0}
+details[open] .ans{animation:ansIn .28s ease}
+@keyframes ansIn{from{opacity:0;transform:translateY(-6px)}}
+
+.off,.off *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.pre,.pre-right{opacity:1;transform:none}.ball-layer,.intro{display:none}}
+</style>
+<style>
+/* заголовки переносятся ровнее: без одиноких слов и висящих предлогов в последней строке */
+h1,h2,h3{text-wrap:balance}
+/* отзывы: карточки одной высоты, подпись прижата к низу */
+.rv{align-items:stretch}.rv__card figcaption{margin-top:auto}
+/* мелкий текст в подвале крупнее */
+.legal{font-size:13px}
+/* иконки соцсетей в мобильном меню — под палец */
+@media (max-width:959px){.mnav .soc a{width:40px;height:40px}.mnav .soc svg{width:20px;height:20px}}
+.lb{background:rgba(15,14,14,.97)}
+
+/* жёлтая карточка: тёмный текст вместо белого — белый на жёлтом почти не читался */
+.card--yellow h3,.card--yellow p{color:var(--ink)}
+.card--yellow .gbtn{border-color:var(--ink);color:var(--ink)}
+.card--yellow .gbtn__arr{background:var(--ink);color:var(--yellow)}
+@media (max-width:959px){.slogan .br-d{display:none}}
+
+/* отзывы-скриншоты, как в оригинале: листалка карточек, по клику — во весь экран, одна карточка — видео */
+.rvp{margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:12px}
+.rvp__m{position:relative;display:block;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#1d1c1c}
+.rvp__m img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .3s}
+@media (hover:hover){.rvp__m:hover img{transform:scale(1.03)}}
+.rvp__vid i{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.55)}
+.rvp__vid i::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.rvp figcaption{text-align:center;font-size:13px;line-height:1.3;color:var(--ink-soft)}
+.rvp figcaption b{display:block;color:var(--ink);font-size:14px;font-weight:600}
+.lbx{position:fixed;inset:0;z-index:400;background:rgba(15,14,14,.97);display:flex;align-items:center;justify-content:center;padding:56px 16px}
+.lbx img{max-width:100%;max-height:100%;border-radius:10px;object-fit:contain}
+.lbx button{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;width:46px;height:46px;border-radius:50%;font-size:24px;cursor:pointer}
+.lbx .lbx__x{top:12px;right:12px}.lbx .lbx__p{left:12px;top:50%;margin-top:-23px}.lbx .lbx__n{right:12px;top:50%;margin-top:-23px}
+@media (max-width:959px) and (min-width:640px){.leadz .form{grid-template-columns:1fr 1fr}.leadz .form button{grid-column:1/-1}}
+
+/* ═════════ ДИЗАЙН-СИСТЕМА: единые размеры текста и отступы для всех страниц ═════════
+   H1 — заголовок страницы, H2 — заголовок раздела, H3 — заголовок карточки/пункта,
+   lead — вводный абзац, body — основной текст, small — подписи и согласия. */
+:root{
+  --fs-h1:clamp(32px,4.4vw,56px);--lh-h1:1.05;
+  --fs-h2:clamp(26px,3vw,40px);--lh-h2:1.1;
+  --fs-h3:clamp(17px,1.4vw,20px);--lh-h3:1.25;
+  --fs-lead:clamp(16px,1.25vw,18px);--lh-lead:1.5;
+  --fs-body:15px;--lh-body:1.55;
+  --fs-small:13px;--lh-small:1.45;
+  --sp-sec:clamp(48px,6vw,88px);--sp-head:clamp(20px,2.2vw,32px);
+}
+@media (max-width:640px){:root{--fs-body:15px}}
+/* заголовки страниц */
+.cover h1,.tb22 h1,.tb255 h1,body.sub main h1{font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:900;letter-spacing:-.01em}
+/* заголовки разделов — один стиль везде */
+.tb h2,.h2,.tb128 h3,.tb489 h2,.tb1106 h2{font-size:var(--fs-h2);line-height:var(--lh-h2);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.tb60 h2,.tb677 h2,.tb128 h3{margin-bottom:0}
+.tb .sub{margin-top:14px;font-size:var(--fs-lead);line-height:var(--lh-lead)}
+.tb677 h2,.tb128 h3{margin-bottom:var(--sp-head)}
+/* заголовки карточек и пунктов */
+.feat h3,.steps h3,.story h3,.card h3,.qc__t,.case__tx h3{font-size:var(--fs-h3);line-height:var(--lh-h3);font-weight:800;text-transform:uppercase}
+.tabw .tb128 h3,.seo h3{font-size:var(--fs-h3);line-height:var(--lh-h3);text-transform:none;font-weight:800}
+/* основной текст */
+.tb .tx,.tb106 .tx,.tb218 .tx,.feat p,.steps p,.qc__d,.story .tx,.tabw .tb128 .tx{font-size:var(--fs-body);line-height:var(--lh-body)}
+.cover p,.tb22 .tx,.tb255 .tx{font-size:var(--fs-lead);line-height:var(--lh-lead)}
+/* мелкий текст */
+.form__note,.note,.legal,.tag,.qc__tags span,.rvp figcaption{font-size:var(--fs-small);line-height:var(--lh-small)}
+/* ритм разделов */
+.tb{padding-block:var(--sp-sec)}
+.tb60{padding-bottom:0}.tb60+.tb{padding-top:var(--sp-head)}
+.tb128+.tb{padding-top:var(--sp-head)}
+.tb61{padding-bottom:0}.tb61 h2{font-size:clamp(40px,5vw,56px)}
+
+/* главная: разделы в обычной вёрстке */
+.trust .h2,.faq .h2,.seo .h2{font-size:var(--fs-h2);line-height:var(--lh-h2)}
+.faq,.reviews{padding-block:var(--sp-sec)}
+.mflow h1,.mflow h2,.cats.mflow h2,.about.mflow h1,.why.mflow h2{font-size:var(--fs-h2)!important;line-height:var(--lh-h2)}
+.cats.mflow .card h3{font-size:var(--fs-h3);line-height:var(--lh-h3)}
+.cats.mflow .card p,.about.mflow .lead-txt,.why.mflow .t{font-size:var(--fs-body);line-height:var(--lh-body)}
+summary{font-size:var(--fs-body)}
+
+/* «Почему Questern»: тёмная лента от края до края со скошенными краями, без закруглённого конца посреди экрана */
+.why:not(.mflow) .pill2{display:none}
+.why:not(.mflow) .pill{left:0!important;width:100%!important;top:0!important;height:100%!important;background:var(--dark);clip-path:polygon(0 0,100% 8.75vw,100% 100%,0 calc(100% - 8.75vw));transform:none!important;opacity:1!important}
+.why:not(.mflow) .pill>img{display:none}
+
+/* ── правки по второй проверке ── */
+@media (min-width:960px){.cats.mflow{width:var(--col);max-width:calc(100% - 40px);margin:0 auto;padding-left:0;padding-right:0;gap:18px}.cats.mflow .card p{font-size:var(--fs-body)}}
+/* шары-полукруги, срезанные кривыми краями тёмного блока, убраны */
+.dtop .m1,.dtop .y1,.dbot .p3,.dbot .y2{display:none}
+/* орбита в «Если квест…» на телефоне и планшете срезалась подвалом */
+@media (max-width:959px){.slogan .orbit{display:none}}
+.rv__more{margin-top:20px}
+/* ═════ Наклонная тёмная лента (вместо блоков Тильды) ═════ */
+.slant{--s:clamp(28px,6vw,80px);position:relative;color:#fff;padding:calc(var(--s) + clamp(36px,4.5vw,64px)) 0;margin:clamp(16px,2vw,32px) 0;isolation:isolate}
+.slant::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--dark,#313030);clip-path:polygon(0 0,100% var(--s),100% 100%,0 calc(100% - var(--s)))}
+main>.slant:last-child,main>div:last-child>.slant:only-child{margin-bottom:0;padding-bottom:clamp(48px,6vw,80px)}
+main>.slant:last-child::before,main>div:last-child>.slant:only-child::before{clip-path:polygon(0 0,100% var(--s),100% 100%,0 100%)}
+.slant h2{color:#fff;margin:0}
+.slant h2 em{font-style:normal;color:var(--yellow)}
+.slant h2 em.pu{color:#B99BE6}
+/* «Почему Questern / Что важно знать» */
+.why4{list-style:none;margin:clamp(24px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,4vw,64px);max-width:980px}
+.why4 li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:16px;align-items:start;font-size:var(--fs-lead);line-height:1.45}
+.why4 .dot{width:28px;height:28px;border-radius:50%;margin-top:-1px}
+.dot--y{background:var(--yellow)}.dot--p{background:var(--purple)}
+@media (max-width:640px){.why4{grid-template-columns:1fr;gap:18px}.why4 li{grid-template-columns:22px minmax(0,1fr);gap:14px;font-size:var(--fs-body)}.why4 .dot{width:22px;height:22px;margin-top:0}}
+/* форма заказа */
+.lead2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(32px,5vw,80px);align-items:start}
+.lead2__h{font-size:var(--fs-h2);line-height:var(--lh-h2);text-transform:uppercase;font-weight:900}
+.lead2__form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px}
+.lead2__form input{height:54px;border:0;border-radius:10px;padding:0 18px;font:400 16px var(--font);background:#fff;color:var(--ink);min-width:0}
+.lead2__form .btn{height:54px;padding:0 28px;border-radius:10px;background:var(--yellow);color:var(--ink);font-weight:800;text-transform:uppercase;font-size:14px;border:0;cursor:pointer;white-space:nowrap}
+.lead2__note{margin:14px 0 0;font-size:var(--fs-small);line-height:var(--lh-small);color:rgba(255,255,255,.6)}
+.lead2__note a{color:inherit}
+.lead2 .form__ok{color:#fff;font-size:var(--fs-body);margin:12px 0 0}
+@media (max-width:959px){.lead2{grid-template-columns:1fr}.lead2__form{grid-template-columns:1fr 1fr}.lead2__form .btn{grid-column:1/-1}}
+@media (max-width:560px){.lead2__form{grid-template-columns:1fr}}
+@media (min-width:960px) and (max-width:1199px){.lead2__form{grid-template-columns:1fr 1fr}.lead2__form .btn{grid-column:1/-1}}
+.slant h2{font-size:var(--fs-h2);line-height:var(--lh-h2);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.slant .wrap{width:var(--tcol,1160px);max-width:calc(100% - 40px);margin:0 auto}
+@media (min-width:960px){.lead2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.lead2__h br{display:none}
+/* ритм: между разделами один шаг, заголовок раздела прижат к своему содержимому */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.slant .wrap{width:var(--col);max-width:calc(100% - 40px);margin:0 auto}
+.slant h2{font-size:var(--fs-h2);line-height:var(--lh-h2);font-weight:900;text-transform:uppercase}
+.lead2__h br{display:none}
+
+/* все заголовки разделов — слева, по одной линии с контентом */
+.dbot h2,.seo .h2,.trust .h2{text-align:left}
+.slogan .orbit{display:none}
+.dbot h2{left:max(20px,calc(50% - var(--col) / 2))!important;width:min(var(--col),calc(100% - 40px))!important}
+
+/* третья проверка */
+.ball-layer{z-index:-1!important}
+.dbot h2{font-size:var(--fs-h2)!important;line-height:var(--lh-h2)!important}
+.about h1{font-size:var(--fs-h2)!important;line-height:var(--lh-h2)!important}
+.cats.mflow{align-items:start}
+.seo h3{text-transform:uppercase;color:var(--ink);font-size:var(--fs-h3)}
+.lead2__form{grid-template-columns:1fr 1fr!important}.lead2__form .btn{grid-column:1/-1}
+@media (max-width:560px){.lead2__form{grid-template-columns:1fr!important}}
+.ftr li a,.ftr .legal a,.ftr__col a{display:inline-block;padding:6px 0}
+.ftr .soc a{display:grid!important;place-items:center;padding:0!important}
+
+/* ═════ иерархия: одинаковый шаг «заголовок раздела → содержимое» на всех страницах ═════ */
+:root{--gap-h:clamp(20px,2.2vw,32px)}
+main h2,main .h2,.ph1{margin-bottom:var(--gap-h)}
+main h2+.sub,main .h2+.sub,.ph1+.sub,main h2+p.sub{margin-top:calc(var(--gap-h) * -.5)!important;margin-bottom:var(--gap-h)}
+.steps,.proud,.feat,.why4,.gal,.tcgrid,.qgrid,.rv,.marquee,.faq__cols,.posts{margin-top:0!important}
+.tb:has(>.wrap>h2:only-child)+.tb,.tb60+.tb{padding-top:0!important}
+.tb>.wrap>h2:last-child,.tb60 h2{margin-bottom:var(--gap-h)}
+.slant h2{margin-bottom:0}.slant .why4{margin-top:var(--gap-h)}
+.lead2__h{margin-bottom:0}
+
+.trust .h2,.faq .h2,.seo .h2{margin-bottom:var(--gap-h)}
+.cats.mflow h2{margin-bottom:calc(var(--gap-h) - 14px)}
+.slant .why4{margin-top:var(--gap-h)!important}
+
+/* отзывы: ритм карточки и навигации */
+.rvp figcaption{margin:0!important;min-height:0!important;padding:0!important;border:0!important}
+.rv--img+.rv__nav,.rv__nav{margin-top:var(--gap-h)!important}
+.rv__more{margin-top:16px!important;margin-bottom:0}
+
+/* ритм секций главной = как на внутренних: половина шага сверху и снизу */
+.faq,.reviews,.seo{padding-block:calc(var(--sp-sec) / 2)!important}
+.seo .h2{text-align:left}
+
+.cats.mflow{padding-block:calc(var(--sp-sec) / 2)!important}
+.about.mflow{padding-bottom:calc(var(--sp-sec) / 2)!important}
+
+.seo__cols>div>:first-child{margin-top:0!important}
+.seo h3{margin:12px 0 0!important}
+
+/* горизонтальные ленты: до края экрана, начало по колонке */
+@media (max-width:1199px){
+.rv,.car__track,.gal,.qf__g,.yfilter{margin-inline:-20px!important;padding-inline:20px!important;scroll-padding-inline:20px!important;max-width:none!important;width:auto!important}
+}
+
+/* футер: e-mail и телефон не рвутся; если не помещаются в две колонки — каждый на всю строку */
+.ftr__col a[href^="mailto"],.ftr__col a[href^="tel"]{white-space:nowrap;overflow-wrap:normal!important}
+@media (max-width:420px){.ftr__col:nth-child(2)>div{grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <svg class="i7" id="i7" aria-hidden="true"></svg>
+  <div class="ilogo" id="ilogo"><svg class="qsvg" viewBox="0 0 1024 244" fill="none" aria-hidden="true"><defs><linearGradient id="qbI" x1="158" y1="195" x2="256" y2="242" gradientUnits="userSpaceOnUse"><stop stop-color="#C9961A"/><stop offset=".55" stop-color="#E0A81C" stop-opacity=".75"/><stop offset="1" stop-color="#F9AF15" stop-opacity="0"/></linearGradient><linearGradient id="qRay" x1="175.5" y1="207.0" x2="607.4" y2="785.6" gradientUnits="userSpaceOnUse"><stop stop-color="#FFD97A" stop-opacity=".95"/><stop offset=".25" stop-color="#F9AF15" stop-opacity=".55"/><stop offset="1" stop-color="#F9AF15" stop-opacity="0"/></linearGradient><filter id="qSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></defs><g class="qtail" style="transform-origin:159.6px 183.0px"><polygon class="qray" style="transform-origin:175.5px 207.0px" filter="url(#qSoft)" fill="url(#qRay)" points="193.0,195.0 158.0,219.0 409.1,936.3 809.4,639.6"/><path class="qbeam" fill="url(#qbI)" d="M166.60 242.76C165.66 242.37 165.00 241.28 165.00 240.08C165.00 239.47 164.78 238.54 164.50 238.00C164.22 237.46 164.00 236.79 164.00 236.50C164.00 236.22 163.55 235.09 163.00 234.00C162.45 232.91 162.00 231.78 162.00 231.50C162.00 231.21 161.78 230.54 161.50 230.00C161.22 229.46 161.00 228.79 161.00 228.50C161.00 228.21 160.78 227.54 160.50 227.00C160.22 226.46 160.00 225.79 160.00 225.50C160.00 225.21 159.78 224.54 159.50 224.00C159.22 223.46 159.00 222.79 159.00 222.50C159.00 222.21 158.78 221.54 158.50 221.00C157.45 218.94 158.00 217.05 159.96 215.99C160.46 215.72 161.44 215.10 162.12 214.63C163.57 213.62 165.25 212.48 166.50 211.66C169.53 209.67 170.93 208.72 172.88 207.37C173.56 206.90 174.52 206.29 175.01 206.02C175.50 205.76 176.46 205.04 177.14 204.43C177.82 203.82 179.17 202.92 180.13 202.43C181.10 201.95 182.45 201.05 183.13 200.43C183.82 199.82 185.17 198.92 186.13 198.43C187.10 197.95 188.50 197.00 189.24 196.34C190.52 195.19 190.66 195.12 192.00 195.12C193.34 195.12 193.49 195.19 194.75 196.33C195.49 196.99 196.44 197.71 196.86 197.93C197.28 198.15 198.18 198.82 198.86 199.43C199.54 200.04 200.50 200.76 200.99 201.02C202.26 201.71 204.16 203.05 205.76 204.38C206.52 205.01 207.55 205.78 208.06 206.08C210.08 207.29 211.35 208.18 212.71 209.34C213.49 210.00 214.46 210.72 214.87 210.94C215.28 211.15 216.18 211.82 216.87 212.43C217.56 213.03 218.54 213.77 219.05 214.08C221.05 215.27 222.35 216.18 223.71 217.34C224.49 218.00 225.46 218.72 225.88 218.94C226.29 219.15 227.18 219.82 227.86 220.43C228.54 221.04 229.44 221.71 229.86 221.93C230.28 222.14 231.02 222.63 231.50 223.00C231.98 223.37 232.71 223.87 233.12 224.09C234.29 224.73 236.24 226.12 237.76 227.38C238.52 228.01 239.55 228.78 240.06 229.08C242.08 230.29 243.35 231.18 244.71 232.34C245.49 233.00 246.46 233.72 246.88 233.94C247.29 234.15 248.18 234.82 248.86 235.43C249.54 236.04 250.50 236.76 250.99 237.02C251.91 237.53 253.88 238.84 255.06 239.76C255.96 240.45 255.97 241.45 255.10 242.27L254.46 242.88L210.79 242.92C186.78 242.95 166.89 242.87 166.60 242.76Z"/><path class="qstick" fill="#fff" d="M188.00 188.00L153.00 211.00L142.15 194.48A20.94 20.94 0 0 1 177.15 171.48Z"/></g><path fill="#fff" d="M87.88 206.75C80.25 206.24 74.55 205.48 71.25 204.50C70.36 204.24 68.72 203.79 67.62 203.50C61.71 201.97 60.30 201.49 57.14 199.96C56.04 199.43 55.03 199.00 54.89 199.00C54.52 198.99 50.60 197.01 49.31 196.17C48.72 195.80 47.49 195.08 46.56 194.59C45.63 194.09 44.48 193.38 44.00 193.01C43.52 192.65 42.51 191.93 41.75 191.43C37.01 188.27 32.11 184.06 27.57 179.25C24.03 175.49 17.92 167.31 16.38 164.25C16.00 163.49 15.32 162.31 14.87 161.62C14.04 160.35 13.02 158.35 10.89 153.88C10.24 152.50 9.61 151.18 9.48 150.95C9.24 150.49 6.88 143.68 5.76 140.25C5.10 138.22 4.61 136.22 3.50 131.00C3.22 129.69 2.81 127.89 2.59 127.00C1.26 121.52 0.54 109.16 0.97 99.13C1.24 92.81 1.68 88.85 2.50 85.12C2.78 83.89 3.23 81.75 3.52 80.38C4.71 74.53 5.90 69.87 6.50 68.62C6.86 67.87 7.50 66.03 7.89 64.62C8.09 63.94 8.40 62.98 8.59 62.50C8.78 62.02 9.19 60.95 9.51 60.12C9.82 59.30 10.27 58.34 10.51 58.00C10.74 57.66 11.02 57.09 11.12 56.75C11.23 56.41 11.75 55.21 12.28 54.10C12.81 52.98 13.25 51.99 13.25 51.89C13.25 51.79 13.63 51.13 14.10 50.42C14.57 49.71 15.29 48.51 15.70 47.75C17.39 44.63 17.89 43.82 18.77 42.75C19.28 42.13 19.87 41.23 20.10 40.75C20.62 39.63 25.24 33.79 28.02 30.73C32.10 26.24 37.51 21.40 41.32 18.83C42.18 18.25 43.58 17.24 44.44 16.58C45.30 15.92 46.34 15.21 46.74 15.00C48.01 14.34 50.80 12.70 51.73 12.07C52.22 11.73 53.36 11.12 54.25 10.71C55.14 10.29 57.24 9.29 58.90 8.48C60.56 7.66 62.08 7.00 62.27 7.00C62.46 7.00 63.18 6.78 63.87 6.51C65.27 5.96 69.01 4.72 71.50 3.98C75.20 2.88 83.84 1.46 89.68 1.00C91.36 0.86 93.22 0.62 93.80 0.45C94.50 0.26 97.44 0.12 102.11 0.07C108.16 -0.00 109.51 0.05 110.30 0.37C110.83 0.58 112.58 0.86 114.19 1.00C120.16 1.52 129.12 3.32 131.62 4.51C132.18 4.76 133.64 5.33 134.88 5.77C136.11 6.20 137.62 6.73 138.23 6.95C138.84 7.16 139.80 7.59 140.36 7.90C140.92 8.21 142.78 9.16 144.50 10.01C146.22 10.86 147.96 11.81 148.38 12.11C148.79 12.41 150.19 13.30 151.50 14.08C152.81 14.87 154.29 15.81 154.79 16.19C155.29 16.57 156.42 17.40 157.29 18.04C163.63 22.70 172.17 31.81 176.42 38.46C177.19 39.65 178.15 41.12 178.57 41.73C178.99 42.33 179.81 43.74 180.38 44.85C180.95 45.96 181.79 47.55 182.24 48.38C183.60 50.84 183.90 51.49 185.13 54.62C185.78 56.27 186.42 57.76 186.55 57.93C186.84 58.28 189.00 64.91 189.00 65.43C189.00 65.79 189.92 68.82 190.74 71.19C191.07 72.15 191.88 76.07 192.47 79.62C194.70 93.02 194.70 108.89 192.48 122.38C191.67 127.27 190.99 130.56 190.57 131.62C190.36 132.18 190.10 133.02 189.99 133.50C189.89 133.98 189.51 135.44 189.14 136.75C187.39 143.02 187.32 143.22 185.90 146.34C185.40 147.43 185.00 148.43 185.00 148.57C185.00 148.71 184.79 149.28 184.53 149.85C184.27 150.41 183.80 151.49 183.48 152.25C183.16 153.01 182.76 153.79 182.60 154.00C182.43 154.21 181.60 155.72 180.76 157.38C178.99 160.82 177.13 163.78 174.00 168.15C173.52 168.82 172.20 170.29 171.06 171.42C169.79 172.68 169.00 173.66 169.00 173.98C169.00 174.71 155.71 188.00 154.97 188.00C154.65 188.00 153.87 188.59 153.00 189.50C151.97 190.57 151.37 191.00 150.91 191.00C150.52 191.00 150.16 191.20 150.00 191.50C149.83 191.81 149.47 192.00 149.05 192.00C148.58 192.00 148.11 192.30 147.50 193.00C146.90 193.68 146.42 194.00 145.98 194.00C145.62 194.00 145.12 194.22 144.88 194.50C144.63 194.78 144.30 195.00 144.15 195.00C143.86 195.01 142.05 195.93 140.12 197.06C139.47 197.44 138.51 197.86 137.98 198.00C137.45 198.15 136.96 198.37 136.88 198.50C136.79 198.63 136.26 198.86 135.68 199.02C135.10 199.17 133.84 199.67 132.88 200.12C130.40 201.29 128.24 201.98 122.25 203.52C121.08 203.82 119.39 204.27 118.50 204.51C112.05 206.29 97.30 207.36 87.88 206.75ZM943.38 190.21C941.59 190.09 937.48 189.77 934.25 189.49C931.02 189.22 927.84 189.00 927.19 189.00C926.54 189.00 924.46 188.79 922.57 188.52C920.67 188.26 917.66 187.97 915.88 187.88C914.09 187.78 912.48 187.59 912.31 187.45C911.88 187.09 911.92 185.30 912.48 180.50C912.75 178.23 913.21 173.56 913.50 170.12C913.79 166.69 914.24 162.02 914.50 159.75C915.51 151.05 916.05 138.76 916.41 116.38C916.59 104.94 916.22 89.24 915.61 82.88C915.15 78.10 915.15 76.39 915.59 76.03C915.94 75.74 919.25 75.26 924.25 74.78C925.69 74.64 927.89 74.41 929.12 74.27C930.36 74.13 933.57 73.79 936.25 73.50C938.93 73.21 942.42 72.76 944.00 72.50C949.50 71.58 956.45 70.90 957.13 71.21C957.47 71.36 957.75 71.63 957.75 71.81C957.75 71.98 958.26 73.12 958.88 74.34C959.49 75.56 960.00 76.71 960.00 76.90C960.00 77.08 960.21 77.72 960.47 78.31C960.73 78.89 961.20 80.05 961.51 80.88C961.82 81.70 962.22 82.54 962.40 82.75C962.57 82.96 963.05 83.97 963.47 85.01C963.88 86.04 964.40 87.22 964.61 87.63C964.82 88.04 965.00 88.52 965.00 88.71C965.00 88.89 965.37 89.68 965.83 90.46C966.28 91.24 966.98 92.55 967.37 93.38C969.02 96.88 970.34 99.51 971.49 101.59C972.17 102.80 972.83 104.11 972.96 104.49C973.09 104.87 973.52 105.66 973.91 106.26C974.73 107.50 976.62 110.84 977.01 111.74C977.16 112.08 977.84 113.18 978.52 114.18C979.20 115.18 979.87 116.29 980.01 116.65C980.24 117.26 981.41 119.18 982.58 120.87C984.03 122.96 985.00 124.50 985.00 124.72C985.00 125.17 987.01 127.50 987.41 127.50C987.78 127.50 987.80 126.43 987.67 115.81C987.52 102.72 986.95 88.28 986.40 83.38C985.83 78.24 985.64 72.40 986.04 72.09C986.75 71.55 1022.51 72.44 1023.10 73.01C1023.35 73.25 1022.95 76.06 1022.39 78.12C1021.94 79.74 1021.30 83.99 1021.02 87.14C1020.89 88.51 1020.62 91.26 1020.41 93.25C1019.86 98.34 1019.28 105.80 1018.99 111.38C1018.86 113.99 1018.61 117.36 1018.44 118.88C1018.00 122.81 1018.00 152.12 1018.45 155.82C1018.63 157.30 1018.88 160.34 1019.00 162.57C1019.31 168.09 1019.94 174.77 1020.63 179.88C1020.97 182.43 1021.11 184.29 1020.98 184.53C1020.80 184.87 1019.90 184.95 1014.45 185.09C1010.97 185.18 1003.21 185.27 997.21 185.30C985.21 185.36 985.86 185.44 985.02 183.77C983.72 181.19 982.73 179.39 982.41 179.03C982.22 178.81 981.30 177.07 980.37 175.16C979.44 173.25 978.30 171.12 977.84 170.41C977.38 169.71 977.00 168.99 977.00 168.82C977.00 168.46 975.16 164.87 974.21 163.38C973.86 162.82 973.15 161.47 972.62 160.38C972.10 159.28 971.40 157.95 971.07 157.42C970.18 156.00 969.56 154.88 968.21 152.27C967.54 150.97 966.84 149.73 966.65 149.52C966.46 149.30 965.55 147.66 964.63 145.88C963.71 144.09 962.75 142.40 962.51 142.12C962.26 141.85 961.46 140.50 960.74 139.12C960.01 137.75 959.29 136.40 959.14 136.12C959.00 135.85 958.58 135.23 958.21 134.75C957.85 134.27 957.13 133.09 956.61 132.12C956.10 131.16 955.38 129.94 955.02 129.40C953.46 127.05 952.00 124.70 952.00 124.53C952.00 124.42 951.33 123.45 950.50 122.36C949.68 121.27 949.00 120.27 949.00 120.15C949.00 119.64 947.59 117.75 947.21 117.75C946.59 117.75 946.28 118.95 945.86 122.99C945.66 124.99 945.44 126.79 945.38 127.00C945.32 127.21 945.09 130.75 944.87 134.88C944.23 146.90 944.41 163.81 945.26 172.62C945.79 178.15 946.24 181.54 946.61 182.78C946.83 183.50 947.00 184.37 947.00 184.71C947.00 185.05 947.25 186.31 947.55 187.52C948.00 189.34 948.04 189.78 947.76 190.11C947.59 190.32 947.26 190.48 947.03 190.46C946.81 190.44 945.16 190.32 943.38 190.21ZM499.88 189.85C496.37 189.51 492.12 188.89 490.62 188.49C489.66 188.23 487.65 187.73 486.16 187.36C483.66 186.75 481.72 186.15 479.10 185.16C478.54 184.95 477.39 184.38 476.56 183.89C475.72 183.40 474.89 183.00 474.71 182.99C474.52 182.99 474.09 182.77 473.75 182.50C473.41 182.23 473.05 182.01 472.95 182.01C472.61 181.99 469.51 179.73 467.07 177.71C465.50 176.40 462.59 173.04 461.32 171.07C457.85 165.65 456.36 160.67 456.14 153.72C456.03 149.97 456.19 149.47 457.63 149.17C458.18 149.06 459.41 148.75 460.38 148.50C462.30 147.98 465.47 147.34 470.25 146.50C473.55 145.92 477.54 145.13 479.00 144.78C479.48 144.66 480.38 144.44 481.00 144.29C484.23 143.50 485.82 143.22 486.03 143.43C486.16 143.56 486.15 144.72 486.00 146.21C485.62 150.23 485.87 152.17 487.16 155.23C488.97 159.49 490.79 161.67 494.12 163.51C494.95 163.96 495.79 164.46 496.00 164.62C497.25 165.59 502.99 166.75 506.60 166.75C509.08 166.75 514.19 165.96 515.65 165.35C517.43 164.61 520.61 162.69 521.92 161.58C522.83 160.82 523.49 159.95 524.11 158.71C524.91 157.10 525.00 156.73 525.00 154.87C525.00 152.00 524.34 150.82 521.54 148.63C520.39 147.73 519.34 147.00 519.19 147.00C519.05 147.00 518.47 146.78 517.90 146.52C517.34 146.26 516.20 145.79 515.38 145.49C514.55 145.19 513.42 144.74 512.88 144.48C511.59 143.89 509.28 143.22 506.12 142.52C501.62 141.51 498.43 140.71 497.64 140.38C497.22 140.20 495.92 139.81 494.75 139.51C489.97 138.30 485.68 136.99 484.50 136.37C483.96 136.09 482.33 135.45 478.67 134.09C478.14 133.90 477.05 133.32 476.25 132.81C475.45 132.29 473.96 131.37 472.96 130.75C470.80 129.43 466.64 125.51 465.13 123.38C464.54 122.55 463.75 121.26 463.38 120.50C463.00 119.74 462.56 118.96 462.39 118.75C461.32 117.44 460.25 111.79 460.25 107.53C460.26 104.29 460.93 99.92 461.75 97.78C462.24 96.51 463.70 93.65 464.83 91.75C466.45 89.01 472.06 83.04 473.97 82.03C474.33 81.83 475.27 81.17 476.05 80.56C477.63 79.32 486.03 75.00 486.85 75.00C487.14 75.00 487.70 74.83 488.10 74.62C488.51 74.41 489.52 74.08 490.35 73.88C491.19 73.69 492.78 73.32 493.88 73.07C494.98 72.81 496.02 72.52 496.19 72.41C496.84 72.01 503.03 71.51 507.25 71.51C512.02 71.52 518.43 72.03 519.62 72.50C520.04 72.66 521.05 72.90 521.88 73.03C523.47 73.29 524.81 73.64 528.25 74.70C530.60 75.42 531.89 75.99 534.88 77.60C535.98 78.20 537.33 78.93 537.89 79.22C538.45 79.51 539.30 80.10 539.77 80.53C540.24 80.95 541.24 81.79 542.00 82.39C544.00 83.98 547.47 87.84 548.60 89.74C550.16 92.37 552.00 96.00 552.00 96.46C552.00 96.70 552.21 97.51 552.47 98.26C552.73 99.01 553.03 100.32 553.12 101.18L553.30 102.73L552.47 103.23C552.02 103.51 551.30 103.81 550.89 103.90C550.47 103.99 549.84 104.26 549.50 104.50C548.90 104.91 545.91 106.05 542.98 106.99C542.21 107.23 540.86 107.77 539.98 108.19C538.01 109.12 536.16 109.87 535.00 110.21C534.52 110.35 533.51 110.70 532.75 111.00C531.99 111.30 530.98 111.67 530.50 111.82C530.02 111.97 529.33 112.30 528.96 112.55C527.79 113.35 527.00 113.05 527.00 111.79C527.00 111.56 526.82 111.04 526.60 110.62C526.38 110.21 526.04 109.35 525.84 108.70C525.22 106.65 523.22 103.97 521.22 102.51C520.24 101.80 519.25 101.14 519.03 101.06C518.81 100.98 518.34 100.73 518.00 100.50C515.55 98.85 507.37 98.00 502.25 98.86C499.35 99.35 497.75 100.03 495.79 101.60C493.53 103.41 493.35 103.65 492.76 105.51C492.13 107.52 492.12 108.44 492.72 110.53C493.32 112.62 493.58 113.11 494.85 114.52C495.41 115.15 496.19 116.08 496.57 116.58C496.95 117.08 498.08 118.01 499.07 118.65C500.06 119.28 501.16 120.00 501.50 120.24C502.36 120.83 504.39 121.73 505.75 122.11C511.09 123.60 512.74 124.09 513.48 124.41C513.95 124.61 514.79 124.87 515.35 124.99C515.91 125.11 517.16 125.39 518.12 125.62C519.09 125.85 520.89 126.26 522.12 126.54C526.14 127.43 528.60 128.05 529.88 128.50C532.44 129.40 534.39 130.00 534.75 130.01C534.96 130.01 535.58 130.23 536.12 130.50C536.67 130.77 537.22 130.99 537.33 130.99C537.67 131.01 539.86 132.04 540.25 132.37C540.46 132.55 541.27 133.03 542.05 133.45C543.85 134.40 544.74 135.02 546.61 136.61C548.47 138.20 551.74 142.27 552.56 144.04C553.67 146.40 554.00 147.19 554.00 147.49C554.00 147.65 554.17 148.11 554.38 148.51C555.03 149.76 555.78 153.98 555.92 157.12C556.04 159.96 555.91 161.37 555.26 164.00C554.89 165.49 552.95 169.51 551.70 171.34C549.80 174.14 546.18 177.58 542.97 179.62C542.33 180.04 541.31 180.72 540.71 181.14C540.11 181.56 538.50 182.39 537.12 182.98C535.75 183.58 533.89 184.41 533.00 184.83C532.11 185.25 530.81 185.73 530.12 185.91C529.44 186.08 528.42 186.39 527.88 186.60C527.33 186.81 526.58 186.98 526.22 186.99C525.86 187.00 525.11 187.16 524.55 187.36C524.00 187.55 523.00 187.79 522.33 187.88C521.67 187.97 520.45 188.25 519.62 188.50C517.34 189.20 511.44 189.79 505.88 189.87C503.12 189.92 500.43 189.91 499.88 189.85ZM437.38 189.09C436.96 189.04 435.11 188.77 433.25 188.50C427.57 187.64 421.17 187.25 408.19 186.95C394.10 186.62 368.34 186.96 357.88 187.61C347.16 188.27 347.49 188.26 347.33 187.85C347.25 187.64 347.37 186.33 347.58 184.92C348.67 177.99 349.61 170.28 350.00 165.09C350.14 163.28 350.37 161.20 350.51 160.47C350.65 159.73 350.88 157.16 351.01 154.75C351.15 152.34 351.39 148.63 351.53 146.50C351.68 144.37 351.86 131.82 351.93 118.62C352.05 95.41 351.95 89.31 351.23 76.78C351.05 73.57 351.06 72.35 351.27 72.10C351.60 71.70 352.53 71.78 355.75 72.51C358.50 73.13 362.47 73.70 366.17 74.02C367.80 74.16 369.80 74.38 370.62 74.50C371.45 74.63 373.25 74.80 374.62 74.88C376.00 74.96 379.21 75.22 381.75 75.45C387.76 76.00 416.38 76.07 421.00 75.55C422.58 75.37 425.29 75.12 427.03 75.00C428.76 74.87 431.24 74.61 432.53 74.41C437.94 73.57 439.55 73.43 439.78 73.79C439.90 73.97 439.99 75.98 439.99 78.25C439.99 80.52 440.13 86.47 440.29 91.47C440.56 99.90 440.55 100.60 440.16 100.88C439.66 101.24 438.42 101.16 434.62 100.50C429.05 99.53 423.38 99.18 411.38 99.07C402.02 98.98 399.08 99.03 395.62 99.36C389.02 100.00 387.74 100.16 386.12 100.57C385.30 100.78 384.10 101.02 383.47 101.11C381.36 101.40 381.48 100.96 380.63 111.75C380.09 118.50 380.10 118.70 380.89 118.90C382.05 119.19 395.51 118.82 399.12 118.40C407.10 117.47 410.75 116.96 412.88 116.51C416.79 115.67 420.99 115.14 421.28 115.43C421.48 115.63 421.47 117.74 421.28 122.79C421.13 126.69 420.88 133.34 420.72 137.57C420.52 142.81 420.33 145.39 420.12 145.68C419.85 146.04 419.64 146.06 418.47 145.81C415.41 145.16 413.66 144.72 413.23 144.49C412.78 144.25 410.17 143.70 407.12 143.21C406.30 143.07 404.61 142.79 403.38 142.59C396.21 141.39 380.93 141.19 379.88 142.27C379.60 142.57 379.58 143.89 379.78 150.12C379.91 154.25 380.07 157.87 380.14 158.18C380.27 158.79 381.91 159.36 386.88 160.53C389.32 161.11 389.64 161.12 401.00 161.12C411.56 161.11 412.99 161.06 416.62 160.57C418.82 160.26 422.59 159.78 425.00 159.50C428.95 159.03 432.44 158.49 436.58 157.70C437.79 157.47 438.09 157.49 438.40 157.79C438.70 158.09 438.82 159.68 439.02 166.02C439.16 170.34 439.42 177.14 439.60 181.12C439.80 185.47 439.84 188.55 439.71 188.81C439.49 189.24 439.10 189.29 437.38 189.09ZM626.62 188.99C622.09 188.89 616.52 188.68 614.25 188.53C611.98 188.39 607.91 188.19 605.21 188.10C602.50 188.01 600.16 187.85 600.00 187.75C599.78 187.62 599.84 186.65 600.24 183.91C600.53 181.90 600.87 178.14 601.01 175.56C601.14 172.98 601.37 168.91 601.51 166.50C601.86 160.58 602.49 127.99 602.49 115.57C602.50 104.10 602.70 105.00 600.20 105.00C599.47 104.99 597.41 104.82 595.62 104.61C590.76 104.05 581.04 103.86 577.25 104.26C575.53 104.45 573.67 104.60 573.12 104.61L572.12 104.62L572.17 101.79C572.20 100.23 572.34 97.98 572.48 96.79C572.62 95.60 572.86 92.60 573.00 90.12C573.14 87.65 573.38 84.67 573.51 83.50C573.65 82.33 573.86 79.84 573.97 77.97C574.08 76.10 574.26 74.44 574.35 74.29C574.59 73.90 576.67 73.93 579.38 74.37C580.61 74.57 583.14 74.85 585.00 75.00C586.86 75.15 589.16 75.38 590.12 75.51C591.09 75.64 593.62 75.86 595.75 76.00C597.88 76.14 600.58 76.39 601.75 76.56C604.76 77.01 627.85 77.00 630.62 76.55C631.73 76.38 634.02 76.13 635.73 75.99C642.42 75.48 655.67 73.38 658.49 72.38C659.85 71.90 661.40 71.88 661.58 72.35C661.65 72.54 661.78 73.53 661.87 74.54C661.95 75.55 662.24 77.61 662.50 79.12C662.76 80.64 663.21 84.12 663.49 86.88C663.78 89.62 664.24 93.84 664.53 96.25C664.81 98.66 665.00 101.19 664.96 101.88L664.88 103.12L664.00 103.10C663.52 103.09 660.65 102.94 657.62 102.78C653.05 102.53 651.01 102.55 645.50 102.86C638.37 103.27 633.09 103.87 632.53 104.33C632.23 104.58 632.20 105.73 632.34 111.25C632.61 122.39 633.01 134.38 633.26 139.38C633.83 150.27 634.27 157.23 634.49 158.90C634.63 159.88 634.85 162.75 635.00 165.28C635.14 167.81 635.37 170.89 635.51 172.12C635.64 173.36 635.86 176.12 635.99 178.25C636.12 180.38 636.42 183.55 636.66 185.29C637.15 188.87 637.04 189.28 635.66 189.21C635.23 189.19 631.16 189.09 626.62 188.99ZM769.38 189.09C768.96 189.04 767.16 188.78 765.38 188.51C756.70 187.18 740.82 186.63 717.75 186.86C702.66 187.01 699.38 187.11 685.88 187.86C682.12 188.07 679.53 188.12 679.39 187.98C679.24 187.84 679.31 186.74 679.57 185.06C680.74 177.45 681.61 170.27 682.00 165.09C682.14 163.28 682.37 161.20 682.51 160.47C682.65 159.73 682.88 157.10 683.02 154.62C683.16 152.15 683.39 148.44 683.54 146.38C683.69 144.31 683.86 131.77 683.93 118.50C684.05 95.14 683.96 89.52 683.23 76.78C683.05 73.57 683.06 72.35 683.27 72.10C683.60 71.70 684.54 71.78 687.75 72.50C690.50 73.12 694.47 73.70 698.04 74.01C699.60 74.15 702.15 74.43 703.70 74.63C705.25 74.83 707.19 75.00 708.00 75.00C708.81 75.00 711.42 75.20 713.80 75.43C717.40 75.79 720.79 75.87 734.12 75.87C745.66 75.87 750.93 75.78 753.00 75.55C754.58 75.37 757.28 75.12 759.00 75.00C760.72 74.87 763.19 74.61 764.50 74.41C770.41 73.50 771.33 73.43 771.68 73.91C771.91 74.22 772.00 75.49 772.00 78.36C772.00 80.57 772.13 86.47 772.29 91.47C772.56 99.97 772.55 100.60 772.15 100.89C771.66 101.24 770.83 101.19 766.75 100.50C761.00 99.54 755.32 99.19 743.71 99.06C730.85 98.93 723.90 99.33 718.50 100.51C717.33 100.77 715.91 101.05 715.33 101.13C713.37 101.42 713.47 101.04 712.63 111.75C712.09 118.50 712.10 118.70 712.89 118.90C714.05 119.19 727.51 118.82 731.12 118.40C739.10 117.47 742.75 116.96 744.88 116.51C748.79 115.67 752.99 115.14 753.28 115.43C753.48 115.63 753.47 117.74 753.28 122.79C753.13 126.69 752.88 133.34 752.72 137.57C752.52 142.81 752.33 145.39 752.12 145.68C751.85 146.04 751.64 146.06 750.47 145.81C747.41 145.16 745.66 144.72 745.23 144.49C744.78 144.25 742.17 143.70 739.12 143.21C738.30 143.07 736.61 142.79 735.38 142.59C728.21 141.39 712.93 141.19 711.88 142.27C711.60 142.57 711.58 143.89 711.78 150.12C711.91 154.25 712.07 157.87 712.14 158.18C712.27 158.79 713.91 159.36 718.88 160.53C721.32 161.11 721.65 161.12 733.00 161.12C743.57 161.12 744.99 161.07 748.62 160.57C750.83 160.26 754.59 159.78 757.00 159.50C760.95 159.03 764.44 158.49 768.58 157.70C769.79 157.47 770.09 157.49 770.40 157.79C770.70 158.09 770.82 159.70 771.02 166.19C771.16 170.60 771.42 177.40 771.60 181.29C771.80 185.56 771.84 188.55 771.71 188.81C771.49 189.24 771.11 189.29 769.38 189.09ZM813.50 187.23C793.78 185.95 785.77 185.35 785.17 185.11C784.76 184.95 784.72 184.73 784.87 183.15C784.96 182.17 785.18 180.42 785.37 179.25C785.56 178.08 785.79 176.28 785.88 175.25C785.97 174.22 786.25 172.14 786.50 170.62C787.14 166.83 788.57 149.39 788.89 141.50C788.96 139.78 789.19 134.04 789.40 128.75C790.00 114.19 789.95 95.97 789.28 85.12C788.99 80.31 788.59 75.25 788.39 73.88C787.75 69.27 787.66 67.34 788.08 67.18C788.29 67.10 791.20 67.19 794.54 67.38C797.89 67.57 803.38 67.85 806.75 68.00C810.12 68.15 813.27 68.33 813.75 68.40C814.23 68.47 815.84 68.61 817.33 68.72C820.51 68.96 820.87 69.17 820.49 70.55C820.35 71.06 820.27 72.86 820.30 74.55C820.37 77.44 820.41 77.63 820.89 77.70C821.20 77.74 822.14 77.24 823.27 76.41C824.29 75.67 825.80 74.72 826.63 74.32C827.45 73.91 828.52 73.34 829.00 73.04C830.34 72.22 832.44 71.28 834.38 70.64C837.55 69.59 839.51 69.00 839.81 69.00C839.98 69.00 840.68 68.78 841.37 68.52C845.24 67.04 855.96 66.62 861.98 67.70C863.68 68.00 865.20 68.35 865.35 68.47C865.50 68.60 866.30 68.88 867.12 69.10C870.26 69.94 871.18 70.24 873.12 71.06C874.23 71.53 875.80 72.38 876.62 72.95C877.45 73.53 878.24 74.00 878.38 74.00C879.59 74.00 887.58 81.62 888.75 83.90C888.96 84.30 889.70 85.53 890.41 86.62C891.11 87.72 891.77 88.91 891.87 89.25C891.97 89.59 892.19 90.10 892.36 90.38C892.54 90.65 892.85 91.44 893.06 92.12C893.28 92.81 893.70 93.99 894.00 94.75C895.57 98.66 896.08 102.23 895.94 108.31C895.83 112.90 895.52 115.27 894.71 117.62C893.28 121.75 892.70 123.33 892.16 124.54C891.48 126.06 889.51 129.08 887.64 131.45C885.76 133.84 881.22 137.72 878.25 139.47C877.49 139.92 876.42 140.60 875.88 140.98C875.33 141.37 873.52 142.28 871.88 143.00C870.23 143.73 868.65 144.47 868.38 144.64C867.84 144.98 862.62 146.75 862.15 146.75C861.99 146.75 861.61 146.92 861.31 147.14C860.79 147.50 860.78 147.58 861.11 148.22C861.30 148.60 861.95 149.46 862.55 150.14C863.15 150.82 864.04 151.99 864.53 152.75C865.02 153.51 865.81 154.59 866.28 155.16C866.74 155.72 867.46 156.72 867.88 157.38C869.45 159.90 870.15 160.94 870.89 161.89C871.32 162.43 872.04 163.55 872.50 164.38C872.96 165.20 873.64 166.27 874.00 166.75C875.28 168.42 881.00 179.26 881.00 180.02C881.00 180.15 881.44 181.19 881.97 182.32C883.27 185.06 883.56 186.14 883.11 186.52C882.86 186.72 879.23 186.87 871.07 187.02C864.64 187.13 857.56 187.30 855.33 187.38C852.65 187.49 851.12 187.45 850.79 187.27C850.34 187.03 849.00 184.62 849.00 184.06C849.00 183.73 846.89 179.10 846.57 178.70C846.42 178.52 845.56 176.83 844.66 174.95C843.76 173.07 842.63 170.99 842.16 170.33C841.69 169.67 841.23 168.86 841.13 168.55C840.89 167.75 839.04 164.53 838.32 163.66C838.00 163.27 837.17 161.98 836.47 160.79C835.77 159.60 834.94 158.34 834.63 158.00C834.31 157.66 833.50 156.55 832.82 155.55C830.50 152.12 824.73 145.46 822.38 143.50C821.80 143.02 820.44 141.86 819.36 140.93C817.17 139.03 816.36 138.81 816.40 140.12C816.50 143.37 817.09 158.89 817.41 166.75C818.09 183.42 818.18 186.61 817.95 187.06C817.83 187.30 817.48 187.48 817.18 187.46C816.87 187.44 815.22 187.34 813.50 187.23ZM267.75 186.00C264.45 185.76 260.49 185.02 259.32 184.41C258.88 184.19 258.31 184.00 258.04 184.00C257.77 184.00 257.06 183.78 256.46 183.51C255.87 183.23 255.18 183.01 254.95 183.01C254.34 183.00 249.76 180.73 247.23 179.19C241.71 175.81 234.95 169.10 232.05 164.10C231.49 163.13 230.87 162.21 230.69 162.05C230.50 161.90 229.76 160.50 229.04 158.95C228.31 157.40 227.34 155.34 226.88 154.38C225.58 151.67 224.70 149.09 223.51 144.50C223.20 143.33 222.80 141.98 222.61 141.50C221.66 139.13 220.30 130.99 219.58 123.38C218.95 116.81 218.95 103.33 219.57 96.50C220.36 87.79 221.65 79.10 222.26 78.36C222.46 78.13 223.01 78.06 224.20 78.14C225.12 78.20 232.46 78.37 240.50 78.51C248.54 78.66 255.32 78.84 255.56 78.91C256.12 79.07 256.15 80.88 255.64 84.26C255.44 85.57 255.15 88.10 255.00 89.88C254.85 91.67 254.59 93.91 254.43 94.88C254.22 96.07 254.12 100.37 254.12 108.50C254.12 118.83 254.18 120.65 254.56 122.52C254.80 123.70 255.00 125.05 255.00 125.51C255.00 128.42 257.68 141.39 258.49 142.36C258.62 142.52 259.05 143.54 259.46 144.63C259.86 145.73 260.36 146.96 260.57 147.38C260.77 147.79 261.14 148.56 261.40 149.09C261.65 149.61 262.31 150.65 262.86 151.38C263.42 152.12 264.16 153.13 264.50 153.62C265.06 154.43 266.37 155.49 268.95 157.22C270.97 158.57 276.84 158.68 280.38 157.43C281.76 156.94 282.42 156.58 285.85 154.40C287.44 153.39 290.86 149.16 292.05 146.73C295.48 139.67 296.02 138.09 297.50 130.75C297.79 129.31 298.24 127.11 298.51 125.88C300.08 118.52 300.71 105.28 300.23 89.53C299.94 80.04 299.94 79.16 300.32 78.89C301.14 78.29 330.67 77.67 331.36 78.24C331.59 78.43 331.75 79.38 331.86 81.20C331.94 82.67 332.20 86.63 332.42 90.00C332.97 98.33 332.97 110.30 332.41 117.50C331.90 124.14 331.14 130.14 330.50 132.75C330.24 133.78 329.79 135.81 329.50 137.25C329.21 138.69 328.76 140.69 328.49 141.68C328.22 142.68 328.00 143.65 328.00 143.84C328.00 144.22 326.87 147.83 326.51 148.62C326.09 149.54 325.00 152.41 325.00 152.61C325.00 153.04 322.90 157.65 322.49 158.12C322.25 158.40 321.65 159.41 321.17 160.38C318.86 164.92 313.26 171.66 309.33 174.61C308.53 175.21 307.57 175.97 307.21 176.29C306.44 176.97 303.68 178.73 302.73 179.15C302.38 179.31 301.59 179.76 300.98 180.15C299.58 181.05 297.72 181.98 297.31 181.99C297.14 182.00 296.58 182.22 296.07 182.50C295.55 182.78 294.94 183.00 294.71 183.00C294.48 183.00 293.69 183.21 292.96 183.47C287.39 185.42 284.16 185.93 276.50 186.09C273.27 186.15 269.33 186.11 267.75 186.00ZM99.88 173.14C101.66 172.95 103.45 172.67 103.85 172.51C104.24 172.36 105.09 172.13 105.72 172.00C109.39 171.23 114.94 169.33 116.45 168.33C116.90 168.03 117.80 167.59 118.45 167.35C119.10 167.11 119.79 166.78 120.00 166.62C120.21 166.46 121.11 165.97 122.00 165.52C122.89 165.07 123.90 164.43 124.24 164.11L124.85 163.51L124.25 162.69C123.92 162.24 122.35 160.27 120.76 158.30C119.17 156.34 117.30 153.99 116.59 153.09C115.88 152.19 114.81 150.93 114.19 150.29C113.58 149.65 112.66 148.54 112.15 147.82C111.63 147.10 110.87 146.27 110.46 145.97C110.04 145.67 109.50 145.09 109.24 144.68C108.57 143.57 105.78 140.57 99.56 134.28C96.50 131.19 94.00 128.47 94.00 128.24C94.00 128.01 94.42 127.54 94.94 127.19C95.45 126.85 96.55 125.96 97.38 125.22C98.21 124.48 99.67 123.26 100.63 122.51C101.59 121.76 102.99 120.59 103.74 119.92C104.49 119.24 105.53 118.42 106.04 118.10C106.55 117.78 107.46 117.02 108.05 116.41C108.64 115.80 109.80 114.85 110.62 114.30C111.45 113.74 112.46 112.93 112.88 112.49C113.29 112.05 114.24 111.23 115.00 110.67C115.76 110.11 116.99 109.12 117.75 108.46C120.86 105.76 124.55 102.75 124.75 102.75C125.22 102.75 125.75 103.07 125.75 103.36C125.75 103.52 126.26 104.63 126.88 105.81C127.49 106.99 128.00 108.11 128.00 108.31C128.00 108.75 129.49 111.93 131.30 115.38C131.67 116.06 132.49 117.74 133.13 119.11C133.77 120.47 134.55 121.93 134.86 122.36C135.17 122.78 135.83 123.94 136.32 124.93C136.82 125.92 138.02 127.97 138.99 129.48C139.96 130.99 140.85 132.49 140.97 132.80C141.09 133.12 141.66 133.99 142.23 134.75C142.80 135.51 143.50 136.60 143.78 137.19C144.06 137.77 144.38 138.25 144.49 138.25C144.88 138.25 145.28 137.52 145.73 135.96C145.98 135.09 146.35 133.98 146.56 133.50C147.17 132.05 148.00 129.41 148.00 128.89C148.00 128.63 148.22 127.67 148.48 126.77C148.97 125.11 149.21 124.01 149.86 120.38C150.06 119.28 150.38 117.64 150.58 116.75C151.56 112.43 151.94 100.60 151.30 94.00C151.00 90.83 150.66 88.85 149.48 83.38C149.21 82.14 149.00 80.93 149.00 80.69C149.00 80.45 148.78 79.60 148.52 78.81C148.26 78.02 147.97 76.94 147.88 76.41C147.71 75.38 147.55 74.99 145.65 70.66C145.29 69.85 145.00 69.08 145.00 68.95C145.00 68.53 142.71 63.92 142.12 63.13C141.81 62.71 141.19 61.70 140.74 60.88C140.30 60.05 139.42 58.74 138.78 57.97C138.15 57.19 137.14 55.94 136.56 55.19C134.43 52.48 129.01 47.61 126.50 46.15C125.61 45.63 124.54 44.95 124.12 44.65C123.71 44.35 122.64 43.79 121.75 43.41C120.86 43.03 119.90 42.61 119.62 42.48C119.00 42.18 116.86 41.58 114.78 41.10C113.90 40.90 112.97 40.62 112.70 40.47C111.96 40.08 106.23 39.50 103.00 39.51C99.36 39.51 93.91 40.09 92.70 40.60C92.18 40.82 91.54 41.00 91.26 41.00C90.46 41.00 84.81 42.85 83.50 43.54C83.02 43.79 82.55 44.00 82.46 44.00C82.36 44.00 81.63 44.44 80.83 44.97C80.03 45.50 78.85 46.23 78.22 46.59C75.94 47.86 70.34 52.98 68.32 55.62C67.69 56.45 66.75 57.58 66.23 58.12C65.71 58.67 64.85 59.82 64.33 60.66C63.80 61.51 62.95 62.83 62.43 63.60C61.90 64.37 60.85 66.26 60.08 67.81C59.32 69.36 58.55 70.79 58.38 71.00C58.21 71.21 57.95 71.71 57.80 72.12C57.66 72.54 57.30 73.49 57.00 74.25C56.71 75.01 56.08 76.81 55.60 78.25C55.13 79.69 54.58 81.21 54.39 81.62C53.33 83.87 51.78 92.19 50.70 101.38C50.28 104.96 50.28 116.04 50.70 119.62C51.84 129.32 53.33 137.00 54.52 139.32C54.78 139.84 55.00 140.40 55.00 140.57C55.00 140.73 55.23 141.46 55.50 142.18C55.77 142.91 56.24 144.15 56.52 144.94C57.11 146.53 58.27 148.97 59.00 150.12C59.26 150.54 59.84 151.61 60.28 152.50C60.72 153.39 61.46 154.63 61.93 155.25C62.39 155.87 63.37 157.19 64.09 158.19C67.85 163.36 74.30 168.81 78.62 170.46C79.45 170.78 80.48 171.19 80.91 171.38C81.35 171.56 82.13 171.80 82.66 171.89C83.19 171.99 83.94 172.22 84.31 172.42C86.24 173.39 94.12 173.76 99.88 173.14ZM848.56 123.00C850.03 122.86 851.55 122.62 851.93 122.48C852.31 122.33 853.18 122.11 853.86 121.98C855.43 121.68 858.28 120.30 860.96 118.55C864.32 116.35 867.12 112.36 867.78 108.83C868.18 106.69 867.91 102.67 867.26 101.03C865.46 96.48 861.41 93.35 855.25 91.70C851.44 90.68 843.05 91.14 840.45 92.51C839.94 92.78 839.34 93.00 839.11 93.00C838.88 93.00 837.50 93.52 836.04 94.16C832.93 95.51 828.95 98.49 827.51 100.56C825.41 103.55 825.20 104.03 824.79 106.72C824.43 109.07 824.43 109.52 824.79 111.63C825.24 114.26 825.89 115.42 828.24 117.75C832.73 122.21 839.21 123.88 848.56 123.00Z"/></svg></div>
+  <button class="intro__skip" type="button" id="introSkip">Пропустить</button>
+</div>
+
+
+
+
+
+<header class="hdr" id="hdr">
+  <div class="hdr__bar">
+    <a class="logo" href="#top" aria-label="Questern — на главную"><img src="img/logo-white.webp" alt="Questern" width="1027" height="250"></a>
+    <nav class="nav" aria-label="Основное меню">
+      <a href="#top" aria-current="page">Главная</a>
+      <a href="categories.html">Квесты и тимбилдинги</a>
+      <a href="aboutus.html">О нас</a>
+      <a href="cases.html">Портфолио</a>
+      <a href="blog.html">Блог</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+    <div class="hdr__side">
+      <div class="soc"><a href="https://t.me/lenkkey" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 4.1 2.9 11c-1.2.5-1.2 1.2-.2 1.5l4.6 1.4 1.8 5.4c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.2c.3-1.2-.5-1.8-1.6-1.3zM8.6 13.6l9.3-5.9c.4-.3.9-.1.5.3l-7.6 6.9-.3 3.3z"/></svg></a><a href="https://wa.me/79629435619" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a></div>
+      <a class="phone" href="tel:+79629435619">+7 (962) 943 56 19</a>
+      <button class="btn btn--cta" type="button" data-open-modal>Связаться с нами</button>
+    </div>
+    <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mnav" id="burger"><i></i></button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Мобильное меню"><div>
+      <a href="#top" aria-current="page">Главная</a>
+      <a href="categories.html">Квесты и тимбилдинги</a>
+      <a href="aboutus.html">О нас</a>
+      <a href="cases.html">Портфолио</a>
+      <a href="blog.html">Блог</a>
+      <a href="contacts.html">Контакты</a>
+    <div class="mnav__row"><div class="soc"><a href="https://t.me/lenkkey" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 4.1 2.9 11c-1.2.5-1.2 1.2-.2 1.5l4.6 1.4 1.8 5.4c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.2c.3-1.2-.5-1.8-1.6-1.3zM8.6 13.6l9.3-5.9c.4-.3.9-.1.5.3l-7.6 6.9-.3 3.3z"/></svg></a><a href="https://wa.me/79629435619" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a></div><a class="phone" href="tel:+79629435619">+7 (962) 943 56 19</a></div>
+    <button class="btn btn--cta" type="button" data-open-modal style="margin:0 0 22px;width:100%">Связаться с нами</button>
+  </div></nav>
+</header>
+
+
+
+<main id="top">
+  <div class="ball-layer" aria-hidden="true"><span class="ball" id="ball"></span></div>
+
+  <!-- Герой -->
+  <section class="zb hero" id="hero" data-h="450,370,270,230,130" data-up="ggggg" aria-label="Questern">
+    <div id="heroBand" style="z-index:2;background:#313030" data-full data-z="-850,0,1200,1184|-695,,960,947|-436,0,640,632|-308,0,480,475|-234,,320,315"></div>
+    <div id="heroSticker" style="z-index:4" data-z="-850,0,1200,1262|-695,,960,1010|-436,0,640,674|-308,0,480,506|-234,,320,336"><img src="img/tilda/wave.svg" alt=""></div>
+    <div class="flwrap" aria-hidden="true"><div class="flin">
+    <i class="fl fl1" style="z-index:5" data-z="-41,3,177,177|17,0,108,108|-116,0,60,60|-20,0,40,40|-3,0,32,32"></i>
+    <i class="fl fl2" style="z-index:6" data-z="23,820,100,100|164,663,78,78|-43,412,78,78|13,321,47,47|53,230,34,34"></i>
+    <i class="fl fl3" style="z-index:8" data-z="173,1071,68,68|134,847,55,55|-108,570,32,32|-40,459,21,21|-55,299,21"></i>
+    <i class="fl fl4" style="z-index:9" data-z="85,561,62,62|15,536,40,40|-117,270,40,40|-48,186,28,28|-92,102,15,15"></i>
+    </div></div>
+    <div class="logo-plate" style="z-index:10" aria-hidden="true" data-z="156,125,950,226|111,100,760,181|94,49,385,92|94,49,385,92|31,34,258,61"><img src="img/logo-plate.svg" alt=""></div>
+    <div class="logo-main" style="z-index:11" id="heroLogo" data-z="156,125,950,226|111,100,760,181|94,49,385,92|94,49,385,92|31,34,258,61"><img src="img/logo-hero.svg" alt="Questern"></div>
+  </section>
+
+  <!-- О компании и цифры -->
+  <section class="zb about" data-h="310,320,240,360,520" data-up="ggggg" data-flow data-mflow>
+    <h1 data-reveal data-z="40,119,425,117,35|35,91,468,132,40|20,70,282,,25|20,40,300,84,25|23,10,300,,26">Агентство выездных квестов в&nbsp;Москве и&nbsp;области</h1>
+    <p class="lead-txt" data-reveal data-z="40,680,399,60,16|35,572,298,,16|20,366,185,,12|119,40,282,45,12|116,11,299,,12">Questern — дружная команда любителей загадок и приключений. Команда профессионалов с невероятной фантазией!</p>
+    <a class="zbtn" href="aboutus.html" data-reveal data-z="127,680,240,35,16|127,570,,40|109,366,185,30,12|300,246,160,28,12|446,11,300,40,14">Узнать больше о нас</a>
+    <i class="vline" data-z="202,120,5,85|227,90,4,60|159,70,3,70|189,40,3,70|180,10,3,60"></i>
+    <b class="num" data-reveal data-z="202,144,84,60,60|227,114,84,40,40|159,81,45,30,30|189,51,42,30,30|180,23,56,40,40">14</b>
+    <span class="lbl" data-reveal data-z="262,144,168,25,25|267,114,137,20,20|189,81,131,20,20|219,51,140,20,20|220,23,134,20,20">лет на рынке</span>
+    <i class="vline" data-z="202,372,5,85|227,329,4,60|159,237,3,70|189,246,3,70|270,10,3,60"></i>
+    <b class="num" data-reveal data-z="202,396,206,60,60|227,353,,,40|159,250,89,30,30|189,259,103,,30|270,23,138,40,40">&gt;1000</b>
+    <span class="lbl" data-reveal data-z="262,396,276,25,25|267,354,224,20,20|189,250,138,40,20|219,259,134,24,20|310,23,222,20,20">проведённых квестов</span>
+    <i class="vline" data-z="202,732,5,85|227,619,4,60|159,413,3,70|279,40,3,70|360,10,3,60"></i>
+    <b class="num" data-reveal data-z="202,756,113,60,60|227,643,67,,40|159,426,67,30,30|279,53,56,20,30|360,23,75,40,40">??</b>
+    <span class="lbl" data-reveal data-z="262,756,289,25,25|267,643,232,,20|189,426,119,40,20|309,53,111,24,20|400,23,235,20,20">готовых сценариев</span>
+  </section>
+
+  <!-- Почему Questern -->
+  <section class="slant slant--why" id="why"><div class="wrap"><h2 data-reveal>Почему Questern?</h2><ul class="why4" data-reveal>
+    <li><i class="dot dot--y" aria-hidden="true"></i><span>Создаём квесты под любой бюджет и на любой сюжет.</span></li>
+    <li><i class="dot dot--p" aria-hidden="true"></i><span>Знаем, чем удивить заядлых квестоманов и как увлечь подростков.</span></li>
+    <li><i class="dot dot--p" aria-hidden="true"></i><span>В нашей команде талантливые сценаристы и креативные перфекционисты.</span></li>
+    <li><i class="dot dot--y" aria-hidden="true"></i><span>Уважаем ваши дедлайны. Работаем быстро. Приезжаем вовремя.</span></li>
+  </ul></div></section>
+
+  <!-- Каталог -->
+  <section class="zb cats" id="quests" data-h="1650,1550,1030,2450,2020" data-up="ggggg" data-mflow="99999">
+    <h2 data-reveal data-z="13,120,833,162,50|20,90,607,,40|15,70,395,,25|15,58,365,,25|10,10,300,143,25">Выездные квесты<br>в&nbsp;Москве и&nbsp;Подмосковье<br>для взрослых и&nbsp;детей</h2>
+
+    <article class="card" data-reveal data-z="207,120,470,220|175,90,380,210|120,70,245,140|121,40,400,180|165,10,300,150">
+      <h3 data-z="222,140,430,52,24|195,110,340,44,20|130,80,225,14,14|131,50,380,20,20|175,20,280,30,14">Корпоративные квесты<br>и&nbsp;тимбилдинги</h3>
+      <p data-z="279,140,430,75,14|242,110,340,84,12|165,80,225,50,8|180,50,380,48,12|210,20,280,72,10">Командообразующие квесты для корпоратива на природе, в офисе или ресторане: весёлые сюжетные тимбилдинги, атмосферные квесты с профессиональными актёрами, QR-квесты с чат-ботом Telegram. Подберём готовый сюжет или разработаем индивидуальный сценарий квеста.</p>
+      <a class="zbtn" style="background:var(--magenta)" href="corporate-quests.html" data-z="377,140,180,34,14|331,110,180,34|231,80,102,19,10|260,50,380,30,12|279,20,280,26,12">Выбрать квест</a>
+    </article>
+    <article class="card card--color card--magenta" data-reveal data-z="207,610,470,220|175,490,380,210|120,325,245,140|501,40,400,180|486,10,300,150">
+      <img class="img" src="img/kids.webp" alt="Подростки решают задания квеста" loading="lazy" data-z="207,610,235,220|175,490,180,210|120,325,110,140|501,40,200,180|486,10,150,150">
+      <h3 data-z="227,864,200,78,24|195,690,170,66,20|130,445,115,45,14|515,250,180,66,20|495,170,130,45,14">Квесты для детей и&nbsp;подростков</h3>
+      <p data-z="310,865,180,45,14|264,690,160,39,12|178,445,115,27,8|586,250,180,39,12|545,170,130,33,10">Про шпионов, пиратов и зомби. А ещё квесты по мотивам игр и сериалов.</p>
+      <a class="gbtn" href="teenager-quests.html" data-z="372,864,184,38|334,689,155,32|231,444,98,20|635,248,184,38|601,169,126,26"><span class="gbtn__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></span><span class="gbtn__txt">Выбрать квест</span></a>
+    </article>
+
+    <div class="card card--photo" data-reveal data-z="447,120,470,220|405,90,380,210|270,70,245,140|311,40,400,180|326,10,300,150"><img src="img/adults.webp" alt="Актёры Questern в костюмах" loading="lazy"></div>
+    <article class="card" data-reveal data-z="447,610,470,220|405,490,380,210|270,325,245,140|691,40,400,180|646,10,300,150">
+      <h3 data-z="462,630,430,52,24|425,510,340,45,20|280,335,225,28,14|701,50,380,40,20|656,20,280,30,14">Квесты для взрослых компаний</h3>
+      <p data-z="519,630,430,80,14|473,510,340,84,12|315,335,225,40,8|750,50,380,36,12|676,20,280,30,10">На дни рождения и семейные праздники, когда лень самим что-то придумывать. Мы поможем развлечь и удивить ваших гостей и проведём интересный выездной квест у вас на даче, в лофте или ресторане. Каждый квест мы адаптируем к особенностям места проведения.</p>
+      <a class="zbtn" style="background:var(--purple)" href="adult-corporate-quests.html" data-z="617,630,180,34,14|561,510|381,335,102,19,10|830,50,380,30,12|760,20,280,26">Выбрать квест</a>
+    </article>
+
+    <article class="card card--color card--purple" data-reveal data-z="687,120,225,220|635,90,185,210|420,70,120,140|1071,40,195,200|966,10,145,150">
+      <h3 data-z="705,140,180,52,24|655,111,140,44,20|430,80,100,28,14|1081,50,175,40,20|976,20,125,30,14">Страшные квесты</h3>
+      <p data-z="762,140,180,75,14|702,111,140,84,12|465,80,100,50,8|1130,50,175,48,12|1011,20,125,40,10">На Хеллоуин в офисе и для вечеринки в лофте. Или когда ребёнок очень просит страшный квест на день рождения.</p>
+      <a class="gbtn" href="horror-quests.html" data-z="851,140,184,38|794,105,155,32|531,81,98,20|1225,46,184,38|1081,19,126,26"><span class="gbtn__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></span><span class="gbtn__txt">Выбрать квест</span></a>
+    </article>
+    <article class="card card--color card--yellow" data-reveal data-z="687,365,225,220|635,285,185,210|420,195,120,140|1071,245,195,200|966,165,145,150">
+      <h3 data-z="705,385,180,48,22|655,295,164,48,20|430,198,114,28,14|1081,255,175,40,20|976,175,125,30,14">Квесты-интерактивы</h3>
+      <p data-z="758,385,180,75,14|708,307,140,85,12|465,205,100,50,8|1130,255,175,48,12|1011,175,125,40,10">Устроить сюрприз для именинника, удивить коллег на корпоративе или как интерактив на конференции.</p>
+      <a class="gbtn" href="interactive-quests.html" data-z="851,385,184,38|794,300,155,32|531,206,98,20|1225,251,184,38|1081,174,126,26"><span class="gbtn__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></span><span class="gbtn__txt">Выбрать квест</span></a>
+    </article>
+    <div class="card card--photo" data-reveal data-z="687,610,470,220|635,491,380,210|420,325,245,140|1471,40,400,180|806,10,300,150"><img src="img/props.webp" alt="Реквизит квеста: карта сокровищ" loading="lazy"></div>
+
+    <div class="card card--photo" data-reveal data-z="927,120,470,220|865,90,380,210|570,70,245,140|881,40,400,180|1286,10,300,150"><img src="img/crowd.webp" alt="Участники большого квеста" loading="lazy"></div>
+    <article class="card" data-reveal data-z="927,610,470,220|865,492,380,210|570,325,245,140|1281,40,400,180|1126,10,300,150">
+      <h3 data-z="947,630,430,84,24|885,510,340,69,20|580,335,225,42,14|1291,50,380,60,20|1136,20,280,45,14">Квесты для спортивных мероприятий и&nbsp;массовых городских праздников</h3>
+      <p data-z="1036,630,430,48,14|957,510,340,56,12|633,335,225,30,8|1365,50,380,24,12|1189,20,280,20,10">Разрабатываем и проводим квесты под ключ, предоставляем персонал, подбираем активности в соответствии с тематикой и особенностями мероприятия.</p>
+      <a class="zbtn" style="background:var(--magenta)" href="cases.html" data-z="1101,630,180,34,14|1021,510|681,335,102,19,10|1421,50,380,30,12|1240,20,280,26">Смотреть квесты</a>
+    </article>
+
+    <article class="card" data-reveal data-z="1167,120,470,220|1095,90,380,210|720,70,245,140|1661,40,400,180|1446,10,300,150">
+      <h3 data-z="1187,140,430,24,24|1115,110,340,25,20|730,80,225,14,14|1671,50,380,20,20|1456,20,280,15,15">Квесты по городу</h3>
+      <p data-z="1216,140,430,96,14|1143,110,340,98,12|749,80,225,40,8|1696,50,380,36,12|1476,20,280,40,10">Пешие городские квесты по самым неизведанным местам столицы. Побывать у чёрта на куличках, отыскать пропавшего иностранца, отправиться на поиски московских привидений или узнать, где находится дно Москвы? Выбирайте сюжет, берите друзей, детей или коллег. Коренным москвичам тоже будет интересно.</p>
+      <a class="zbtn" style="background:var(--purple)" href="city-quests.html" data-z="1337,140,180,34,14|1251,110,180,34|831,80,102,19,10|1801,50,380,30,12|1560,20,280,26">Выбрать квест</a>
+    </article>
+    <article class="card card--color card--magenta" data-reveal data-z="1167,610,225,220|1095,490,185,210|720,325,120,140|2041,40,195,200|1766,10,145,150">
+      <h3 data-z="1185,630,180,56,24|1115,510,140,46,20|730,335,100,14,14|2051,50,175,20,20|1776,20,125,15,14">QR-квесты<br>с&nbsp;чат-ботом</h3>
+      <p data-z="1246,630,180,75,14|1164,510,140,70,12|767,335,100,50,8|2102,50,175,48,12|1813,20,125,40,10">Задания квеста скрыты в QR-кодах, а подсказки выдаёт чат-бот Telegram. На любое мероприятие.</p>
+      <a class="gbtn" href="interactive-quests.html" data-z="1331,630,184,38|1254,505,155,32|831,336,98,20|2195,46,184,38|1881,20,126,26"><span class="gbtn__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></span><span class="gbtn__txt">Выбрать квест</span></a>
+    </article>
+    <article class="card card--color card--purple" data-reveal data-z="1167,855,225,220|1095,686,185,210|720,450,120,140|2041,245,195,200|1766,165,145,150">
+      <h3 data-z="1185,876,180,56,24|1115,706,140,46,20|730,460,100,32,14|2051,255,175,46,20|1776,175,125,30,14">Квесты-детективы</h3>
+      <p data-z="1246,876,180,60,14|1164,706,140,65,12|767,460,96,72,8|2102,255,175,52,12|1813,175,125,40,10">Квесты-расследования с профессиональными актёрами, уликами и местом преступления.</p>
+      <a class="gbtn" href="categories.html" data-z="1331,875,184,38|1254,701,155,32|831,461,98,20|2195,251,184,38|1881,174,126,26"><span class="gbtn__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></span><span class="gbtn__txt">Выбрать квест</span></a>
+    </article>
+
+    <div class="card card--photo" data-reveal data-z="1407,120,470,220|1325,90,380,210|870,70,245,140|1851,40,400,180|1606,10,300,150"><img src="img/outdoor.webp" alt="Квест на природе" loading="lazy"></div>
+    <a class="card card--all" href="categories.html" data-reveal data-z="1407,610,470,220|1325,490,380,210|870,325,245,140|2251,40,400,180|1926,10,300,85">
+      <small data-z="1509,630,192,14,14|1442,510,314,14,14|960,335,180,10,10|2360,49,300,20,12|1958,20,200,20,10">Не знаете, что выбрать?</small>
+      <strong data-z="1533,630,353,80,40|1466,510,300,50,25|975,335,180,28,14|2385,49,300,40,20|1973,20,200,45,14">Смотреть<br>все квесты</strong>
+      <span class="go" aria-hidden="true" data-z="1573,1021,34,34|1481,816|976,536,24,24|2390,398,32,32|1969,267,32,32"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+  </section>
+
+  <!-- Тёмный блок -->
+  <section class="dark" aria-label="Нам уже доверяют">
+    <div class="zb dtop" data-map="0,1,2,3,4" data-h="160,170,100,100,60" data-up="wwwww" aria-hidden="true">
+      <div class="el m1" data-z="-162,208,312,299|-66,70,228,218|-28,52,109,104|-7,41,81,78|-32,19,85,81"><svg viewBox="0 0 312 299" preserveAspectRatio="none"><ellipse cx="156" cy="149.5" rx="156" ry="149.5" fill="#B33359"/></svg></div>
+      <div class="el2 y1" data-z="-70,833,204,195|-15,630,157,151|-6,410,96,92|-6,310,79,76|0,225,46,44"><svg viewBox="0 0 312 299" preserveAspectRatio="none"><ellipse cx="156" cy="149.5" rx="156" ry="149.5" fill="#F9AF15"/></svg></div>
+      <div class="cap" data-z="-361,-400,2000,450|-293,-342,1644,372|-219,-282,1204,266|-142,-185,850,188|-86,-111,542,119"><svg viewBox="0 0 1600 354" preserveAspectRatio="none"><ellipse cx="800" cy="177" rx="800" ry="177" fill="#F4F2F6"/></svg></div>
+    </div>
+    <div class="trust">
+      <div class="wrap"><h2 class="h2" data-reveal>Нам уже доверяют</h2></div>
+      <div class="marquee" data-reveal>
+        <div class="row"><span><img src="img/clients/banki-ru.webp" alt="Банки.ру" width="170" height="26"></span><span><img src="img/clients/megafon.webp" alt="МегаФон" width="170" height="36"></span><span><img src="img/clients/rayffayzen-bank.webp" alt="Райффайзен Банк" width="161" height="36"></span><span><img src="img/clients/adidas-group.webp" alt="adidas Group" width="105" height="54"></span><span><img src="img/clients/rayffayzen-layf.webp" alt="Райффайзен Лайф" width="158" height="35"></span><span><img src="img/clients/citi.webp" alt="Citi" width="84" height="54"></span><span><img src="img/clients/mosgortrans.webp" alt="Мосгортранс" width="118" height="54"></span><span><img src="img/clients/olimpiyskiy-komitet-rossii.webp" alt="Олимпийский комитет России" width="54" height="54"></span><span><img src="img/clients/rosteh.webp" alt="Ростех" width="40" height="54"></span><span><img src="img/clients/s7-airlines.webp" alt="S7 Airlines" width="168" height="54"></span><span><img src="img/clients/omk.webp" alt="ОМК" width="57" height="54"></span><span><img src="img/clients/sber.webp" alt="Сбер" width="170" height="46"></span><span><img src="img/clients/khl.webp" alt="КХЛ" width="49" height="54"></span><span><img src="img/clients/moskovskiy-zoopark.webp" alt="Московский зоопарк" width="114" height="54"></span><span><img src="img/clients/moskovskiy-velofestival.webp" alt="Московский велофестиваль" width="54" height="54"></span><span><img src="img/clients/tsemros.webp" alt="Цемрос" width="170" height="20"></span><span><img src="img/clients/zeptolab.webp" alt="ZeptoLab" width="48" height="54"></span></div>
+        <div class="row row--rev"><span><img src="img/clients/wunderpark.webp" alt="Wunderpark" width="144" height="54"></span><span><img src="img/clients/qlik.webp" alt="Qlik" width="147" height="46"></span><span><img src="img/clients/imac-group.webp" alt="IMAC Group" width="75" height="54"></span><span><img src="img/clients/bico.webp" alt="BiCo" width="160" height="44"></span><span><img src="img/clients/pravilnye-lyudi.webp" alt="Правильные люди" width="170" height="39"></span><span><img src="img/clients/oracle.webp" alt="Oracle" width="170" height="20"></span><span><img src="img/clients/nectarin.webp" alt="Nectarin" width="170" height="22"></span><span><img src="img/clients/dihouse.webp" alt="diHouse" width="162" height="35"></span><span><img src="img/clients/rosst.webp" alt="РОССТ" width="129" height="54"></span><span><img src="img/clients/m-a-c-s.webp" alt="M-A-C-S" width="170" height="42"></span><span><img src="img/clients/roder.webp" alt="Röder" width="150" height="54"></span><span><img src="img/clients/gruppa-ima.webp" alt="Группа ИМА" width="51" height="54"></span><span><img src="img/clients/absolyut-bank.webp" alt="Абсолют Банк" width="170" height="37"></span><span><img src="img/clients/dozhd.webp" alt="Дождь" width="164" height="39"></span><span><img src="img/clients/qiwi.webp" alt="QIWI" width="117" height="54"></span><span><img src="img/clients/nestle.webp" alt="Nestlé" width="125" height="35"></span></div>
+      </div>
+    </div>
+
+    <div class="zb dbot" data-map="0,1,2,3,4" data-h="270,290,165,145,100" data-up="ggggg">
+      <div class="el p3" aria-hidden="true" data-z="29,143,312,299|21,,229,219|11,90,150,150|9,61,100,100|7,30,60,57"><svg viewBox="0 0 312 299" preserveAspectRatio="none"><ellipse cx="156" cy="149.5" rx="156" ry="149.5" fill="#654A91"/></svg></div>
+      <div class="el2 y2" aria-hidden="true" data-z="36,825,204,195|51,773,142,136|22,450,80,80|17,324,60,60|13,216,40,38"><svg viewBox="0 0 312 299" preserveAspectRatio="none"><ellipse cx="156" cy="149.5" rx="156" ry="149.5" fill="#F9AF15"/></svg></div>
+      <div class="cap" aria-hidden="true" data-z="77,-600,2400,540|69,-342,1644,372|42,-283,1204,266|30,-184,850,188|23,-111,542,157"><svg viewBox="0 0 1600 354" preserveAspectRatio="none"><ellipse cx="800" cy="177" rx="800" ry="177" fill="#F4F2F6"/></svg></div>
+      <h2 data-reveal data-z="145,216,768,102,50|112,173,615,,50|60,170,300,,25|49,90,300,85,25|48,10,300,,26">Отзывы<br>наших клиентов</h2>
+    </div>
+  </section>
+
+  <!-- Отзывы -->
+  <section class="reviews z4" aria-label="Отзывы клиентов">
+    <div class="wrap">
+      <div class="rv rv--img" id="rv" tabindex="0">
+        <figure class="rvp"><a class="rvp__m" href="img/t/tild3962-3633-4061-b361-316361613935.webp" data-zoom aria-label="Открыть отзыв целиком"><img src="img/t/tild3962-3633-4061-b361-316361613935.webp" alt="Отзыв о выездном квесте «Охотники за сокровищами»" loading="lazy" decoding="async"></a><figcaption><span>Отзыв о выездном квесте</span><b>«Охотники за сокровищами»</b></figcaption></figure>
+        <figure class="rvp"><a class="rvp__m" href="img/t/tild3732-6537-4238-b431-336434383364.webp" data-zoom aria-label="Открыть отзыв целиком"><img src="img/t/tild3732-6537-4238-b431-336434383364.webp" alt="Отзыв о выездном квесте «Форт Боярд и Остаться в живых»" loading="lazy" decoding="async"></a><figcaption><span>Отзыв о выездном квесте</span><b>«Форт Боярд и Остаться в живых»</b></figcaption></figure>
+        <figure class="rvp"><a class="rvp__m rvp__vid" href="https://www.dropbox.com/scl/fi/cq3zuofyna5gk8b49ds0q/2.0.MOV?rlkey=id1ve4ru4qdgyj60k37xbl6jh&dl=0" target="_blank" rel="noopener" aria-label="Смотреть видео-отзыв"><img src="img/t/tild3739-3432-4461-b461-313133353337.webp" alt="Отзыв о выездном квесте «Догонялки 2.0»" loading="lazy" decoding="async"><i aria-hidden="true"></i></a><figcaption><span>Отзыв о выездном квесте</span><b>«Догонялки 2.0»</b></figcaption></figure>
+        <figure class="rvp"><a class="rvp__m" href="img/t/tild3231-6136-4632-a437-666666633434.webp" data-zoom aria-label="Открыть отзыв целиком"><img src="img/t/tild3231-6136-4632-a437-666666633434.webp" alt="Отзыв о выездном квесте «Охотники за сокровищами»" loading="lazy" decoding="async"></a><figcaption><span>Отзыв о выездном квесте</span><b>«Охотники за сокровищами»</b></figcaption></figure>
+        <figure class="rvp"><a class="rvp__m" href="img/t/tild3138-6439-4732-b839-623136633966.webp" data-zoom aria-label="Открыть отзыв целиком"><img src="img/t/tild3138-6439-4732-b839-623136633966.webp" alt="Отзыв о выездном квесте «Код да Винчи»" loading="lazy" decoding="async"></a><figcaption><span>Отзыв о выездном квесте</span><b>«Код да Винчи»</b></figcaption></figure>
+        <figure class="rvp"><a class="rvp__m" href="img/t/tild3463-3965-4366-b862-656533353532.webp" data-zoom aria-label="Открыть отзыв целиком"><img src="img/t/tild3463-3965-4366-b862-656533353532.webp" alt="Отзыв о выездном квесте «Остаться в живых»" loading="lazy" decoding="async"></a><figcaption><span>Отзыв о выездном квесте</span><b>«Остаться в живых»</b></figcaption></figure>
+        <figure class="rvp"><a class="rvp__m" href="img/t/tild3632-3630-4430-a330-326134316238.webp" data-zoom aria-label="Открыть отзыв целиком"><img src="img/t/tild3632-3630-4430-a330-326134316238.webp" alt="Отзыв о выездном квесте «Легенды и тайны Коломенского»" loading="lazy" decoding="async"></a><figcaption><span>Отзыв о выездном квесте</span><b>«Легенды и тайны Коломенского»</b></figcaption></figure>
+        <figure class="rvp"><a class="rvp__m" href="img/t/tild6337-3639-4831-b837-313963306363.webp" data-zoom aria-label="Открыть отзыв целиком"><img src="img/t/tild6337-3639-4831-b837-313963306363.webp" alt="Отзыв о выездном квесте «Зооквест»" loading="lazy" decoding="async"></a><figcaption><span>Отзыв о выездном квесте</span><b>«Зооквест»</b></figcaption></figure>
+        <figure class="rvp"><a class="rvp__m" href="img/t/tild3363-3931-4933-b435-373530366332.webp" data-zoom aria-label="Открыть отзыв целиком"><img src="img/t/tild3363-3931-4933-b435-373530366332.webp" alt="Отзыв о выездном квесте «Легенды и тайны Коломенского»" loading="lazy" decoding="async"></a><figcaption><span>Отзыв о выездном квесте</span><b>«Легенды и тайны Коломенского»</b></figcaption></figure>
+        <figure class="rvp"><a class="rvp__m" href="img/t/tild3939-3632-4631-a362-363430636339.webp" data-zoom aria-label="Открыть отзыв целиком"><img src="img/t/tild3939-3632-4631-a362-363430636339.webp" alt="Отзыв о выездном квесте «Остаться в живых»" loading="lazy" decoding="async"></a><figcaption><span>Отзыв о выездном квесте</span><b>«Остаться в живых»</b></figcaption></figure>
+        <figure class="rvp"><a class="rvp__m" href="img/t/tild3162-6535-4961-a564-663261323233.webp" data-zoom aria-label="Открыть отзыв целиком"><img src="img/t/tild3162-6535-4961-a564-663261323233.webp" alt="Отзыв о выездном квесте «Пила. Игра на выживание»" loading="lazy" decoding="async"></a><figcaption><span>Отзыв о выездном квесте</span><b>«Пила. Игра на выживание»</b></figcaption></figure>
+        <figure class="rvp"><a class="rvp__m" href="img/t/tild3537-6630-4533-b234-393131343363.webp" data-zoom aria-label="Открыть отзыв целиком"><img src="img/t/tild3537-6630-4533-b234-393131343363.webp" alt="Отзыв о выездном квесте «Охотники за сокровищами»" loading="lazy" decoding="async"></a><figcaption><span>Отзыв о выездном квесте</span><b>«Охотники за сокровищами»</b></figcaption></figure>
+        <figure class="rvp"><a class="rvp__m" href="img/t/tild3034-3864-4665-a561-363063376332.webp" data-zoom aria-label="Открыть отзыв целиком"><img src="img/t/tild3034-3864-4665-a561-363063376332.webp" alt="Отзыв о выездном квесте «Нашествие зомби»" loading="lazy" decoding="async"></a><figcaption><span>Отзыв о выездном квесте</span><b>«Нашествие зомби»</b></figcaption></figure>
+        <figure class="rvp"><a class="rvp__m" href="img/t/tild6336-3730-4536-b837-383134643735.webp" data-zoom aria-label="Открыть отзыв целиком"><img src="img/t/tild6336-3730-4536-b837-383134643735.webp" alt="Отзыв о выездном квесте «Пила. Игра на выживание»" loading="lazy" decoding="async"></a><figcaption><span>Отзыв о выездном квесте</span><b>«Пила. Игра на выживание»</b></figcaption></figure>
+        <figure class="rvp"><a class="rvp__m" href="img/t/tild3234-3735-4264-a633-626632366262.webp" data-zoom aria-label="Открыть отзыв целиком"><img src="img/t/tild3234-3735-4264-a633-626632366262.webp" alt="Отзыв о выездном квесте «Остаться в живых 2.0»" loading="lazy" decoding="async"></a><figcaption><span>Отзыв о выездном квесте</span><b>«Остаться в живых 2.0»</b></figcaption></figure>
+        <figure class="rvp"><a class="rvp__m" href="img/t/tild3265-6231-4435-b265-623866666131.webp" data-zoom aria-label="Открыть отзыв целиком"><img src="img/t/tild3265-6231-4435-b265-623866666131.webp" alt="Отзыв о выездном квесте «Пила. Игра на выживание»" loading="lazy" decoding="async"></a><figcaption><span>Отзыв о выездном квесте</span><b>«Пила. Игра на выживание»</b></figcaption></figure>
+        <figure class="rvp"><a class="rvp__m" href="img/t/tild3631-6631-4335-b732-316462366563.webp" data-zoom aria-label="Открыть отзыв целиком"><img src="img/t/tild3631-6631-4335-b732-316462366563.webp" alt="Отзыв о выездном квесте «Догонялки 2.0»" loading="lazy" decoding="async"></a><figcaption><span>Отзыв о выездном квесте</span><b>«Догонялки 2.0»</b></figcaption></figure>
+        <figure class="rvp"><a class="rvp__m" href="img/t/tild6165-3332-4431-b631-663032653334.webp" data-zoom aria-label="Открыть отзыв целиком"><img src="img/t/tild6165-3332-4431-b631-663032653334.webp" alt="Отзыв о выездном квесте «Нашествие зомби»" loading="lazy" decoding="async"></a><figcaption><span>Отзыв о выездном квесте</span><b>«Нашествие зомби»</b></figcaption></figure>
+        <figure class="rvp"><a class="rvp__m" href="img/t/tild3361-3136-4266-b639-626466353063.webp" data-zoom aria-label="Открыть отзыв целиком"><img src="img/t/tild3361-3136-4266-b639-626466353063.webp" alt="Отзыв о выездном квесте «По следам красного журавлика»" loading="lazy" decoding="async"></a><figcaption><span>Отзыв о выездном квесте</span><b>«По следам красного журавлика»</b></figcaption></figure>
+        <figure class="rvp"><a class="rvp__m" href="img/t/tild6133-3036-4132-b061-323465623864.webp" data-zoom aria-label="Открыть отзыв целиком"><img src="img/t/tild6133-3036-4132-b061-323465623864.webp" alt="Отзыв о выездном квесте «Код да Винчи»" loading="lazy" decoding="async"></a><figcaption><span>Отзыв о выездном квесте</span><b>«Код да Винчи»</b></figcaption></figure>
+      </div>
+      <div class="rv__nav">
+        <button class="rv__btn" type="button" id="rvPrev" aria-label="Предыдущие отзывы"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="rv__btn" type="button" id="rvNext" aria-label="Следующие отзывы"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <p class="rv__more">Ещё больше отзывов и видео с наших игр — <a href="https://vk.com/questern" target="_blank" rel="noopener">во ВКонтакте</a> и <a href="http://www.youtube.com/@questern24" target="_blank" rel="noopener">на YouTube</a>.</p>
+    </div>
+  </section>
+
+
+  <!-- Заявка -->
+  <section class="slant slant--lead" id="lead"><div class="wrap lead2"><h2 class="lead2__h" data-reveal>Подберём выездной квест для вашего мероприятия?</h2><div class="lead2__b" data-reveal>
+    <form class="form lead2__form" id="leadForm" novalidate><label class="vh" for="lead-name">Ваше имя</label><input id="lead-name" name="name" placeholder="Ваше имя" autocomplete="name" required><label class="vh" for="lead-phone">Телефон</label><input id="lead-phone" name="phone" type="tel" placeholder="+7 (000) 000-00-00" autocomplete="tel" required><button class="btn btn--call" type="submit">Отправить</button></form>
+    <p class="form__ok" id="leadOk" hidden></p><p class="lead2__note">Нажимая на кнопку, вы даёте согласие на <a href="privatepolicy.html">обработку персональных данных</a>.</p></div></div></section>
+
+  <!-- FAQ -->
+  <section class="faq z4">
+    <div class="wrap">
+      <h2 class="h2" data-reveal>Ответы<br>на ваши вопросы</h2>
+      <div class="faq__cols">
+        <div class="faq__col" data-reveal>
+          <details><summary>Что такое выездной квест?</summary><div class="ans"><p>Это увлекательная интерактивная игра, которую мы привозим к вам: в парк, офис, дом, кафе или на природу. Участники погружаются в сюжет, вместе разгадывают загадки и выполняют задания, а ведущие и актёры держат атмосферу от первой до последней минуты.</p></div></details>
+          <details><summary>Сколько длится выездной квест?</summary><div class="ans"><p>Наши квесты рассчитаны на 1,5–2 часа — ровно столько, чтобы полностью погрузиться в приключение, распутать интриги, проявить смекалку и здорово повеселиться, но при этом не устать и сохранить заряд энергии на весь оставшийся праздник!</p></div></details>
+          <details><summary>А можно провести квест на свежем воздухе?</summary><div class="ans"><p>Ещё как! Наши уличные квесты созданы специально для природы и открытых пространств. Например:</p><ul><li>«Остаться в живых» — идеален для леса или парка;</li><li>«Охотники за сокровищами» — отлично раскроется на даче, в загородной усадьбе или городском сквере;</li><li>«Джуманджи» — любимец школьных дворов и летних лагерей.</li></ul><p>Погода хорошая? Тогда вперёд — природа тоже может стать частью сюжета!</p></div></details>
+          <details><summary>Где находятся ваши квесты в Москве? Есть залы или локации?</summary><div class="ans"><p>У нас нет «залов», и мы не привязаны к одному месту. Мы привезём выездной квест туда, где вам удобно:</p><ul><li>в офис — для необычного корпоратива;</li><li>на дачу — для праздника с атмосферой уюта и природы;</li><li>в парк или по улочкам Москвы — для активного уличного приключения;</li><li>в загородный отель, лофт или ресторан — чтобы устроить там квест-сюрприз.</li></ul><p>Мы подберём сюжет квеста, который лучше всего подойдёт для вашей локации.</p></div></details>
+          <details><summary>У нас дети. Подойдёт ли им ваш квест?</summary><div class="ans"><p>Абсолютно! У нас есть отдельные сценарии для младших школьников, подростков и старшеклассников. Мы внимательно учитываем возраст и интересы игроков, чтобы сюжет не только увлекал, но и вдохновлял. Во время квеста ребёнок с друзьями точно забудет про гаджеты — обещаем!</p></div></details>
+          <details><summary>Как заказать квест и что для этого нужно?</summary><div class="ans"><p>Выберите дату и место проведения, оставьте заявку на сайте или по телефону. Мы уточним детали, предложим подходящий сценарий и закрепим бронь после небольшой предоплаты. Всё прозрачно, просто и без сюрпризов!</p></div></details>
+          <details><summary>Можно ли сделать квест под конкретный праздник — например, день рождения или выпускной?</summary><div class="ans"><p>Ещё бы! Мы любим персонализацию: впишем имя героя дня в сюжет, добавим тематические задания, спрячем поздравление в финале или создадим целую историю вокруг вашей идеи. Хотите — превратим квест в часть сценария всего праздника!</p></div></details>
+        </div>
+        <div class="faq__col" data-reveal>
+          <details><summary>Сколько человек может участвовать в квесте?</summary><div class="ans"><p>Сколько угодно! У нас есть форматы и для уютной компании от 5 человек, и для крупных корпоративов — от нескольких десятков до сотен участников, и даже для грандиозных городских праздников с участием нескольких тысяч гостей. Обычно всех игроков мы делим на команды так, чтобы каждый оказался в гуще событий и чувствовал себя героем приключения.</p></div></details>
+          <details><summary>Можно ли провести квест в квартире или доме?</summary><div class="ans"><p>Конечно. Для выездного квеста подойдёт любое пространство: просторный дом, офис или одна большая комната в лофте. Мы адаптируем игру под площадку так, чтобы всё выглядело органично и атмосферно. Главное — чтобы было где бегать и решать загадки!</p></div></details>
+          <details><summary>Какие квесты вы проводите?</summary><div class="ans"><p>Самые разные выездные квесты для взрослых и детей — на дни рождения, корпоративы, семейные праздники и даже городские фестивали.</p><ul><li>Хотите драму, интригу и живых персонажей? Выбирайте сюжетные квесты с профессиональными актёрами.</li><li>Любите технологии? Есть интерактивные квесты с Telegram-ботами, где загадки приходят прямо в чат.</li><li>Хочется исследовать окрестности? У нас есть пешие квесты по городу.</li></ul></div></details>
+          <details><summary>А у вас есть квесты для взрослых?</summary><div class="ans"><p>Конечно! Сюжетные квесты по мотивам популярных фильмов, сериалов и реалити-шоу — с интригами, юмором и узнаваемыми отсылками. А ещё квесты-сюрпризы для дня рождения, встреч с друзьями или корпоратива. Посмотрите <a href="adult-corporate-quests.html">квесты для взрослых</a> или <a href="corporate-quests.html">подборку для корпоративов</a>.</p></div></details>
+          <details><summary>Сколько стоит выездной квест?</summary><div class="ans"><p>Стоимость зависит от того, какой праздник вы планируете. На цену влияют:</p><ul><li><strong>Тип мероприятия</strong> — день рождения, корпоратив, школьный праздник или городской фестиваль.</li><li><strong>Количество игроков</strong> — чем больше участников, тем масштабнее подготовка.</li><li><strong>Сценарий</strong> — у готовых квестов фиксированная стоимость, индивидуальная разработка — от 20&nbsp;000&nbsp;₽.</li><li><strong>Место проведения</strong> — в пределах МКАД всё включено, за МКАД добавляются небольшие транспортные расходы.</li></ul><p>Опишите, что вы хотите, — и мы подберём квест под ваш бюджет.</p></div></details>
+          <details><summary>А если планы поменялись, можно ли отменить квест?</summary><div class="ans"><p>Да! Если вы сообщите об отмене за 48 часов или больше — вернём всю предоплату. Подробные условия всегда есть в договоре, и мы на связи, чтобы помочь.</p></div></details>
+          <details><summary>Как подготовиться к квесту, чтобы всё прошло идеально?</summary><div class="ans"><p>Главное — чтобы игроки пришли в хорошем настроении, в удобной одежде и обуви: может понадобиться бегать, прятаться или выполнять задания на свежем воздухе. И очень важно — не голодными! Голодные участники (особенно дети) думают о бутербродах, а не о загадках, поэтому лучше накормить всех до старта.</p><p>А если хотите вручить игрокам подарки или сувениры в финале, мы с радостью встроим это в сюжет!</p></div></details>
+        </div>
+      </div>
+      <button class="faq__more" type="button" onclick="this.closest('.faq').classList.add('is-all');this.remove()">Показать ещё 8 вопросов</button>
+    </div>
+  </section>
+
+  <!-- SEO-текст -->
+  <section class="seo z4">
+    <div class="wrap">
+      <h2 class="h2" data-reveal>Почему выездные квесты<br>так популярны?</h2>
+      <div class="seo__cols">
+        <div data-reveal>
+          <p><span class="accent">Выездные квесты</span> — это увлекательные интерактивные игры, которые проводятся на любой удобной для вас площадке: в парке, офисе, доме, кафе или на природе. Они позволяют погрузить участников в необычную атмосферу, объединяя команду и создавая яркие воспоминания.</p>
+          <h3>Для каких событий подходят выездные квесты?</h3>
+          <h4>Для корпоративных мероприятий и частных праздников</h4>
+          <ul>
+            <li>Выездной квест на корпоратив для компании в Москве — это возможность сплотить коллектив, развить командный дух, поздравить коллег с 8 Марта или 23 Февраля и просто весело провести время.</li>
+            <li>Если вы ищете идеи для корпоратива или семейного праздника, квест-игра с уникальной концепцией станет лучшим выбором.</li>
+            <li>Выездной квест на день рождения, разработанный специально для вас, поможет оригинально поздравить именинника или устроить запоминающееся торжество.</li>
+          </ul>
+          <h4>Для детских праздников и выпускных</h4>
+          <ul>
+            <li>Квесты для детей и подростков в Москве — отличная возможность отвлечься от гаджетов и почувствовать себя героями настоящего приключения. Они подойдут родителям, которые ищут оригинальные идеи, как организовать детский праздник.</li>
+            <li>Если вы ищете интересные идеи для школьного выпускного, квест станет захватывающим развлечением, которое понравится всем: от любителей головоломок и челленджей до активных искателей приключений.</li>
+          </ul>
+          <h4>Для городских и спортивных мероприятий</h4>
+          <ul>
+            <li>Квесты на городских мероприятиях вовлекают участников в активные игры, создавая атмосферу веселья и единства.</li>
+            <li>Концепция такого квеста разрабатывается индивидуально в соответствии с общей концепцией праздника.</li>
+            <li>Механика квеста позволяет интегрировать партнёрские точки и продукцию спонсоров в увлекательные активности.</li>
+          </ul>
+        </div>
+        <div data-reveal>
+          <h3>Преимущества выездных квестов</h3>
+          <ul>
+            <li><strong>Универсальность.</strong> Подходят для людей любого возраста и уровня подготовки. Сюжет и задания мы подбираем с учётом возрастных особенностей игроков.</li>
+            <li><strong>Гибкость.</strong> Локация и тематика выбираются индивидуально. Выездной квест можно провести у вас в офисе, на даче или в ближайшем парке.</li>
+            <li><strong>Эмоции и вовлечение.</strong> Участники становятся частью истории, а не просто наблюдателями.</li>
+            <li><strong>Отзывы клиентов.</strong> Многие отмечают, что выездные квесты в Москве стали идеальным решением для корпоративов, дней рождений и других праздников.</li>
+          </ul>
+          <h3>Почему выбирают нас?</h3>
+          <ol>
+            <li>Мы работаем с профессиональными актёрами и сценаристами и создаём квесты, которые дарят незабываемые эмоции.</li>
+            <li>У нашего агентства 13 лет опыта в организации выездных квестов, поэтому мы предлагаем только самые интересные и продуманные сценарии.</li>
+            <li>У нас есть готовые сценарии квестов на день рождения для детей и взрослых, а ещё мы регулярно разрабатываем квесты по индивидуальным сценариям с учётом тематики праздника и пожеланий заказчика.</li>
+            <li>Для игр мы используем качественный реквизит и оригинальные командообразующие задания, которые увлекают игроков с первых минут. Все задания подбираем в соответствии с возрастом и игровым опытом участников.</li>
+            <li>Будь то детский праздник, день рождения подростка или корпоративное мероприятие, мы сделаем ваше событие ярким и идеально организованным.</li>
+          </ol>
+          <p class="cta">Свяжитесь с нами, чтобы заказать выездной квест и воплотить ваши идеи в жизнь!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Слоган -->
+  <section class="zb slogan" data-h="210,190,120,140,140" data-up="ggggg" data-fit aria-label="Если квест, то Questern">
+    <p data-reveal data-z="24,120,568,240,80|23,90,517,,70|20,40,321,,40|13,40,320,,40|15,10,300,,40">Если квест,<br>то<br class="br-d"> <em>Questern</em></p>
+    <div class="orbit" aria-hidden="true" style="z-index:2" data-z="24,684,406,406|19,587,290,290|19,363,206,206|30,260,180,180|175,10,280,280"><svg class="spin" style="animation-duration:40s" viewBox="0 0 300 300"><circle cx="150.5" cy="150.5" r="142.5" fill="none" stroke="#313030" stroke-width="3" stroke-linecap="round" stroke-dasharray="16 16"/></svg><svg class="spin" style="animation-duration:30s" viewBox="0 0 300 300"><circle cx="212" cy="23" r="20" fill="#6A4897"/></svg><svg class="spin" style="animation-duration:15s" viewBox="0 0 300 300"><circle cx="212" cy="23" r="20" fill="#B33359"/></svg><svg class="spin" style="animation-duration:10s" viewBox="0 0 300 300"><circle cx="212" cy="23" r="20" fill="#F9AF15"/></svg></div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr__grid">
+    <div class="ftr__col">
+      <a class="logo" href="#top"><img src="img/logo-white.webp" alt="Questern — агентство выездных квестов" width="1027" height="250" loading="lazy"></a>
+      <div class="soc">
+        <a href="https://wa.me/79629435619" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+        <a href="https://t.me/lenkkey" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 4.1 2.9 11c-1.2.5-1.2 1.2-.2 1.5l4.6 1.4 1.8 5.4c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.2c.3-1.2-.5-1.8-1.6-1.3zM8.6 13.6l9.3-5.9c.4-.3.9-.1.5.3l-7.6 6.9-.3 3.3z"/></svg></a>
+        <a href="https://vk.com/questern" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.9 18C6.6 18 3.1 13.7 3 6.5h3.1c.1 5.3 2.4 7.5 4.3 8V6.5h2.9v4.6c1.8-.2 3.7-2.3 4.4-4.6h2.9c-.5 2.8-2.5 4.9-4 5.7 1.5.7 3.8 2.4 4.7 5.8h-3.2c-.7-2.2-2.4-3.9-4.8-4.2V18z"/></svg></a>
+        <a href="https://www.instagram.com/questern_agency/" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3zm0 1.9A2.6 2.6 0 0 0 4.9 7.5v9a2.6 2.6 0 0 0 2.6 2.6h9a2.6 2.6 0 0 0 2.6-2.6v-9a2.6 2.6 0 0 0-2.6-2.6zM12 7.6a4.4 4.4 0 1 1 0 8.8 4.4 4.4 0 0 1 0-8.8zm0 1.9a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm4.7-3.3a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z"/></svg></a>
+        <a href="http://www.youtube.com/@questern24" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
+      </div>
+      <div class="legal">
+        <a href="privatepolicy.html">Политика конфиденциальности</a>
+        <span>Условия оказания услуг</span>
+        <span>Москва, ул. Новоданиловская, 8</span>
+        <span>ИП Кузнецова Е.&nbsp;В. · ОГРН 313774633900196</span>
+      </div>
+    </div>
+    <div class="ftr__col">
+      <div><h4>E-mail</h4><a href="mailto:hello@questern24.ru">hello@questern24.ru</a></div>
+      <div><h4>Телефон</h4><a href="tel:+79629435619">+7 (962) 943 56 19</a></div>
+    </div>
+    <ul>
+      <li><a href="categories.html">Квесты и тимбилдинги</a></li>
+      <li><a href="aboutus.html">О нас</a></li>
+      <li><a href="cases.html">Портфолио</a></li>
+      <li><a href="blog.html">Блог</a></li>
+      <li><a href="contacts.html">Контакты</a></li>
+    </ul>
+    <ul>
+      <li><a href="corporate-quests.html">Квесты и тимбилдинги на корпоратив</a></li>
+      <li><a href="teenager-quests.html">Квесты для детей и подростков</a></li>
+      <li><a href="adult-corporate-quests.html">Квесты для взрослых на праздники</a></li>
+      <li><a href="horror-quests.html">Страшные квесты</a></li>
+      <li><a href="interactive-quests.html">Квесты-сюрпризы</a></li>
+      <li><a href="city-quests.html">Квесты по городу</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal__box">
+    <button class="x" type="button" aria-label="Закрыть" id="modalClose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="modal__l">
+      <p class="modal__slogan" id="modalTitle">Если квест,<br>то <span>Questern</span></p>
+      <div class="modal__orbit" aria-hidden="true"><svg class="spin" style="animation-duration:40s" viewBox="0 0 300 300"><circle cx="150.5" cy="150.5" r="142.5" fill="none" stroke="#313030" stroke-width="3" stroke-linecap="round" stroke-dasharray="16 16"/></svg><svg class="spin" style="animation-duration:30s" viewBox="0 0 300 300"><circle cx="212" cy="23" r="20" fill="#6A4897"/></svg><svg class="spin" style="animation-duration:15s" viewBox="0 0 300 300"><circle cx="212" cy="23" r="20" fill="#B33359"/></svg><svg class="spin" style="animation-duration:10s" viewBox="0 0 300 300"><circle cx="212" cy="23" r="20" fill="#F9AF15"/></svg></div>
+    </div>
+    <div class="modal__r">
+      <h3>Свяжитесь с нами:</h3>
+      <div class="modal__contacts">
+        <div><a class="modal__phone" href="tel:+79629435619">+7 (962) 943 56 19</a><a class="modal__mail" href="mailto:hello@questern24.ru">hello@questern24.ru</a></div>
+        <div class="modal__soc"><a href="https://wa.me/79629435619" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a><a href="https://t.me/lenkkey" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 4.1 2.9 11c-1.2.5-1.2 1.2-.2 1.5l4.6 1.4 1.8 5.4c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.2c.3-1.2-.5-1.8-1.6-1.3zM8.6 13.6l9.3-5.9c.4-.3.9-.1.5.3l-7.6 6.9-.3 3.3z"/></svg></a></div>
+      </div>
+      <p class="modal__lead">Или оставьте свои контакты, и мы вам перезвоним:</p>
+      <form class="form form--stack" id="modalForm" novalidate>
+        <label for="m-name">Ваше имя</label><input id="m-name" name="name" placeholder="Ваше имя" autocomplete="name" required>
+        <label for="m-phone">Телефон</label><input id="m-phone" name="phone" type="tel" placeholder="+7 (000) 000-00-00" autocomplete="tel" required>
+        <button class="btn btn--call" type="submit">Позвоните мне!</button>
+      </form>
+      <p class="form__note">Нажимая на кнопку, вы даёте согласие на <a href="privatepolicy.html">обработку персональных данных</a>.</p>
+      <p class="form__ok" id="modalOk" hidden></p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var BPS=[1200,960,640,480,320];
+  /* Montserrat шире фирменного Gotham Pro — чуть уменьшаем кегль, чтобы строки ложились так же, как на Тильде */
+  var FK=0.92;
+
+  /* ——— Мини-движок Zero-блока: координаты элемента для каждой ширины, как в Тильде ——— */
+  function parse(str){
+    var parts=String(str).split('|'),out=[],prev=[null,null,null,null,null];
+    for(var i=0;i<5;i++){var p=(parts[i]||'').split(','),cur=[];for(var k=0;k<5;k++){var v=p[k];cur[k]=(v===undefined||v==='')?prev[k]:+v}out.push(cur);prev=cur}
+    return out;
+  }
+  var blocks=[].slice.call(document.querySelectorAll('.zb')).map(function(zb){
+    return {el:zb,h:zb.dataset.h.split(',').map(Number),up:zb.dataset.up,map:(zb.dataset.map||'0,1,3,3,4').split(',').map(Number),
+      items:[].slice.call(zb.querySelectorAll('[data-z]')).map(function(el){
+        var p=el.parentElement.closest('[data-z]');
+        return {el:el,st0:el.getAttribute('style'),g:parse(el.dataset.z),d:parse(el.dataset.z)[0],parent:(p&&zb.contains(p))?p:null,min:el.matches('.card p')?10:el.matches('.card h3,.zbtn')?12:0};
+      })};
+  });
+  var idx=0,VW=0;
+  function layout(){
+    VW=root.clientWidth;idx=VW>=1200?0:VW>=960?1:VW>=640?2:VW>=480?3:4;
+    var bp=BPS[idx];
+    blocks.forEach(function(b){
+      var mf=b.el.hasAttribute('data-mflow')&&VW<(+b.el.getAttribute('data-mflow')||960);b.el.classList.toggle('mflow',mf);
+      if(mf){if(!b.flat){b.items.forEach(function(it){if(it.st0==null)it.el.removeAttribute('style');else it.el.setAttribute('style',it.st0)});b.el.style.height='';b.flat=true}return}
+      b.flat=false;
+      var di0=b.map[idx],bpx=BPS[di0],win=b.up[di0]==='w',s=win?VW/bpx:1,x0=win?0:(VW-bpx)/2;
+      /* на телефоне логотип в шапке — на всю ширину экрана (поля по 20 px), вся сцена вокруг него масштабируется вместе с ним */
+      if(VW<=480){var hl=b.items.filter(function(it){return it.el.id==='heroLogo'})[0];if(hl){var lg=hl.g[di0];s=(VW-40)/lg[2];x0=20-lg[1]*s}}
+      b.s=s;b.x0=x0;b.el.style.setProperty('--zs',s);
+      if(b.el.id!=='intro')b.el.style.height=(b.h[b.map[idx]]*s)+'px';
+      var di=b.map[idx];var map=new Map();b.items.forEach(function(it){map.set(it.el,it.g[di])});
+      /* до 640 px текст блока ставим на поля страницы 20 px (как остальной контент), шапку с логотипом не трогаем */
+      var mm=null,sh=1,cx0=20;if(!b.el.querySelector('#heroLogo')&&b.el.id!=='intro'){var m=1e9;b.items.forEach(function(it){var g=it.g[di];if(it.parent||!g||g[2]==null||g[2]<=60||g[1]<0)return;if(it.el.matches('h1,h2,h3,p,form'))m=Math.min(m,g[1])});if(m<bpx/3){var cw=Math.min(VW-40,1160);cx0=(VW-cw)/2;mm=m;sh=cw/(bpx-2*m)}}
+      b.items.forEach(function(it){
+        var g=it.g[di],st=it.el.style,pt=0,pl=0,ox=x0;
+        if(it.parent){var pg=map.get(it.parent);pt=pg[0];pl=pg[1];ox=0}
+        st.top=((g[0]-pt)*s)+'px';st.left=(mm!=null&&!it.parent?cx0+(g[1]-mm)*sh:ox+(g[1]-pl)*s)+'px';
+        if(it.el.hasAttribute('data-full')){st.left='0px';st.width=VW+'px';}
+        if(g[2]!=null&&!it.el.hasAttribute('data-full')){var ww=mm!=null&&!it.parent?g[2]*sh:g[2]*s;st.width=ww+'px';st.setProperty('--zw',ww+'px')}
+        if(g[3]!=null){st.height=(g[3]*s)+'px';st.setProperty('--zh',(g[3]*s)+'px')}
+        if(g[4]!=null)st.fontSize=Math.max(g[4]*s*FK,it.min||0)+'px';
+        st.setProperty('--k',(g[2]!=null&&it.d[2]?g[2]*s/it.d[2]:s));
+      });
+    });
+    /* data-flow: если реальный текст выше задуманного (другой шрифт, перенос строк) — сдвигаем всё, что ниже, а не наезжаем */
+    blocks.forEach(function(b){if(!b.el.hasAttribute('data-flow')||b.flat)return;
+      var its=b.items.filter(function(it){return !it.parent&&it.el.offsetWidth>0}).map(function(it){var st=it.el.style;return {el:it.el,t:parseFloat(st.top)||0,l:parseFloat(st.left)||0,w:it.el.offsetWidth,h:Math.max(it.el.offsetHeight,it.el.scrollHeight),txt:!it.el.matches('.vline')&&(it.el.textContent||'').trim().length>0}});
+      its.sort(function(a,c){return a.t-c.t});var gap=8,added=0;
+      its.forEach(function(B){if(!B.txt)return;var need=B.t;
+        its.forEach(function(A){if(A===B||!A.txt||A.t>=B.t-2)return;if(Math.min(A.l+A.w,B.l+B.w)-Math.max(A.l,B.l)<=2)return;need=Math.max(need,A.t+A.h+gap)});
+        var d=need-B.t;if(d>0.5){var t0=B.t;its.forEach(function(C){if(C.t>=t0-2){C.t+=d;C.el.style.top=C.t+'px'}});added+=d}});
+      its.forEach(function(V){if(V.txt)return;var bot=V.t+V.h;its.forEach(function(T){if(T.txt&&T.t>=V.t-2&&T.t<V.t+V.h&&T.l>=V.l&&T.l-V.l<60)bot=Math.max(bot,T.t+T.h)});if(bot>V.t+V.h){V.el.style.height=(bot-V.t)+'px'}});
+      if(added>0){var hb=parseFloat(b.el.style.height)||0,mb=0;its.forEach(function(C){mb=Math.max(mb,C.t+C.h)});if(mb+24>hb)b.el.style.height=(mb+24)+'px'}
+    });
+    blocks.forEach(function(b){if(!b.el.hasAttribute('data-fit')||b.flat)return;var top=b.el.getBoundingClientRect().top,m=0;b.items.forEach(function(it){if(it.parent||!it.el.matches('h1,h2,p,form'))return;var r=it.el.getBoundingClientRect();m=Math.max(m,r.bottom-top)});var h=parseFloat(b.el.style.height);if(m+40>h){b.el.style.height=(m+40)+'px';var bd=b.el.querySelector('.band');if(bd){bd.style.height=(m+40-parseFloat(bd.style.top)-6)+'px'}}});
+    // интро: свет раскрывается из линзы фонарика
+    placeIntro();
+  }
+  function placeIntro(){}
+  /* интро: луч фонарика открывает сайт */
+  function playIntro(){
+    var intro=document.getElementById('intro'),hl=document.getElementById('heroLogo'),sv=document.getElementById('i7');
+    if(!intro||!hl||!sv)return;
+    var W=innerWidth,H=innerHeight,r=hl.getBoundingClientRect(),k=r.width/1024,O={x:r.left+176*k,y:r.top+207*k},big=Math.hypot(W,H)*1.5,rest=Math.atan2(581,434);
+    var lg=document.getElementById('ilogo').style;lg.left=r.left+'px';lg.top=r.top+'px';lg.width=r.width+'px';lg.height=r.height+'px';
+    var bl=(4*k+2).toFixed(1);
+    sv.setAttribute('viewBox','0 0 '+W+' '+H);
+    sv.innerHTML='<defs><filter id="f7" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="'+bl+'"/></filter>'+
+      '<mask id="m7" maskUnits="userSpaceOnUse" x="0" y="0" width="'+W+'" height="'+H+'"><rect width="'+W+'" height="'+H+'" fill="#fff"/><polygon id="h7" fill="#000" filter="url(#f7)"/>'+
+      /* собственный луч логотипа под оверлеем остаётся закрытым, чтобы два луча не накладывались */
+      '<path d="M166.60 242.76C165.66 242.37 165.00 241.28 165.00 240.08C165.00 239.47 164.78 238.54 164.50 238.00C164.22 237.46 164.00 236.79 164.00 236.50C164.00 236.22 163.55 235.09 163.00 234.00C162.45 232.91 162.00 231.78 162.00 231.50C162.00 231.21 161.78 230.54 161.50 230.00C161.22 229.46 161.00 228.79 161.00 228.50C161.00 228.21 160.78 227.54 160.50 227.00C160.22 226.46 160.00 225.79 160.00 225.50C160.00 225.21 159.78 224.54 159.50 224.00C159.22 223.46 159.00 222.79 159.00 222.50C159.00 222.21 158.78 221.54 158.50 221.00C157.45 218.94 158.00 217.05 159.96 215.99C160.46 215.72 161.44 215.10 162.12 214.63C163.57 213.62 165.25 212.48 166.50 211.66C169.53 209.67 170.93 208.72 172.88 207.37C173.56 206.90 174.52 206.29 175.01 206.02C175.50 205.76 176.46 205.04 177.14 204.43C177.82 203.82 179.17 202.92 180.13 202.43C181.10 201.95 182.45 201.05 183.13 200.43C183.82 199.82 185.17 198.92 186.13 198.43C187.10 197.95 188.50 197.00 189.24 196.34C190.52 195.19 190.66 195.12 192.00 195.12C193.34 195.12 193.49 195.19 194.75 196.33C195.49 196.99 196.44 197.71 196.86 197.93C197.28 198.15 198.18 198.82 198.86 199.43C199.54 200.04 200.50 200.76 200.99 201.02C202.26 201.71 204.16 203.05 205.76 204.38C206.52 205.01 207.55 205.78 208.06 206.08C210.08 207.29 211.35 208.18 212.71 209.34C213.49 210.00 214.46 210.72 214.87 210.94C215.28 211.15 216.18 211.82 216.87 212.43C217.56 213.03 218.54 213.77 219.05 214.08C221.05 215.27 222.35 216.18 223.71 217.34C224.49 218.00 225.46 218.72 225.88 218.94C226.29 219.15 227.18 219.82 227.86 220.43C228.54 221.04 229.44 221.71 229.86 221.93C230.28 222.14 231.02 222.63 231.50 223.00C231.98 223.37 232.71 223.87 233.12 224.09C234.29 224.73 236.24 226.12 237.76 227.38C238.52 228.01 239.55 228.78 240.06 229.08C242.08 230.29 243.35 231.18 244.71 232.34C245.49 233.00 246.46 233.72 246.88 233.94C247.29 234.15 248.18 234.82 248.86 235.43C249.54 236.04 250.50 236.76 250.99 237.02C251.91 237.53 253.88 238.84 255.06 239.76C255.96 240.45 255.97 241.45 255.10 242.27L254.46 242.88L210.79 242.92C186.78 242.95 166.89 242.87 166.60 242.76Z" transform="translate('+r.left+' '+r.top+') scale('+k+')" fill="#fff" stroke="#fff" stroke-width="10"/></mask>'+
+      '<radialGradient id="g7" gradientUnits="userSpaceOnUse" cx="'+O.x+'" cy="'+O.y+'" r="'+Math.max(W,H)+'"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".75"/><stop offset=".35" stop-color="#F9AF15" stop-opacity=".25"/><stop offset="1" stop-color="#F9AF15" stop-opacity="0"/></radialGradient></defs>'+
+      '<rect width="'+W+'" height="'+H+'" fill="#2F2E2E" mask="url(#m7)"/><polygon id="w7" fill="url(#g7)" filter="url(#f7)" style="mix-blend-mode:screen"/>';
+    var hole=document.getElementById('h7'),warm=document.getElementById('w7'),logo=document.getElementById('ilogo');
+    function clamp(v,a,b){return Math.max(a,Math.min(b,v))}function seg(t,a,b){return clamp((t-a)/(b-a),0,1)}
+    function cone(ang,half){if(half>=Math.PI*.98)return (O.x-big)+','+(O.y-big)+' '+(O.x+big)+','+(O.y-big)+' '+(O.x+big)+','+(O.y+big)+' '+(O.x-big)+','+(O.y+big);
+      var p=[O.x+','+O.y];for(var i=0;i<=12;i++){var a=ang-half+2*half*i/12;p.push((O.x+Math.cos(a)*big)+','+(O.y+Math.sin(a)*big))}return p.join(' ')}
+    var dots=[];for(var i=0;i<26;i++){var d=document.createElement('i'),z=1.5+Math.random()*3;d.className='idust';d.style.width=d.style.height=z+'px';intro.appendChild(d);
+      dots.push({e:d,r:.15+Math.random()*.8,a:Math.random()-.5,sp:.2+Math.random()*.6,ph:Math.random()*6})}
+    var t0=performance.now(),L=Math.min(W,H)*.9;
+    (function f(now){if(!intro.parentNode)return;var t=(now-t0)/1000;
+      var e=1-Math.pow(1-seg(t,0,.5),3);logo.style.opacity=t<3.5?e:1-seg(t,3.5,3.75);logo.style.transform='translateY('+((1-e)*10*k)+'px)';
+      var on=t<.6?0:t<.7?1:t<.78?.25:t<.9?1:t<.95?.6:1;
+      var sway=Math.sin(seg(t,.9,2.3)*Math.PI*2)*.12*(1-seg(t,2.1,2.4));
+      var open=Math.pow(seg(t,2.3,3.4),2.2),half=.2+open*(Math.PI-.2),ang=rest+sway,pts=cone(ang,half);
+      hole.setAttribute('points',on>.5?pts:O.x+','+O.y);warm.setAttribute('points',pts);warm.style.opacity=on*(1-seg(t,3.1,3.8));
+      dots.forEach(function(d){var a=ang+d.a*half*1.6,rr=L*((d.r+t*d.sp*.15)%1);d.e.style.transform='translate('+(O.x+Math.cos(a)*rr)+'px,'+(O.y+Math.sin(a)*rr+Math.sin(t*2+d.ph)*6)+'px)';d.e.style.opacity=on*(1-open)*(.35+.5*Math.pow(Math.sin(t*3+d.ph),2))});
+      if(t<4)requestAnimationFrame(f)})(t0);
+  }
+  /* прямая полоса шапки должна кончаться ровно там же, где прямой край «наклейки» под логотипом */
+  function alignBand(){var bd=document.getElementById('heroBand'),st=document.getElementById('heroSticker');if(!bd||!st)return;var im=st.querySelector('img');if(!im)return;
+    /* наклейка рисует только волну, прямой край даёт полоса: ступеньки на стыке быть не может */
+    var r=im.getBoundingClientRect(),b=bd.getBoundingClientRect();if(!r.width)return;var k=Math.min(r.width/1200,r.height/1262),oy=(r.height-1262*k)/2;
+    bd.style.height=(r.top+oy+1184*k-b.top)+'px'}
+  /* шары живут только на тёмной полосе: от низа шапки до низа полосы; за светлый фон и за шапку не выходят */
+  function setHH(){var h=document.getElementById('hdr'),w=document.querySelector('.flwrap'),bd=document.getElementById('heroBand');if(!h||!w)return;
+    var hr=w.parentNode.getBoundingClientRect(),hhr=Math.max(0,h.offsetHeight-(hr.top+scrollY));
+    w.style.setProperty('--hh',hhr+'px');if(bd){var br=bd.getBoundingClientRect();w.style.setProperty('--bb',(br.bottom-hr.top)+'px');
+      /* на телефоне шары садятся в видимую тёмную полосу между шапкой и низом полосы и плавают в ней (траектории Тильды уводили их под шапку) */
+      var hh=hhr,bb=br.bottom-hr.top,fl=w.querySelectorAll('.fl');
+      [].forEach.call(fl,function(e,i){if(VW<640){var room=Math.max(16,bb-hh-40),z=Math.min([34,24,18,28][i]||24,room),fy=[.5,.35,.65,.45][i],fx=[.05,.86,.66,.3][i];e.style.width=e.style.height=z+'px';e.style.top=(hh+24+(bb-hh-40-z)*fy)+'px';e.style.left=(VW*fx)+'px';e.classList.add('flm')}else e.classList.remove('flm')})}}
+  /* «Отзывы»: расстояние от заголовка до карточек — как у остальных разделов (как у «Ответов на вопросы») */
+  function revGap(){var h=document.querySelector('.dbot h2'),rv=document.getElementById('rv'),sec=rv&&rv.closest('.reviews'),fh=document.querySelector('.faq .h2'),fd=document.querySelector('.faq details');if(!h||!sec)return;
+    sec.style.marginTop='0px';h.style.height='auto';var want=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gap-h'))||Math.max(20,Math.min(32,innerWidth*.022));
+    var cur=rv.getBoundingClientRect().top-h.getBoundingClientRect().bottom;sec.style.marginTop=(want-cur)+'px'}
+  var _lay=layout;layout=function(){_lay();alignBand();setHH();revGap()};
+  addEventListener('load',alignBand);
+  layout();
+
+  var intro=document.getElementById('intro'),seen=location.hash==='#nointro';
+
+  function endIntro(){if(!intro.parentNode)return;intro.classList.add('is-out');setTimeout(function(){intro.remove()},360);try{sessionStorage.setItem('q_intro','1')}catch(e){}}
+  /* заставка только если страница открыта в самом верху: при перезагрузке посреди страницы браузер
+     возвращает прокрутку, и луч с логотипом оказывались поверх других блоков */
+  var hlr=document.getElementById('heroLogo').getBoundingClientRect();
+  if(reduce||seen||scrollY>40||location.hash||hlr.top<0||hlr.top>innerHeight*.5){intro.remove()}else{
+    playIntro();
+    addEventListener('scroll',function sc(){if(scrollY>40){skip();removeEventListener('scroll',sc)}},{passive:true});var tmr=setTimeout(endIntro,3950);
+    function skip(){clearTimeout(tmr);endIntro()}
+    document.getElementById('introSkip').addEventListener('click',skip);
+    intro.addEventListener('click',skip);
+    addEventListener('wheel',skip,{once:true,passive:true});addEventListener('touchstart',skip,{once:true,passive:true});
+    addEventListener('keydown',function k(e){if(e.key==='Escape'||e.key===' '||e.key==='Enter'){skip();removeEventListener('keydown',k)}});
+  }
+
+  var hdr=document.getElementById('hdr'),mnav=document.getElementById('mnav'),burger=document.getElementById('burger');
+  function setMenu(o){mnav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Закрыть меню':'Открыть меню');if(o)hdr.classList.remove('hide')}
+  burger.addEventListener('click',function(){setMenu(!mnav.classList.contains('open'))});
+  mnav.addEventListener('click',function(e){if(e.target.closest('a,button'))setMenu(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&mnav.classList.contains('open'))setMenu(false)});
+  var lastY=scrollY;
+
+
+  /* Отзывы: карусель со стрелками */
+  (function(){var rv=document.getElementById('rv'),pv=document.getElementById('rvPrev'),nx=document.getElementById('rvNext');if(!rv)return;
+    function step(){var c=rv.querySelector('.rv__card,.rvp');return c?c.getBoundingClientRect().width+18:300}
+    function upd(){pv.disabled=rv.scrollLeft<4;nx.disabled=rv.scrollLeft+rv.clientWidth>=rv.scrollWidth-4}
+    pv.addEventListener('click',function(){rv.scrollBy({left:-step(),behavior:'smooth'})});
+    nx.addEventListener('click',function(){rv.scrollBy({left:step(),behavior:'smooth'})});
+    rv.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();pv.click()}if(e.key==='ArrowRight'){e.preventDefault();nx.click()}});
+    [].forEach.call(rv.querySelectorAll('.rv__card'),function(c){var q=c.querySelector('blockquote p');if(q.scrollHeight>q.clientHeight+2){var b=document.createElement('button');b.type='button';b.className='rv__toggle';b.textContent='Читать полностью';b.setAttribute('aria-expanded','false');b.addEventListener('click',function(){var o=c.classList.toggle('open');b.textContent=o?'Свернуть':'Читать полностью';b.setAttribute('aria-expanded',o)});c.querySelector('blockquote').after(b)}});
+    rv.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();
+  /* Появление */
+  var items=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;el.classList.add('run');el.classList.remove('pre','pre-right');io.unobserve(el)}})},{rootMargin:'0px 0px -6% 0px'});
+    items.forEach(function(el){var r=el.getBoundingClientRect();if(r.top>innerHeight*0.94){el.classList.add(el.dataset.reveal==='right'?'pre-right':'pre');io.observe(el)}});
+  }
+
+  /* Жёлтый шар: скролл-анимация Тильды (единицы окна 1200) */
+  var ball=document.getElementById('ball');
+  var K=[[0,329,430,24,0],[54,329,430,24,0],[654,1344,824,320,1],[1354,-170,1560,480,1],[2054,1699,2050,120,1]];
+  var band=document.getElementById('band'),lead=document.getElementById('lead'),leadB=blocks.filter(function(b){return b.el===lead})[0];
+  function ballDone(){}
+  var queued=false;
+  function tick(){
+    queued=false;
+    var y=scrollY,dy=y-lastY;if(Math.abs(dy)>4){if(mnav.classList.contains('open')||y<=100||dy<0)hdr.classList.remove('hide');else hdr.classList.add('hide');lastY=y}
+    if(reduce)return;
+    if(VW<960){ballDone()}else{
+    var u=Math.min(1,VW/1200),gx=Math.max(0,(VW-1200)/2),s=scrollY/u,i=0;
+    while(i<K.length-2&&s>K[i+1][0])i++;
+    var a=K[i],b=K[i+1],t=Math.max(0,Math.min(1,(s-a[0])/(b[0]-a[0])));
+    ball.style.transform='translate('+(gx+(a[1]+(b[1]-a[1])*t)*u)+'px,'+((a[2]+(b[2]-a[2])*t)*u)+'px) scale('+((a[3]+(b[3]-a[3])*t)*u/100)+')';
+    ball.style.opacity=a[4]+(b[4]-a[4])*t;}
+    /* лента заявки: из (-3000,-250) в (0,0) за 1200 px прокрутки, наклон 5° */
+  }
+  function onScroll(){if(!queued){queued=true;requestAnimationFrame(tick)}}
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',function(){clearTimeout(window.__rb);window.__rb=setTimeout(function(){layout();tick()},100)});
+  addEventListener('load',function(){layout();tick()});tick();
+
+  if('IntersectionObserver' in window){
+    var po=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)})},{rootMargin:'100px 0px'});
+    document.querySelectorAll('.hero,.dark,.slogan').forEach(function(el){po.observe(el)});
+  }
+  document.querySelectorAll('.row').forEach(function(row){row.innerHTML+=row.innerHTML;[].slice.call(row.children).slice(row.children.length/2).forEach(function(c){c.setAttribute('aria-hidden','true');var im=c.querySelector('img');if(im)im.alt=''})});
+
+  var modal=document.getElementById('modal'),lastFocus=null;
+  function open(){lastFocus=document.activeElement;modal.hidden=false;mnav.classList.remove('open');document.getElementById('m-name').focus()}
+  function close(){if(modal.hidden||modal.classList.contains('closing'))return;modal.classList.add('closing');setTimeout(function(){modal.classList.remove('closing');modal.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()},reduce?0:200)}
+  document.querySelectorAll('[data-open-modal]').forEach(function(b){b.addEventListener('click',open)});
+  document.getElementById('modalClose').addEventListener('click',close);
+  modal.addEventListener('click',function(e){if(e.target===modal)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)close()});
+
+  function wire(formId,okId){
+    var f=document.getElementById(formId),ok=document.getElementById(okId);
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var name=f.elements.name.value.trim(),phone=f.elements.phone.value.replace(/\D/g,'');
+      ok.hidden=false;
+      if(!name){ok.textContent='Укажите, как к вам обращаться.';f.elements.name.focus();return}
+      if(phone.length<10){ok.textContent='Проверьте номер телефона: нужно 10–11 цифр.';f.elements.phone.focus();return}
+      ok.textContent='Это превью: заявка не отправлена. На сайте здесь будет отправка в Telegram или на почту.';
+    });
+  }
+  wire('leadForm','leadOk');wire('modalForm','modalOk');
+})();
+</script>
+
+<script src="js/ny.js" defer></script>
+
+<script>
+/* лайтбокс отзывов: стрелки, Esc, свайп */
+(function(){var L=[].slice.call(document.querySelectorAll('.rv a[data-zoom]'));if(!L.length)return;var box,img,i=0;
+function show(k){i=(k+L.length)%L.length;img.src=L[i].getAttribute('href');img.alt=L[i].querySelector('img').alt}
+function close(){if(box){box.remove();box=null;document.removeEventListener('keydown',key)}}
+function key(e){if(e.key==='Escape')close();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)}
+L.forEach(function(a,k){a.addEventListener('click',function(e){e.preventDefault();box=document.createElement('div');box.className='lbx';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');
+box.innerHTML='<img alt=""><button class="lbx__x" aria-label="Закрыть">×</button><button class="lbx__p" aria-label="Назад">‹</button><button class="lbx__n" aria-label="Вперёд">›</button>';document.body.appendChild(box);img=box.querySelector('img');show(k);
+box.addEventListener('click',function(ev){if(ev.target===box||ev.target.classList.contains('lbx__x'))close();if(ev.target.classList.contains('lbx__p'))show(i-1);if(ev.target.classList.contains('lbx__n'))show(i+1)});
+var x0=null;box.addEventListener('touchstart',function(ev){x0=ev.touches[0].clientX},{passive:true});box.addEventListener('touchend',function(ev){if(x0===null)return;var d=ev.changedTouches[0].clientX-x0;if(Math.abs(d)>40)show(i+(d<0?1:-1));x0=null});
+document.addEventListener('keydown',key);box.querySelector('.lbx__x').focus()})})})();
+</script>
+</body>
+</html>
