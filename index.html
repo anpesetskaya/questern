@@ -777,8 +777,8 @@ form .consent+button,form .consent+.btn{margin-top:4px}
     <b class="num" data-reveal data-z="202,396,206,60,60|227,353,,,40|159,250,89,30,30|189,259,103,,30|270,23,138,40,40">&gt;1000</b>
     <span class="lbl" data-reveal data-z="262,396,276,25,25|267,354,224,20,20|189,250,138,40,20|219,259,134,24,20|310,23,222,20,20">проведённых квестов</span>
     <i class="vline" data-z="202,732,5,85|227,619,4,60|159,413,3,70|279,40,3,70|360,10,3,60"></i>
-    <b class="num" data-reveal data-z="202,756,113,60,60|227,643,67,,40|159,426,67,30,30|279,53,56,20,30|360,23,75,40,40">??</b>
-    <span class="lbl" data-reveal data-z="262,756,289,25,25|267,643,232,,20|189,426,119,40,20|309,53,111,24,20|400,23,235,20,20">готовых сценариев</span>
+    <b class="num" data-reveal data-z="202,756,170,60,60|227,643,110,,40|159,426,100,30,30|279,53,80,20,30|360,23,120,40,40">1500</b>
+    <span class="lbl" data-reveal data-z="262,756,289,25,25|267,643,232,,20|189,426,119,40,20|309,53,111,24,20|400,23,235,20,20">участников в одном квесте</span>
   </section>
 
   <!-- Почему Questern -->
@@ -1253,7 +1253,9 @@ form .consent+button,form .consent+.btn{margin-top:4px}
   modal.addEventListener('click',function(e){if(e.target===modal)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)close()});
 
-  function wire(formId,okId){
+  var LEAD_URL=window.QUESTERN_LEAD_URL||'';
+function sendLead(f,ok,name,phone){if(!LEAD_URL){ok.textContent='Это превью: заявка не отправлена. Отправка в Telegram-бот включится после подключения.';return}var b=f.querySelector('[type=submit]');if(b)b.disabled=true;ok.textContent='Отправляем…';fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,phone:f.elements.phone.value,page:location.pathname.split('/').pop()||'index.html',form:f.id||f.getAttribute('data-form')||'form',consent:true,consent_version:'2026-12-07',ts:new Date().toISOString()})}).then(function(r){if(!r.ok)throw 0;ok.textContent='Спасибо! Заявка отправлена — скоро перезвоним.';f.reset()}).catch(function(){ok.textContent='Не получилось отправить. Позвоните нам: +7 (962) 943 56 19.'}).then(function(){if(b)b.disabled=false})}
+function wire(formId,okId){
     var f=document.getElementById(formId),ok=document.getElementById(okId);
     f.addEventListener('submit',function(e){
       e.preventDefault();
@@ -1261,7 +1263,7 @@ form .consent+button,form .consent+.btn{margin-top:4px}
       ok.hidden=false;
       if(!name){ok.textContent='Укажите, как к вам обращаться.';f.elements.name.focus();return}
       if(phone.length<10){ok.textContent='Проверьте номер телефона: нужно 10–11 цифр.';f.elements.phone.focus();return}if(f.elements.consent&&!f.elements.consent.checked){ok.textContent='Отметьте согласие на обработку персональных данных — без него мы не можем принять заявку.';f.elements.consent.focus();return}
-      ok.textContent='Это превью: заявка не отправлена. На сайте здесь будет отправка в Telegram или на почту.';
+      sendLead(f,ok,name,phone);
     });
   }
   wire('leadForm','leadOk');wire('modalForm','modalOk');
