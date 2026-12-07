@@ -6,6 +6,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Questern — выездные квесты</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Questern — выездные квесты"><meta property="og:description" content="Агентство выездных квестов в Москве и Подмосковье: корпоративные тимбилдинги, квесты для детей и подростков, страшные, городские и QR-квесты с чат-ботом."><meta property="og:type" content="website">
+<meta property="og:image" content="https://anpesetskaya.github.io/questern/img/og.jpg">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/favicon-180.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Агентство выездных квестов в Москве и Подмосковье: корпоративные тимбилдинги, квесты для детей и подростков, страшные, городские и QR-квесты с чат-ботом.">
 
@@ -685,6 +689,19 @@ main h2+.sub,main .h2+.sub,.ph1+.sub,main h2+p.sub{margin-top:calc(var(--gap-h) 
 .cats.mflow .card--color .gbtn .gbtn__txt{padding:0!important;overflow:hidden;text-overflow:clip}
 @media (max-width:1100px){.cats.mflow .card--color .gbtn{font-size:14px!important;padding:0 10px!important}.cats.mflow .card--color .gbtn .gbtn__arr{display:none}}
 @media (max-width:1100px){.cats.mflow .card--color p{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}}
+
+/* согласие на обработку ПД: отдельный чекбокс, по умолчанию не отмечен */
+.consent{display:flex;align-items:flex-start;gap:10px;margin:4px 0 2px;font-size:13px;line-height:1.45;color:inherit;opacity:.9;cursor:pointer;text-align:left;grid-column:1/-1}
+.consent input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--purple);cursor:pointer}
+.consent a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.consent a:hover{color:var(--purple)}
+.slant .consent a:hover,.lead2 .consent a:hover{color:var(--yellow)}
+.slant .consent input,.lead2 .consent input{accent-color:var(--yellow)}
+form .consent+button,form .consent+.btn{margin-top:4px}
+
+.form label.consent{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+
+.form .consent input,.consent input[type=checkbox]{width:20px!important;height:20px!important;min-height:0!important;padding:0!important;margin:1px 0 0!important;border-radius:4px;flex:none;box-shadow:none}
 </style>
 </head>
 <body>
@@ -897,8 +914,8 @@ main h2+.sub,main .h2+.sub,.ph1+.sub,main h2+p.sub{margin-top:calc(var(--gap-h) 
 
   <!-- Заявка -->
   <section class="slant slant--lead" id="lead"><div class="wrap lead2"><h2 class="lead2__h" data-reveal>Подберём выездной квест для вашего мероприятия?</h2><div class="lead2__b" data-reveal>
-    <form class="form lead2__form" id="leadForm" novalidate><label class="vh" for="lead-name">Ваше имя</label><input id="lead-name" name="name" placeholder="Ваше имя" autocomplete="name" required><label class="vh" for="lead-phone">Телефон</label><input id="lead-phone" name="phone" type="tel" placeholder="+7 (000) 000-00-00" autocomplete="tel" required><button class="btn btn--call" type="submit">Отправить</button></form>
-    <p class="form__ok" id="leadOk" hidden></p><p class="lead2__note">Нажимая на кнопку, вы даёте согласие на <a href="privatepolicy.html">обработку персональных данных</a>.</p></div></div></section>
+    <form class="form lead2__form" id="leadForm" novalidate><label class="vh" for="lead-name">Ваше имя</label><input id="lead-name" name="name" placeholder="Ваше имя" autocomplete="name" required><label class="vh" for="lead-phone">Телефон</label><input id="lead-phone" name="phone" type="tel" placeholder="+7 (000) 000-00-00" autocomplete="tel" required><label class="consent"><input type="checkbox" name="consent" required><span>Даю <a href="consent.html" target="_blank">согласие на обработку персональных данных</a> для рассмотрения заявки. Подробнее — в <a href="privatepolicy.html" target="_blank">Политике обработки персональных данных</a>.</span></label><button class="btn btn--call" type="submit">Отправить</button></form>
+    <p class="form__ok" id="leadOk" hidden></p></div></div></section>
 
   <!-- FAQ -->
   <section class="faq z4">
@@ -965,7 +982,7 @@ main h2+.sub,main .h2+.sub,.ph1+.sub,main h2+p.sub{margin-top:calc(var(--gap-h) 
           <h3>Почему выбирают нас?</h3>
           <ol>
             <li>Мы работаем с профессиональными актёрами и сценаристами и создаём квесты, которые дарят незабываемые эмоции.</li>
-            <li>У нашего агентства 13 лет опыта в организации выездных квестов, поэтому мы предлагаем только самые интересные и продуманные сценарии.</li>
+            <li>Мы организуем выездные квесты с 2012 года, поэтому предлагаем только самые интересные и продуманные сценарии.</li>
             <li>У нас есть готовые сценарии квестов на день рождения для детей и взрослых, а ещё мы регулярно разрабатываем квесты по индивидуальным сценариям с учётом тематики праздника и пожеланий заказчика.</li>
             <li>Для игр мы используем качественный реквизит и оригинальные командообразующие задания, которые увлекают игроков с первых минут. Все задания подбираем в соответствии с возрастом и игровым опытом участников.</li>
             <li>Будь то детский праздник, день рождения подростка или корпоративное мероприятие, мы сделаем ваше событие ярким и идеально организованным.</li>
@@ -995,10 +1012,10 @@ main h2+.sub,main .h2+.sub,.ph1+.sub,main h2+p.sub{margin-top:calc(var(--gap-h) 
         <a href="http://www.youtube.com/@questern24" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
       </div>
       <div class="legal">
-        <a href="privatepolicy.html">Политика конфиденциальности</a>
-        <span>Условия оказания услуг</span>
+        <a href="privatepolicy.html">Политика обработки персональных данных</a>
+        <a href="consent.html">Согласие на обработку персональных данных</a>
         <span>Москва, ул. Новоданиловская, 8</span>
-        <span>ИП Кузнецова Е.&nbsp;В. · ОГРН 313774633900196</span>
+        <span>ИП Кузнецова Е.&nbsp;В. · ОГРНИП 313774633900196</span>
       </div>
     </div>
     <div class="ftr__col">
@@ -1040,9 +1057,8 @@ main h2+.sub,main .h2+.sub,.ph1+.sub,main h2+p.sub{margin-top:calc(var(--gap-h) 
       <form class="form form--stack" id="modalForm" novalidate>
         <label for="m-name">Ваше имя</label><input id="m-name" name="name" placeholder="Ваше имя" autocomplete="name" required>
         <label for="m-phone">Телефон</label><input id="m-phone" name="phone" type="tel" placeholder="+7 (000) 000-00-00" autocomplete="tel" required>
-        <button class="btn btn--call" type="submit">Позвоните мне!</button>
+        <label class="consent"><input type="checkbox" name="consent" required><span>Даю <a href="consent.html" target="_blank">согласие на обработку персональных данных</a> для рассмотрения заявки. Подробнее — в <a href="privatepolicy.html" target="_blank">Политике обработки персональных данных</a>.</span></label><button class="btn btn--call" type="submit">Позвоните мне</button>
       </form>
-      <p class="form__note">Нажимая на кнопку, вы даёте согласие на <a href="privatepolicy.html">обработку персональных данных</a>.</p>
       <p class="form__ok" id="modalOk" hidden></p>
     </div>
   </div>
@@ -1244,7 +1260,7 @@ main h2+.sub,main .h2+.sub,.ph1+.sub,main h2+p.sub{margin-top:calc(var(--gap-h) 
       var name=f.elements.name.value.trim(),phone=f.elements.phone.value.replace(/\D/g,'');
       ok.hidden=false;
       if(!name){ok.textContent='Укажите, как к вам обращаться.';f.elements.name.focus();return}
-      if(phone.length<10){ok.textContent='Проверьте номер телефона: нужно 10–11 цифр.';f.elements.phone.focus();return}
+      if(phone.length<10){ok.textContent='Проверьте номер телефона: нужно 10–11 цифр.';f.elements.phone.focus();return}if(f.elements.consent&&!f.elements.consent.checked){ok.textContent='Отметьте согласие на обработку персональных данных — без него мы не можем принять заявку.';f.elements.consent.focus();return}
       ok.textContent='Это превью: заявка не отправлена. На сайте здесь будет отправка в Telegram или на почту.';
     });
   }

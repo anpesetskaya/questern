@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Блог команды Questern</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Блог команды Questern"><meta property="og:type" content="website">
+<meta property="og:image" content="https://anpesetskaya.github.io/questern/img/og.jpg">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/favicon-180.png">
 <meta name="description" content="">
 <link rel="preload" href="fonts/montserrat-cyrillic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
@@ -57,10 +61,10 @@
         <a href="http://www.youtube.com/@questern24" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
       </div>
       <div class="legal">
-        <a href="privatepolicy.html">Политика конфиденциальности</a>
-        <span>Условия оказания услуг</span>
+        <a href="privatepolicy.html">Политика обработки персональных данных</a>
+        <a href="consent.html">Согласие на обработку персональных данных</a>
         <span>Москва, ул. Новоданиловская, 8</span>
-        <span>ИП Кузнецова Е.&nbsp;В. · ОГРН 313774633900196</span>
+        <span>ИП Кузнецова Е.&nbsp;В. · ОГРНИП 313774633900196</span>
       </div>
     </div>
     <div class="ftr__col">
@@ -101,9 +105,8 @@
       <form class="form form--stack" id="modalForm" novalidate>
         <label for="m-name">Ваше имя</label><input id="m-name" name="name" placeholder="Ваше имя" autocomplete="name" required>
         <label for="m-phone">Телефон</label><input id="m-phone" name="phone" type="tel" placeholder="+7 (000) 000-00-00" autocomplete="tel" required>
-        <button class="btn btn--call" type="submit">Позвоните мне!</button>
+        <label class="consent"><input type="checkbox" name="consent" required><span>Даю <a href="consent.html" target="_blank">согласие на обработку персональных данных</a> для рассмотрения заявки. Подробнее — в <a href="privatepolicy.html" target="_blank">Политике обработки персональных данных</a>.</span></label><button class="btn btn--call" type="submit">Позвоните мне</button>
       </form>
-      <p class="form__note">Нажимая на кнопку, вы даёте согласие на <a href="privatepolicy.html">обработку персональных данных</a>.</p>
       <p class="form__ok" id="modalOk" hidden></p>
     </div>
   </div>

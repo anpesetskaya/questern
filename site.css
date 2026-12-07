@@ -955,3 +955,16 @@ a.tc:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
 .tb677 .collage{height:100%;min-height:440px;grid-template-rows:minmax(0,1fr) minmax(0,1fr);contain:size}
 .tb677 .collage img{aspect-ratio:auto!important;height:100%;min-height:0}
 }
+
+/* согласие на обработку ПД: отдельный чекбокс, по умолчанию не отмечен */
+.consent{display:flex;align-items:flex-start;gap:10px;margin:4px 0 2px;font-size:13px;line-height:1.45;color:inherit;opacity:.9;cursor:pointer;text-align:left;grid-column:1/-1}
+.consent input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--purple);cursor:pointer}
+.consent a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.consent a:hover{color:var(--purple)}
+.slant .consent a:hover,.lead2 .consent a:hover{color:var(--yellow)}
+.slant .consent input,.lead2 .consent input{accent-color:var(--yellow)}
+form .consent+button,form .consent+.btn{margin-top:4px}
+
+.form label.consent{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+
+.form .consent input,.consent input[type=checkbox]{width:20px!important;height:20px!important;min-height:0!important;padding:0!important;margin:1px 0 0!important;border-radius:4px;flex:none;box-shadow:none}
