@@ -169,7 +169,7 @@
 
   /* Шапка, меню, окно связи, формы */
   var hdr=document.getElementById('hdr'),mnav=document.getElementById('mnav'),burger=document.getElementById('burger'),lastY=scrollY,queued=false;
-  function setMenu(o){mnav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Закрыть меню':'Открыть меню');if(o)hdr.classList.remove('hide')}
+  function setMenu(o){mnav.classList.toggle('open',o);document.documentElement.classList.toggle('is-locked',o||!document.getElementById('modal').hidden);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Закрыть меню':'Открыть меню');if(o)hdr.classList.remove('hide')}
   burger.addEventListener('click',function(){setMenu(!mnav.classList.contains('open'))});
   mnav.addEventListener('click',function(e){if(e.target.closest('a,button'))setMenu(false)});
   addEventListener('keydown',function(e){if(e.key==='Escape'&&mnav.classList.contains('open'))setMenu(false)});
@@ -181,10 +181,14 @@
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 
   var modal=document.getElementById('modal'),lastFocus=null;
-  function open(e){if(e)e.preventDefault();lastFocus=document.activeElement;modal.hidden=false;setMenu(false);document.getElementById('m-name').focus()}
-  function close(){if(modal.hidden||modal.classList.contains('closing'))return;modal.classList.add('closing');setTimeout(function(){modal.classList.remove('closing');modal.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()},reduce?0:200)}
+  function open(e){if(e)e.preventDefault();lastFocus=document.activeElement;modal.hidden=false;setMenu(false);document.documentElement.classList.add('is-locked');document.getElementById('m-name').focus()}
+  function close(){if(modal.hidden||modal.classList.contains('closing'))return;modal.classList.add('closing');setTimeout(function(){modal.classList.remove('closing');modal.hidden=true;document.documentElement.classList.remove('is-locked');if(lastFocus&&lastFocus.focus)lastFocus.focus()},reduce?0:200)}
   document.querySelectorAll('[data-open-modal]').forEach(function(b){b.addEventListener('click',open)});
   document.getElementById('modalClose').addEventListener('click',close);
+  /* фокус не уходит из открытого окна на страницу под ним */
+  modal.addEventListener('keydown',function(e){if(e.key!=='Tab')return;var f=[].slice.call(modal.querySelectorAll('a[href],button:not([disabled]),input,textarea,select')).filter(function(x){return x.offsetParent});if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
+  /* сообщения форм зачитываются скринридером */
+  document.querySelectorAll('.form__ok').forEach(function(o){o.setAttribute('role','status');o.setAttribute('aria-live','polite')});
   modal.addEventListener('click',function(e){if(e.target===modal)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)close()});
   var LEAD_URL=window.QUESTERN_LEAD_URL||'';
