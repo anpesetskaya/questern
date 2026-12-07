@@ -223,3 +223,30 @@ document.querySelectorAll('form[data-lead]').forEach(function(f){
     addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)});}
   layout();
 })();
+
+/* галерея: выравниваем последний ряд по ширине */
+(function(){
+  function fix(){
+    if(innerWidth<768)return;
+    document.querySelectorAll('.gal').forEach(function(g){
+      var it=[].slice.call(g.querySelectorAll('.gal__i'));
+      it.forEach(function(e){e.classList.remove('is-last');e.style.flexBasis='';e.style.flexGrow=''});g.classList.remove('gal--fill');
+      if(it.length<3)return;
+      var lastTop=it[it.length-1].offsetTop,row=it.filter(function(e){return e.offsetTop===lastTop});
+      var prev=it.filter(function(e){return e.offsetTop<lastTop});if(!prev.length)return;
+      var used=row.reduce(function(a,e){return a+e.offsetWidth},0);
+      if(used<g.clientWidth*.75){
+        /* сначала пробуем подтянуть «сирот» в предыдущий ряд */
+        var pTop=prev[prev.length-1].offsetTop,pr=prev.filter(function(e){return e.offsetTop===pTop}),grp=pr.concat(row);
+        var cw=g.clientWidth,gap=10,need=grp.reduce(function(a,e){return a+e.offsetWidth},0);
+        var k=(cw-gap*(grp.length-1))/need;
+        if(k>.6){var ws=grp.map(function(e){return e.offsetWidth});grp.forEach(function(e,i){e.style.flexBasis=Math.floor(ws[i]*k-1)+'px';e.style.flexGrow='1'});
+          if(it[it.length-1].offsetTop===pTop)return;grp.forEach(function(e){e.style.flexBasis='';e.style.flexGrow=''})}
+        var ph=prev[prev.length-1].offsetHeight;
+        g.style.setProperty('--rowh',Math.min(ph,320)+'px');g.classList.add('gal--fill');
+        row.forEach(function(e){e.classList.add('is-last')});
+      }
+    });
+  }
+  function later(){setTimeout(fix,60);setTimeout(fix,600)}if(document.readyState==='complete')later();else addEventListener('load',later);if(document.fonts)document.fonts.ready.then(later);var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fix,150)});
+})();
