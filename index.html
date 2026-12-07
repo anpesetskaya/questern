@@ -650,6 +650,41 @@ main h2+.sub,main .h2+.sub,.ph1+.sub,main h2+p.sub{margin-top:calc(var(--gap-h) 
 
 /* гирлянда не висит под открытым мобильным меню */
 :has(>#burger[aria-expanded="true"]) .ny-garland,header:has(#burger[aria-expanded="true"]) .ny-garland,body:has(#burger[aria-expanded="true"]) .ny-garland{opacity:0!important;visibility:hidden!important;transition:none!important}
+
+/* ═════ категории: сетка как на оригинале (бенто 2×6, часть ячеек делится пополам) */
+@media (min-width:768px){
+.cats.mflow{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:auto;grid-auto-rows:minmax(clamp(200px,17vw,236px),auto);gap:16px!important;align-items:stretch!important}
+.cats.mflow>h2,.cats.mflow>:first-child:not(.card){grid-column:1/-1}
+.cats.mflow>.card{grid-column:span 2;min-height:0}
+.cats.mflow>.card--purple,.cats.mflow>.card--yellow,.cats.mflow>.card--magenta:not(:has(>.img)){grid-column:span 1}
+.cats.mflow>.card--photo{aspect-ratio:auto!important;min-height:0}
+.cats.mflow>.card--photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* «Квесты для детей»: фото слева, текст справа — как в оригинале */
+.cats.mflow>.card:has(>.img){display:grid!important;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:0;padding:0!important;overflow:hidden}
+.cats.mflow>.card:has(>.img) .img{grid-column:1;grid-row:1/-1;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;aspect-ratio:auto!important;object-fit:cover;flex:none}
+.cats.mflow>.card:has(>.img)>:not(.img){grid-column:2;margin-left:20px;margin-right:20px}
+.cats.mflow>.card:has(>.img)>h3{margin-top:22px}
+.cats.mflow>.card:has(>.img)>:last-child{margin-bottom:20px;align-self:end}
+/* кнопки: как в оригинале — не во всю ширину */
+.cats.mflow .card:not(.card--color) .zbtn{align-self:flex-start!important;width:auto;min-width:180px;margin-top:auto}
+.cats.mflow .card--color .gbtn{align-self:stretch}
+.cats.mflow .card p{flex:1 1 auto}
+.cats.mflow .card--all{grid-column:span 2!important;justify-content:flex-end}
+.cats.mflow>.card--photo{grid-column:span 2!important}
+}
+@media (min-width:640px) and (max-width:767px){
+.cats.mflow{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+.cats.mflow>h2,.cats.mflow>:first-child:not(.card){grid-column:1/-1}
+.cats.mflow>.card{grid-column:1/-1}
+.cats.mflow>.card--purple,.cats.mflow>.card--yellow,.cats.mflow>.card--magenta:not(:has(>.img)){grid-column:span 1}
+.cats.mflow>.card--photo{min-height:260px}
+}
+
+/* кнопка в узких цветных карточках: текст не наезжает на кружок и не обрезается */
+.cats.mflow .card--color .gbtn{justify-content:center;padding:0 12px 0 52px;overflow:hidden}
+.cats.mflow .card--color .gbtn .gbtn__txt{padding:0!important;overflow:hidden;text-overflow:clip}
+@media (max-width:1100px){.cats.mflow .card--color .gbtn{font-size:14px!important;padding:0 10px!important}.cats.mflow .card--color .gbtn .gbtn__arr{display:none}}
+@media (max-width:1100px){.cats.mflow .card--color p{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}}
 </style>
 </head>
 <body>

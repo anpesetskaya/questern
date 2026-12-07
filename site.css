@@ -947,3 +947,11 @@ a.tc:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
 
 /* гирлянда не висит под открытым мобильным меню */
 :has(>#burger[aria-expanded="true"]) .ny-garland,header:has(#burger[aria-expanded="true"]) .ny-garland,body:has(#burger[aria-expanded="true"]) .ny-garland{opacity:0!important;visibility:hidden!important;transition:none!important}
+/* фото с людьми: по умолчанию кадр смещён вверх, чтобы не срезать головы (точные точки по лицам — инлайн) */
+.pr__img img,.tc img,.qc__img img,.gal__i img,.case__pics img,.car__track img:not(.rvs__c img),.collage img,.post__img img{object-position:50% 18%}
+/* «Кто мы»: коллаж по высоте текста, без перекоса */
+@media (min-width:960px){
+.tb677 .two--wide{align-items:stretch!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.tb677 .collage{height:100%;min-height:440px;grid-template-rows:minmax(0,1fr) minmax(0,1fr);contain:size}
+.tb677 .collage img{aspect-ratio:auto!important;height:100%;min-height:0}
+}
