@@ -567,7 +567,7 @@ main>.slant:last-child::before,main>div:last-child>.slant:only-child::before{cli
 
 /* все заголовки разделов — слева, по одной линии с контентом */
 .dbot h2,.seo .h2,.trust .h2{text-align:left}
-.slogan .orbit{display:none}
+@media (max-width:959px){.slogan .orbit{display:none}}
 .dbot h2{left:max(20px,calc(50% - var(--col) / 2))!important;width:min(var(--col),calc(100% - 40px))!important}
 
 /* третья проверка */
@@ -618,6 +618,38 @@ main h2+.sub,main .h2+.sub,.ph1+.sub,main h2+p.sub{margin-top:calc(var(--gap-h) 
 /* футер: e-mail и телефон не рвутся; если не помещаются в две колонки — каждый на всю строку */
 .ftr__col a[href^="mailto"],.ftr__col a[href^="tel"]{white-space:nowrap;overflow-wrap:normal!important}
 @media (max-width:420px){.ftr__col:nth-child(2)>div{grid-column:1/-1}}
+
+/* карточки категорий в ряду — одной высоты, кнопка прижата к низу */
+.cats.mflow{align-items:stretch!important}
+.cats.mflow>.card:not(.card--photo){display:flex;flex-direction:column;height:auto}
+.cats.mflow>.card:not(.card--photo) p{flex:1 1 auto}
+.cats.mflow>.card .zbtn,.cats.mflow>.card .gbtn{margin-top:auto}
+
+/* слоган: шар-орбита справа, целиком внутри блока, по правому краю колонки */
+@media (min-width:960px){
+.slogan .orbit{width:clamp(200px,19vw,270px)!important;height:auto!important;aspect-ratio:1;top:50%!important;bottom:auto!important;transform:translateY(-50%);left:auto!important;right:max(20px,calc(50% - var(--col) / 2))!important}
+.slogan .orbit svg{width:100%;height:100%}
+}
+
+@media (min-width:640px){
+.cats.mflow>.card:has(>.img) .img{flex:1 1 0;min-height:180px;height:0;aspect-ratio:auto}
+}
+
+.why4{max-width:none!important}
+@media (min-width:640px){.cats.mflow>.card:has(>.img) .img{min-height:140px}}
+
+/* отзывы на десктопе: стрелки по бокам ленты, по центру фото */
+@media (min-width:1024px){
+.reviews .wrap{position:relative}
+.reviews .rv__nav{position:absolute;left:-22px;right:-22px;top:calc((min(1160px,100vw - 40px) - 54px) / 6 - 22px);margin:0!important;justify-content:space-between;pointer-events:none;z-index:3}
+.reviews .rv__btn{pointer-events:auto;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.reviews .rv__btn:disabled{opacity:0;pointer-events:none}
+.rv__more{margin-top:var(--gap-h)!important}
+}
+@media (min-width:1320px){.reviews .rv__nav{left:-68px;right:-68px}.reviews .rv__btn{box-shadow:none}}
+
+/* гирлянда не висит под открытым мобильным меню */
+:has(>#burger[aria-expanded="true"]) .ny-garland,header:has(#burger[aria-expanded="true"]) .ny-garland,body:has(#burger[aria-expanded="true"]) .ny-garland{opacity:0!important;visibility:hidden!important;transition:none!important}
 </style>
 </head>
 <body>

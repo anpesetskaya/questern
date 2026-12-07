@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Questern — варианты окна «Свяжитесь с нами»</title>
+<link rel="stylesheet" href="site.css">
+<style>
+body{background:#d9d6de;margin:0;font-family:var(--font);color:#313030}
+.lab{max-width:1180px;margin:0 auto;padding:40px 20px 80px;display:grid;gap:56px}
+.lab h1{font:900 clamp(26px,3vw,40px)/1.1 var(--font);text-transform:uppercase;margin:0}
+.lab>p{margin:-40px 0 0;color:#575457}
+.v__t{font:800 14px var(--font);text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px;color:#6A4897}
+.v__d{margin:0 0 16px;font-size:15px;color:#575457;max-width:760px}
+.box{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.x{position:absolute;top:18px;right:18px;width:48px;height:48px;border-radius:50%;border:0;background:#B33359;color:#fff;display:grid;place-items:center;z-index:3}
+.x svg{width:18px;height:18px}
+.sl{margin:0;font:900 clamp(30px,3.6vw,52px)/1.02 var(--font);text-transform:uppercase}
+.sl span{color:#6A4897}
+.h3{margin:0 0 14px;font:900 22px var(--font);text-transform:uppercase}
+.ph{display:block;font:800 22px var(--font);color:#6A4897;text-decoration:none}
+.ml{display:block;font-size:16px;color:#313030;text-decoration:none;margin-top:4px}
+.f{display:grid;gap:10px;margin-top:14px}
+.f input{height:54px;border:1.5px solid #E2DEE8;border-radius:10px;padding:0 18px;font:500 16px var(--font);background:#fff}
+.f button{height:56px;border:0;border-radius:10px;background:#6A4897;color:#fff;font:800 16px var(--font);text-transform:uppercase}
+.nt{font-size:13px;color:#575457;margin:10px 0 0}
+.nt a{color:inherit}
+.orb{position:relative;aspect-ratio:1}
+.orb svg{position:absolute;inset:0;width:100%;height:100%}
+.spin{animation:sp linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px;border-radius:999px;font:700 15px var(--font);text-decoration:none}
+.chip svg{width:20px;height:20px}
+/* A */
+.A{background:#F3F1F6;display:grid;grid-template-columns:1fr 1.05fr;gap:40px;padding:48px}
+.A .orb{width:min(100%,340px);margin-top:40px}
+/* B */
+.B{display:grid;grid-template-columns:1fr 1.05fr;background:#F3F1F6}
+.B__l{background:#2F2E2E;color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.B__l .sl span{color:#F9AF15}
+.B__l .orb{width:220px;align-self:flex-end}
+.B__l .ph{color:#F9AF15}.B__l .ml{color:#fff}
+.B__r{padding:48px}
+/* C */
+.C{background:#F3F1F6;max-width:560px;margin:0 auto;padding:44px 40px}
+.C .sl{font-size:34px}
+.C .chip--w{background:#25D366;color:#fff}.C .chip--t{background:#2AABEE;color:#fff}.C .chip--p{background:#fff;color:#6A4897;border:1.5px solid #6A4897}
+.C .div{display:flex;align-items:center;gap:12px;margin:22px 0 4px;color:#575457;font-size:14px}.C .div::before,.C .div::after{content:"";flex:1;height:1px;background:#DCD7E3}
+/* D */
+.D{display:grid;grid-template-columns:1fr 1.05fr;background:#F3F1F6;min-height:560px}
+.D__l{position:relative;background:#333 url('img/t/tild6135-3865-4363-b233-643133393861.webp') 49% 35%/cover;display:flex;align-items:flex-end;padding:40px;color:#fff}
+.D__l::before{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.D__l .sl{position:relative}
+.D__l .sl span{color:#F9AF15}
+.D__r{padding:48px}
+@media (max-width:860px){.A,.B,.D{grid-template-columns:1fr}.A{padding:32px 22px}.A .orb{display:none}.B__l,.B__r,.D__r{padding:32px 22px}.B__l .orb{display:none}.D__l{min-height:260px}.C{padding:32px 22px}}
+</style></head><body>
+<div class="lab">
+<h1>Окно «Свяжитесь с нами» — 4 варианта</h1>
+<p>Во всех вариантах «то Questern» стоит на второй строке. Выберите букву — поставлю этот вариант на все страницы.</p>
+
+<section><p class="v__t">A — текущий, исправленный</p><p class="v__d">Как сейчас: слоган и вращающаяся орбита слева, контакты и форма справа. Перенос исправлен.</p>
+<div class="box A"><button class="x" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div><p class="sl">Если квест,<br>то <span>Questern</span></p><div class="orb"><svg class="spin" style="animation-duration:40s" viewBox="0 0 300 300"><circle cx="150.5" cy="150.5" r="142.5" fill="none" stroke="#313030" stroke-width="3" stroke-linecap="round" stroke-dasharray="16 16"/></svg><svg class="spin" style="animation-duration:30s" viewBox="0 0 300 300"><circle cx="212" cy="23" r="20" fill="#6A4897"/></svg><svg class="spin" style="animation-duration:15s" viewBox="0 0 300 300"><circle cx="212" cy="23" r="20" fill="#B33359"/></svg><svg class="spin" style="animation-duration:10s" viewBox="0 0 300 300"><circle cx="212" cy="23" r="20" fill="#F9AF15"/></svg></div></div>
+<div><p class="h3">Свяжитесь с нами:</p><a class="ph" href="#">+7 (962) 943 56 19</a><a class="ml" href="#">hello@questern24.ru</a><p style="margin:22px 0 0">Или оставьте контакты — мы перезвоним:</p><div class="f"><input placeholder="Ваше имя"><input placeholder="+7 (000) 000-00-00"><button>Позвоните мне!</button></div><p class="nt">Нажимая на кнопку, вы даёте согласие на <a href="#">обработку персональных данных</a>.</p></div></div></section>
+
+<section><p class="v__t">B — тёмная половина</p><p class="v__d">Левая половина тёмная, как полоса «Почему Questern». Слоган белый, «Questern» жёлтый, контакты там же. Справа только форма. Смотрится контрастнее и дороже.</p>
+<div class="box B"><button class="x" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="B__l"><p class="sl">Если квест,<br>то <span>Questern</span></p><div><a class="ph" href="#">+7 (962) 943 56 19</a><a class="ml" href="#">hello@questern24.ru</a></div><div class="orb"><svg class="spin" style="animation-duration:40s" viewBox="0 0 300 300"><circle cx="150.5" cy="150.5" r="142.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="16 16" opacity=".6"/></svg><svg class="spin" style="animation-duration:30s" viewBox="0 0 300 300"><circle cx="212" cy="23" r="20" fill="#6A4897"/></svg><svg class="spin" style="animation-duration:15s" viewBox="0 0 300 300"><circle cx="212" cy="23" r="20" fill="#B33359"/></svg><svg class="spin" style="animation-duration:10s" viewBox="0 0 300 300"><circle cx="212" cy="23" r="20" fill="#F9AF15"/></svg></div></div>
+<div class="B__r"><p class="h3">Оставьте контакты</p><p style="margin:0">Перезвоним и подберём квест под ваше мероприятие.</p><div class="f"><input placeholder="Ваше имя"><input placeholder="+7 (000) 000-00-00"><button>Позвоните мне!</button></div><p class="nt">Нажимая на кнопку, вы даёте согласие на <a href="#">обработку персональных данных</a>.</p><div class="chips"><a class="chip" style="background:#25D366;color:#fff" href="#">WhatsApp</a><a class="chip" style="background:#2AABEE;color:#fff" href="#">Telegram</a></div></div></div></section>
+
+<section><p class="v__t">C — компактный, одна колонка</p><p class="v__d">Узкое окно без орбиты, удобнее всего на телефоне. Сверху сразу кнопки мессенджеров и звонка, ниже форма.</p>
+<div class="box C"><button class="x" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<p class="sl">Если квест,<br>то <span>Questern</span></p><div class="chips"><a class="chip chip--w" href="#">WhatsApp</a><a class="chip chip--t" href="#">Telegram</a><a class="chip chip--p" href="#">+7 (962) 943 56 19</a></div><div class="div">или мы перезвоним</div><div class="f"><input placeholder="Ваше имя"><input placeholder="+7 (000) 000-00-00"><button>Позвоните мне!</button></div><p class="nt">Нажимая на кнопку, вы даёте согласие на <a href="#">обработку персональных данных</a>.</p></div></section>
+
+<section><p class="v__t">D — с фото команды</p><p class="v__d">Слева фото команды Questern, слоган стоит внизу поверх фото и не закрывает лица. Справа контакты и форма. Самый «живой» вариант.</p>
+<div class="box D"><button class="x" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="D__l"><p class="sl">Если квест,<br>то <span>Questern</span></p></div>
+<div class="D__r"><p class="h3">Свяжитесь с нами:</p><a class="ph" href="#">+7 (962) 943 56 19</a><a class="ml" href="#">hello@questern24.ru</a><p style="margin:22px 0 0">Или оставьте контакты — мы перезвоним:</p><div class="f"><input placeholder="Ваше имя"><input placeholder="+7 (000) 000-00-00"><button>Позвоните мне!</button></div><p class="nt">Нажимая на кнопку, вы даёте согласие на <a href="#">обработку персональных данных</a>.</p></div></div></section>
+</div></body></html>

@@ -867,3 +867,83 @@ div:has(>.tb>.wrap>:is(h2,h3):first-child)+div>.tb:first-child:has(>.wrap>:is(h2
 /* футер: e-mail и телефон не рвутся; если не помещаются в две колонки — каждый на всю строку */
 .ftr__col a[href^="mailto"],.ftr__col a[href^="tel"]{white-space:nowrap;overflow-wrap:normal!important}
 @media (max-width:420px){.ftr__col:nth-child(2)>div{grid-column:1/-1}}
+
+.why4{max-width:none!important}
+@media (min-width:640px){.cats.mflow>.card:has(>.img) .img{min-height:140px}}
+/* текст + фото: всегда по верху */
+.two,.two--wide,.two--case{align-items:start!important}
+/* бегущие строки логотипов: ряды вплотную, как плитки */
+.tb774+.tb774{padding-top:0!important}
+.tb774:has(+.tb774){padding-bottom:16px!important}
+/* кейсы: один разделитель — линия над годом; лишняя линия под годом убрана */
+.tb61+.hr{display:none!important}
+/* карточки кейсов: понятно, что кликабельны */
+a.tc{transition:transform .25s ease,box-shadow .25s ease;will-change:transform}
+a.tc::after{inset:30% 0 0!important;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.55) 45%,rgba(0,0,0,.85))!important;transition:opacity .25s}
+a.tc .tc__cap{padding-right:52px}
+a.tc .tc__cap::after{content:"";position:absolute;right:0;bottom:2px;width:40px;height:40px;border-radius:50%;background:var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 5l7 7-7 7' fill='none' stroke='%23313030' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;transform:scale(.85);opacity:.9;transition:transform .25s,opacity .25s}
+@media (hover:hover){
+a.tc:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(49,48,48,.22)}
+a.tc:hover .tc__cap::after{transform:scale(1) translateX(2px);opacity:1}
+}
+a.tc:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+/* отзывы на внутренних, десктоп: стрелки по бокам, по центру фото */
+@media (min-width:1024px){
+.tb1148 .car{padding-bottom:0!important}
+.tb1148 .car__prev,.tb1148 .car__next{top:228px!important;bottom:auto!important;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tb1148 .car__prev{left:-22px!important;right:auto!important}.tb1148 .car__next{right:-22px!important;left:auto!important}
+.tb1148 .car__prev:disabled,.tb1148 .car__next:disabled{opacity:0;pointer-events:none}
+}
+@media (min-width:1320px){.tb1148 .car__prev{left:-68px!important}.tb1148 .car__next{right:-68px!important}.tb1148 .car__prev,.tb1148 .car__next{box-shadow:none}}
+/* блог: единственная статья — горизонтальная карточка на всю ширину */
+@media (min-width:768px){
+.posts:has(>.post:only-child){display:block}
+.posts>.post:only-child{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:8px;max-width:none;width:100%}
+.posts>.post:only-child .post__img{grid-row:1/4;aspect-ratio:3/2;height:auto}
+.posts>.post:only-child b{padding:clamp(24px,3vw,40px) clamp(24px,3vw,40px) 0;font-size:var(--fs-h3)!important;font-weight:800;text-transform:uppercase}
+.posts>.post:only-child span:not(.post__img){padding:12px clamp(24px,3vw,40px) 0;font-size:var(--fs-body)}
+.posts>.post:only-child i{margin:24px clamp(24px,3vw,40px) clamp(24px,3vw,40px);align-self:end;justify-self:start}
+}
+/* обложки: текст прижат к низу, лица на фото не перекрываем */
+.cover{align-items:flex-end!important}
+.cover__in{padding:120px 0 clamp(36px,5vw,64px)!important}
+.cover::before{content:"";position:absolute;inset:auto 0 0;height:65%;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.55) 55%,rgba(0,0,0,.75));pointer-events:none;z-index:0}
+.cover>*{position:relative;z-index:1}
+/* ═════ каталог: фильтры как на Questern — колонка слева текстовыми пунктами, квесты справа */
+@media (min-width:960px){
+.cat{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(28px,3.5vw,48px);align-items:start}
+.cat .qgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.cat .qf{position:sticky;top:104px;margin:0;padding:0;background:none;border-radius:0;gap:28px}
+.cat .qf__g{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:2px;overflow:visible;-webkit-mask-image:none;mask-image:none;margin:0!important;padding:0!important}
+.cat .qf__l{position:static;flex:none;margin:0 0 8px;padding:0;background:none;box-shadow:none;font:700 12px/1.2 var(--font);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft,#575457)}
+.cat .qf__g button{position:relative;display:block;width:100%;min-height:0;padding:7px 0 7px 18px;border:0;border-radius:0;background:none;text-align:left;font:600 15px/1.3 var(--font);color:var(--ink,#313030);transition:color .15s}
+.cat .qf__g button::before{content:"";position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;border:1.5px solid #C9C2D4;box-sizing:border-box;transition:background .15s,border-color .15s}
+.cat .qf__g button:hover{color:var(--purple)}
+.cat .qf__g button:hover::before{border-color:var(--purple)}
+.cat .qf__g button[aria-pressed="true"]{color:var(--purple);background:none}
+.cat .qf__g button[aria-pressed="true"]::before{background:var(--purple);border-color:var(--purple)}
+.cat .qf__foot{flex-direction:column;align-items:flex-start;gap:6px;border-top:1px solid #E2DEE8;padding-top:16px;margin:0}
+}
+@media (max-width:959px){.cat .qf{margin-bottom:var(--gap-h)}}
+/* фильтры: вертикальный список на всех экранах; на телефоне/планшете — раскрывающаяся панель по кнопке «Фильтры» */
+.qf__toggle,.qf__apply{display:none}
+@media (max-width:959px){
+.cat .qf__toggle{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px;margin:0 0 var(--gap-h);border:1.5px solid var(--purple);border-radius:999px;background:#fff;color:var(--purple);font:700 15px var(--font);cursor:pointer}
+.cat .qf__toggle svg{width:20px;height:20px}
+.cat .qf__toggle[aria-expanded="true"]{background:var(--purple);color:#fff}
+.qf__cnt{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--yellow);color:var(--ink);font-size:12px}
+.cat .qf{display:none;margin:0 0 var(--gap-h)!important;padding:20px!important;background:#fff;border-radius:20px;gap:22px}
+.cat .qf.is-open{display:flex}
+.cat .qf__g{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:2px;overflow:visible;-webkit-mask-image:none;mask-image:none;margin:0!important;padding:0!important}
+.cat .qf__l{position:static;flex:none;margin:0 0 6px;padding:0;background:none;box-shadow:none;font:700 12px/1.2 var(--font);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft,#575457)}
+.cat .qf__g button{position:relative;display:block;width:100%;min-height:44px;padding:10px 0 10px 22px;border:0;border-radius:0;background:none;text-align:left;font:600 15px/1.3 var(--font);color:var(--ink,#313030)}
+.cat .qf__g button::before{content:"";position:absolute;left:0;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;border:1.5px solid #C9C2D4;box-sizing:border-box}
+.cat .qf__g button[aria-pressed="true"]{color:var(--purple);background:none}
+.cat .qf__g button[aria-pressed="true"]::before{background:var(--purple);border-color:var(--purple)}
+.cat .qf__foot{flex-direction:column;align-items:stretch;gap:10px;border-top:1px solid #EEEAF2;padding-top:14px;margin:0!important}
+.cat .qf__apply{display:block;height:48px;border:0;border-radius:10px;background:var(--purple);color:#fff;font:700 15px var(--font);cursor:pointer}
+.cat .qf__reset{align-self:flex-start}
+}
+
+/* гирлянда не висит под открытым мобильным меню */
+:has(>#burger[aria-expanded="true"]) .ny-garland,header:has(#burger[aria-expanded="true"]) .ny-garland,body:has(#burger[aria-expanded="true"]) .ny-garland{opacity:0!important;visibility:hidden!important;transition:none!important}
