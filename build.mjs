@@ -3,7 +3,7 @@
 // Запуск: node build.mjs   (зависимостей нет; если установлен sharp — новые фото ещё и сжимаются)
 import fs from 'node:fs';
 import path from 'node:path';
-import { renderQuest, questCard, reviewsCarousel, reviewsHome, casesBlock, faqBlock, teamBlock } from './templates/blocks.mjs';
+import { renderQuest, questCard, questPoster, reviewsCarousel, reviewsHome, casesBlock, faqBlock, teamBlock } from './templates/blocks.mjs';
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const DIST = path.join(ROOT, 'dist');
@@ -74,6 +74,8 @@ function expand(html, file) {
       case 'cases': return casesBlock(ctx);
       case 'faq': return faqBlock(ctx);
       case 'team': return teamBlock(ctx);
+      case 'clients': return partial('clients');
+      case 'quest-posters': return quests.map((q) => questPoster(q, ctx)).join('');
       case 'reviews-carousel': return reviewsCarousel(ctx);
       case 'reviews-home': return reviewsHome(ctx, a.indent || '');
       default: throw new Error(`${file}: неизвестный блок <!--#${name}-->`);
@@ -84,7 +86,7 @@ const finish = (html, file) => fill(expand(html, file), tokens);
 
 // ---------- сборка ----------
 fs.rmSync(DIST, { recursive: true, force: true });
-for (const a of ['img', 'fonts', 'js', 'site.css']) fs.cpSync(path.join(ROOT, a), path.join(DIST, a), { recursive: true });
+for (const a of ['img', 'fonts', 'js', 'site.css', 'home.css']) fs.cpSync(path.join(ROOT, a), path.join(DIST, a), { recursive: true });
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 fs.writeFileSync(path.join(DIST, 'js/lead-config.js'), `window.QUESTERN_LEAD_URL=${JSON.stringify(site.lead_url || '')};\n`);
 await optimizeUploads();
