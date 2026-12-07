@@ -70,7 +70,15 @@ function expand(html, file) {
       case 'header': return fill(partial('header'), vars);
       case 'footer': return fill(partial('footer'), vars);
       case 'scripts': return partial('scripts');
-      case 'quest-cards': return quests.filter((q) => !a.only || q[a.only]).map((q) => questCard(q, ctx)).join('');
+      case 'quest-cards': return quests.filter((q) => {
+        const c = q.card || {};
+        if (a.only && !q[a.only]) return false;
+        if (a.slugs) return a.slugs.split(',').includes(q.slug);
+        if (a.aud && !a.aud.split(' ').some((x) => (c.audience || []).includes(x))) return false;
+        if (a.genre && c.genre !== a.genre) return false;
+        if (a.place && c.place !== a.place) return false;
+        return true;
+      }).map((q) => questCard(q, ctx)).join('');
       case 'cases': return casesBlock(ctx);
       case 'faq': return faqBlock(ctx);
       case 'team': return teamBlock(ctx);
