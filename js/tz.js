@@ -187,13 +187,15 @@
   document.getElementById('modalClose').addEventListener('click',close);
   modal.addEventListener('click',function(e){if(e.target===modal)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)close()});
-  document.querySelectorAll('form[data-lead]').forEach(function(f){
+  var LEAD_URL=window.QUESTERN_LEAD_URL||'';
+function sendLead(f,ok,name,phone){if(!LEAD_URL){ok.textContent='Это превью: заявка не отправлена. Отправка в Telegram-бот включится после подключения.';return}var b=f.querySelector('[type=submit]');if(b)b.disabled=true;ok.textContent='Отправляем…';fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,phone:f.elements.phone.value,page:location.pathname.split('/').pop()||'index.html',form:f.id||f.getAttribute('data-form')||'form',consent:true,consent_version:'2026-12-07',ts:new Date().toISOString()})}).then(function(r){if(!r.ok)throw 0;ok.textContent='Спасибо! Заявка отправлена — скоро перезвоним.';f.reset()}).catch(function(){ok.textContent='Не получилось отправить. Позвоните нам: +7 (962) 943 56 19.'}).then(function(){if(b)b.disabled=false})}
+document.querySelectorAll('form[data-lead]').forEach(function(f){
     var ok=f.parentNode.querySelector('.form__ok');
     f.addEventListener('submit',function(e){
       e.preventDefault();var name=f.elements.name.value.trim(),phone=f.elements.phone.value.replace(/\D/g,'');ok.hidden=false;
       if(!name){ok.textContent='Укажите, как к вам обращаться.';f.elements.name.focus();return}
       if(phone.length<10){ok.textContent='Проверьте номер телефона: нужно 10–11 цифр.';f.elements.phone.focus();return}if(f.elements.consent&&!f.elements.consent.checked){ok.textContent='Отметьте согласие на обработку персональных данных — без него мы не можем принять заявку.';f.elements.consent.focus();return}
-      ok.textContent='Это превью: заявка не отправлена. На сайте здесь будет отправка в Telegram или на почту.';
+      sendLead(f,ok,name,phone);
     });
   });
   /* Аккордеоны и карусели из обычных блоков */
