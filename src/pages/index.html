@@ -1064,7 +1064,7 @@ html.intro-on main *,html.intro-on .hdr *{animation-play-state:paused!important}
   addEventListener('load',alignBand);
   layout();
 
-  var intro=document.getElementById('intro'),seen=location.hash==='#nointro';
+  var intro=document.getElementById('intro'),seen=location.hash==='#nointro';try{if(sessionStorage.getItem('q_intro'))seen=true}catch(e){}
 
   function endIntro(){root.classList.remove('intro-on');if(!intro.parentNode)return;intro.classList.add('is-out');setTimeout(function(){intro.remove()},360);try{sessionStorage.setItem('q_intro','1')}catch(e){}}
   /* заставка только если страница открыта в самом верху: при перезагрузке посреди страницы браузер
