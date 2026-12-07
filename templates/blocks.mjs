@@ -34,6 +34,17 @@ export function questCard(q) {
 </a>`;
 }
 
+// Афиша квеста (вариант главной «Кино»): обложка + название + ярлыки
+export function questPoster(q) {
+  const c = q.card || {}, cv = q.cover || {};
+  return `<a class="qp" href="${q.slug}.html" data-genre="${attr(c.genre || '')}" data-aud="${attr((c.audience || []).join(' '))}" data-place="${attr(c.place || '')}">
+  <img ${pos(cv.position || c.position)}src="${img(cv.image || c.image)}" alt="" loading="lazy" decoding="async">
+  <span class="qp__tags">${(c.tags || []).map((x) => `<span>${t(x)}</span>`).join('')}</span>
+  <span class="qp__t">${t(q.name)}</span>
+  <span class="qp__d">${t(c.text)}</span>
+</a>`;
+}
+
 // ---------- отзывы ----------
 const reviewAlt = (r) => `Отзыв о выездном квесте «${r.quest}»`;
 export function reviewsCarousel({ reviews }) {
