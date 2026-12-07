@@ -80,6 +80,7 @@
   document.addEventListener('visibilitychange', function () { run = !document.hidden; if (run) { last = performance.now(); requestAnimationFrame(tick); } });
   function tick(now) {
     if (!run) return;
+    if (document.documentElement.classList.contains('intro-on')) { last = now; requestAnimationFrame(tick); return; }
     var dt = Math.min(50, now - last) / 16.7; last = now;
     ctx.clearRect(0, 0, W, H);
     for (var i = 0; i < flakes.length; i++) {
