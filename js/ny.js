@@ -16,7 +16,7 @@
     '.ny-glow{animation:nyGlow 3s ease-in-out infinite}.ny-bulb{animation:nyBulb 3s ease-in-out infinite}' +
     '@keyframes nyGlow{0%,100%{opacity:.75}50%{opacity:.1}}' +
     '@keyframes nyBulb{0%,100%{filter:brightness(1.15)}50%{filter:brightness(.6)}}' +
-    '.ny-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}' +
+    '.ny-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45;-webkit-mask-image:linear-gradient(#000 35%,transparent 85%);mask-image:linear-gradient(#000 35%,transparent 85%);transition:opacity .4s}' +
     '@media (prefers-reduced-motion:reduce){.ny-glow,.ny-bulb{animation:none}}' +
     '.hdr.hide .ny-garland{opacity:0}';
   document.head.appendChild(css);
@@ -59,8 +59,10 @@
   addEventListener('scroll',gtop,{passive:true});gtop();
   var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function(){garland();gtop()}, 150); });
 
-  /* ——— снег ——— */
+  /* ——— снег: только на первом экране и только поверх тёмных обложек.
+     На светлых страницах белые точки выглядят как грязь, а при чтении мешают тексту. ——— */
   if (reduce) return;
+  if (document.body.classList.contains('plain-top') || document.querySelector('.hxa-hero') || /home-variants/.test(location.pathname)) return;
   var cv = document.createElement('canvas'); cv.className = 'ny-snow'; cv.setAttribute('aria-hidden', 'true');
   document.body.appendChild(cv);
   var ctx = cv.getContext('2d'), W, H, dpr, flakes = [];
@@ -76,6 +78,8 @@
     return { x: Math.random() * W, y: any ? Math.random() * H : -10, r: r, vy: .25 + r * .18 + Math.random() * .25, a: Math.random() * 6.28, va: .004 + Math.random() * .01, sw: .3 + Math.random() * .8 };
   }
   size(); addEventListener('resize', size);
+  function fade(){var o=Math.max(0,1-scrollY/(innerHeight*.6));cv.style.opacity=o.toFixed(2);var was=run;run=o>0&&!document.hidden;if(run&&!was){last=performance.now();requestAnimationFrame(tick)}}
+  addEventListener('scroll',fade,{passive:true});
   var last = performance.now(), run = true;
   document.addEventListener('visibilitychange', function () { run = !document.hidden; if (run) { last = performance.now(); requestAnimationFrame(tick); } });
   function tick(now) {
@@ -93,5 +97,6 @@
     }
     requestAnimationFrame(tick);
   }
+  fade();
   requestAnimationFrame(tick);
 })();
