@@ -1030,3 +1030,11 @@ h1,h2,h3,.h1like{text-wrap:balance}
 html.is-locked,html.is-locked body{overflow:hidden}
 /* поля 16px на телефоне: iOS не увеличивает страницу при вводе */
 @media (max-width:640px){.form input,.form textarea,.form select{font-size:16px}}
+/* «Как проходит квест?»: описания шагов начинаются на одной линии */
+@supports (grid-template-rows:subgrid){
+  @media (min-width:561px){
+    .steps li{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:0;align-content:start}
+  }
+}
+/* белые карточки на белой секции не теряются */
+.hx-paper .qc,.hx-paper .qc1{box-shadow:0 0 0 1px var(--line)}
