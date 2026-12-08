@@ -44,15 +44,24 @@ function cardMeta(q) {
   return { price: nums[0] ? nums[0].p : '', dur: (tabs[0] || {}).duration || '', people: people ? `от ${people[1]} человек` : '' };
 }
 const ICO = {
-  time: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-  ppl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg>',
+  time: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>',
+  ppl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20.5c.6-3.6 3-5.5 6-5.5s5.4 1.9 6 5.5"/><path d="M15.5 5.2a3.5 3.5 0 0 1 0 6.6M17.5 15.2c1.9.7 3 2.5 3.5 5.3"/></svg>',
   arr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
 };
 const tagsHtml = (c, cls) => (c.tags || []).map((x, i) => `<span class="${cls}${i ? ' ' + cls + '--b' : ''}">${t(x)}</span>`).join('');
 
 // Вариант карточки 1 — «Чистая»: ярлыки на фото, внизу время, участники, цена и стрелка
-export function questCard1(q) {
-  const c = q.card || {}, m = cardMeta(q);
+export function questCard1(q, ctx, opt = {}) {
+  const c = q.card || {}, m = cardMeta(q), showPrice = opt.price !== '0';
+  const meta = `${m.dur ? `<span>${ICO.time}${t(m.dur)}</span>` : ''}${m.people ? `<span>${ICO.ppl}${m.people}</span>` : ''}`;
+  if (!showPrice) return `<a class="qc1 qc1--np" href="${q.slug}.html" data-genre="${attr(c.genre || '')}" data-aud="${attr((c.audience || []).join(' '))}" data-place="${attr(c.place || '')}" data-reveal>
+  <span class="qc1__img"><img ${pos(c.position)}src="${img(c.image)}" alt="" loading="lazy" decoding="async"><span class="qc1__tags">${tagsHtml(c, 'qc1__tag')}</span><span class="qc1__go" aria-hidden="true">${ICO.arr}</span></span>
+  <span class="qc1__body">
+    <span class="qc1__t">${t(q.name)}</span>
+    <span class="qc1__d">${t(c.text)}</span>
+    <span class="qc1__meta">${meta}</span>
+  </span>
+</a>`;
   return `<a class="qc1" href="${q.slug}.html" data-genre="${attr(c.genre || '')}" data-aud="${attr((c.audience || []).join(' '))}" data-place="${attr(c.place || '')}" data-reveal>
   <span class="qc1__img"><img ${pos(c.position)}src="${img(c.image)}" alt="" loading="lazy" decoding="async"><span class="qc1__tags">${tagsHtml(c, 'qc1__tag')}</span></span>
   <span class="qc1__body">
