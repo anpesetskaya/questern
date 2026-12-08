@@ -500,7 +500,7 @@ body.plain-top main{padding-top:110px}
 .qc{display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;color:var(--ink);text-decoration:none;box-shadow:0 1px 0 rgba(0,0,0,.04);transition:transform .25s,box-shadow .25s}
 .qc__img{display:block;aspect-ratio:16/10;overflow:hidden;background:#222}
 .qc__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.qc__tags{display:flex;gap:6px;flex-wrap:wrap;padding:16px 20px 0}
+.qc__tags{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;padding:16px 20px 0}
 .qc__tags span{font-size:11px;font-weight:600;padding:5px 9px;border-radius:5px;background:var(--magenta);color:#fff}
 .qc__tags span+span{background:var(--purple)}
 .qc__t{padding:12px 20px 0;font-size:20px;font-weight:800;line-height:1.2;text-transform:uppercase}

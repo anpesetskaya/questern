@@ -3,7 +3,7 @@
 // Запуск: node build.mjs   (зависимостей нет; если установлен sharp — новые фото ещё и сжимаются)
 import fs from 'node:fs';
 import path from 'node:path';
-import { renderQuest, questCard, questPoster, reviewsCarousel, reviewsHome, casesBlock, faqBlock, teamBlock } from './templates/blocks.mjs';
+import { renderQuest, questCard, questCard1, questCard2, questPoster, reviewsCarousel, reviewsHome, casesBlock, faqBlock, teamBlock } from './templates/blocks.mjs';
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const DIST = path.join(ROOT, 'dist');
@@ -78,7 +78,7 @@ function expand(html, file) {
         if (a.genre && c.genre !== a.genre) return false;
         if (a.place && c.place !== a.place) return false;
         return true;
-      }).map((q) => questCard(q, ctx)).join('');
+      }).map((q) => (a.style === 'v1' ? questCard1 : a.style === 'v2' ? questCard2 : questCard)(q, ctx)).join('');
       case 'cases': return casesBlock(ctx);
       case 'faq': return faqBlock(ctx);
       case 'team': return teamBlock(ctx);
@@ -94,7 +94,7 @@ const finish = (html, file) => fill(expand(html, file), tokens);
 
 // ---------- сборка ----------
 fs.rmSync(DIST, { recursive: true, force: true });
-for (const a of ['img', 'fonts', 'js', 'site.css', 'home.css']) fs.cpSync(path.join(ROOT, a), path.join(DIST, a), { recursive: true });
+for (const a of ['img', 'fonts', 'js', 'site.css', 'home.css', 'cards.css']) fs.cpSync(path.join(ROOT, a), path.join(DIST, a), { recursive: true });
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 fs.writeFileSync(path.join(DIST, 'js/lead-config.js'), `window.QUESTERN_LEAD_URL=${JSON.stringify(site.lead_url || '')};\n`);
 await optimizeUploads();
