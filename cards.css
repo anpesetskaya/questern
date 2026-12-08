@@ -10,9 +10,13 @@
 .qc1__body{display:flex;flex-direction:column;flex:1;padding:20px 24px 24px}
 .qc1__t{font-size:20px;font-weight:800;line-height:1.2;text-transform:uppercase;text-wrap:balance}
 .qc1__d{margin-top:8px;font-size:15px;line-height:1.5;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.qc1__meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:auto;padding-top:16px;font-size:13px;font-weight:600;color:var(--ink-soft)}
-.qc1__meta span{display:inline-flex;align-items:center;gap:6px}
-.qc1__meta svg{width:16px;height:16px;flex:none;color:var(--purple)}
+.qc1__meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:auto;padding-top:16px;font-size:13px;font-weight:600;line-height:18px;color:var(--ink-soft)}
+.qc1__meta span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.qc1__meta svg{width:18px;height:18px;flex:none;color:var(--purple);display:block}
+/* без цены: время и участники в одной строке со стрелкой, внизу карточки */
+.qc1--np .qc1__go{position:absolute;right:16px;bottom:16px;width:48px;height:48px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.qc1--np .qc1__meta{padding-top:16px;margin-top:auto;border-top:1px solid var(--line)}
+.qc1--np .qc1__d{margin-bottom:16px}
 .qc1__foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
 .qc1__price{font-size:18px;font-weight:800}
 .qc1__go{flex:none;width:44px;height:44px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;transition:background-color .25s,color .25s,transform .25s}

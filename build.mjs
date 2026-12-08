@@ -78,7 +78,7 @@ function expand(html, file) {
         if (a.genre && c.genre !== a.genre) return false;
         if (a.place && c.place !== a.place) return false;
         return true;
-      }).map((q) => (a.style === 'v1' ? questCard1 : a.style === 'v2' ? questCard2 : questCard)(q, ctx)).join('');
+      }).map((q) => (a.style === 'v1' ? questCard1 : a.style === 'v2' ? questCard2 : questCard)(q, ctx, a)).join('');
       case 'cases': return casesBlock(ctx);
       case 'faq': return faqBlock(ctx);
       case 'team': return teamBlock(ctx);
