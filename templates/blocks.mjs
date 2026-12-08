@@ -34,6 +34,50 @@ export function questCard(q) {
 </a>`;
 }
 
+// Цена «от …» и длительность для карточки: берём из вкладок цен
+function cardMeta(q) {
+  const tabs = q.tabs || [];
+  const nums = tabs.map((x) => String(x.price || '')).filter((p) => /^от\s/i.test(p))
+    .map((p) => ({ p, n: parseInt(p.replace(/\D/g, ''), 10) })).filter((x) => x.n);
+  nums.sort((a, b) => a.n - b.n);
+  const people = /от\s*(\d+)\s*человек/i.exec((q.facts || {}).people || '');
+  return { price: nums[0] ? nums[0].p : '', dur: (tabs[0] || {}).duration || '', people: people ? `от ${people[1]} человек` : '' };
+}
+const ICO = {
+  time: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  ppl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg>',
+  arr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+};
+const tagsHtml = (c, cls) => (c.tags || []).map((x, i) => `<span class="${cls}${i ? ' ' + cls + '--b' : ''}">${t(x)}</span>`).join('');
+
+// Вариант карточки 1 — «Чистая»: ярлыки на фото, внизу время, участники, цена и стрелка
+export function questCard1(q) {
+  const c = q.card || {}, m = cardMeta(q);
+  return `<a class="qc1" href="${q.slug}.html" data-genre="${attr(c.genre || '')}" data-aud="${attr((c.audience || []).join(' '))}" data-place="${attr(c.place || '')}" data-reveal>
+  <span class="qc1__img"><img ${pos(c.position)}src="${img(c.image)}" alt="" loading="lazy" decoding="async"><span class="qc1__tags">${tagsHtml(c, 'qc1__tag')}</span></span>
+  <span class="qc1__body">
+    <span class="qc1__t">${t(q.name)}</span>
+    <span class="qc1__d">${t(c.text)}</span>
+    <span class="qc1__meta">${m.dur ? `<span>${ICO.time}${t(m.dur)}</span>` : ''}${m.people ? `<span>${ICO.ppl}${m.people}</span>` : ''}</span>
+    <span class="qc1__foot"><span class="qc1__price">${m.price ? t(m.price) : 'Цена по запросу'}</span><span class="qc1__go" aria-hidden="true">${ICO.arr}</span></span>
+  </span>
+</a>`;
+}
+
+// Вариант карточки 2 — «Афиша»: фото на всю карточку, текст поверх затемнения
+export function questCard2(q) {
+  const c = q.card || {}, m = cardMeta(q);
+  return `<a class="qc2" href="${q.slug}.html" data-genre="${attr(c.genre || '')}" data-aud="${attr((c.audience || []).join(' '))}" data-place="${attr(c.place || '')}" data-reveal>
+  <img ${pos(c.position)}src="${img(c.image)}" alt="" loading="lazy" decoding="async">
+  <span class="qc2__tags">${tagsHtml(c, 'qc2__tag')}</span>
+  <span class="qc2__body">
+    <span class="qc2__t">${t(q.name)}</span>
+    <span class="qc2__d">${t(c.text)}</span>
+    <span class="qc2__foot"><span class="qc2__price">${m.price ? t(m.price) : ''}${m.dur ? `<i>${t(m.dur)}</i>` : ''}</span><span class="qc2__go">Подробнее ${ICO.arr}</span></span>
+  </span>
+</a>`;
+}
+
 // Афиша квеста (вариант главной «Кино»): обложка + название + ярлыки
 export function questPoster(q) {
   const c = q.card || {}, cv = q.cover || {};
