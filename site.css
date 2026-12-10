@@ -1066,3 +1066,11 @@ html.is-locked,html.is-locked body{overflow:hidden}
   .tabw .tb43 li strong{font-size:16px}
   .tabw .tb43 li.i-price strong{font-size:18px}
 }
+/* FAQ на внутренних страницах (категории): те же отступы, что у остальных секций */
+.faq--page{padding:var(--sec-y,72px) 0}
+.faq--page h2{margin:0 0 var(--gap-h,32px)}
+.faq--page .wrap{width:var(--tcol);max-width:calc(100% - 40px)}
+/* Подсказка над вкладками цен: вкладки кликабельны (просьба Лены) */
+.qtabs__hint{margin:0 0 10px max(20px,calc((100% - var(--tcol,1160px)) / 2));font-size:15px;font-weight:600;color:var(--ink-soft)}
+/* Значения в карточке цены — жирным фиолетовым (просьба Лены) */
+.tabw .tb43 li strong{color:var(--purple)}

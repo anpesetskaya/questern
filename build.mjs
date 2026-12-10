@@ -91,7 +91,19 @@ function expand(html, file) {
     }
   });
 }
-const finish = (html, file) => typograf(fill(expand(html, file), tokens));
+// Превью для мессенджеров: og:title и og:description всегда совпадают с title и description страницы
+function ogSync(html) {
+  const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
+  const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1];
+  if (title) html = /<meta property="og:title"/.test(html)
+    ? html.replace(/<meta property="og:title" content="[^"]*"/, `<meta property="og:title" content="${title}"`)
+    : html.replace('</title>', `</title>\n<meta property="og:title" content="${title}">`);
+  if (desc) html = /<meta property="og:description"/.test(html)
+    ? html.replace(/<meta property="og:description" content="[^"]*"/, `<meta property="og:description" content="${desc}"`)
+    : html.replace(/(<meta property="og:title"[^>]*>)/, `$1\n<meta property="og:description" content="${desc}">`);
+  return html;
+}
+const finish = (html, file) => ogSync(typograf(fill(expand(html, file), tokens)));
 
 // ---------- сборка ----------
 fs.rmSync(DIST, { recursive: true, force: true });
@@ -131,4 +143,15 @@ async function optimizeUploads() {
       if (out.length < fs.statSync(p).size) fs.writeFileSync(p, out);
     } catch (e) { console.warn('Не удалось сжать', f, e.message); }
   }
+}
+
+// ---------- карта сайта и robots.txt ----------
+{
+  const base = (site.site_url || 'https://anpesetskaya.github.io/questern').replace(/\/$/, '');
+  const DRAFT = /^(intro-lab|modal-lab|cards-lab|home-[a-z]+|home-variants)\.html$/;
+  const list = fs.readdirSync(DIST).filter((f) => f.endsWith('.html') && !DRAFT.test(f)).sort();
+  const urls = list.map((f) => `  <url><loc>${base}/${f === 'index.html' ? '' : f}</loc></url>`).join('\n');
+  fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+  // Пока сайт — копия на github.io, поисковикам его не показываем. На своём домене поставить index: true в content/site.json.
+  fs.writeFileSync(path.join(DIST, 'robots.txt'), site.index ? `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
 }
