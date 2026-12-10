@@ -1,6 +1,7 @@
 // Questern — сборка сайта.
 // Берёт шаблоны из src/ и данные из content/, складывает готовый сайт в dist/.
 // Запуск: node build.mjs   (зависимостей нет; если установлен sharp — новые фото ещё и сжимаются)
+import { typograf } from './templates/typograf.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { renderQuest, questCard, questCard1, questCard2, questPoster, reviewsCarousel, reviewsHome, casesBlock, faqBlock, teamBlock } from './templates/blocks.mjs';
@@ -90,7 +91,7 @@ function expand(html, file) {
     }
   });
 }
-const finish = (html, file) => fill(expand(html, file), tokens);
+const finish = (html, file) => typograf(fill(expand(html, file), tokens));
 
 // ---------- сборка ----------
 fs.rmSync(DIST, { recursive: true, force: true });
