@@ -161,3 +161,15 @@ test('в заголовках нет висячих слов на последн
   }
   assert.deepEqual(bad, []);
 });
+
+test('на страницах категорий и квестов все заголовки разделов стоят по одной левой линии', async () => {
+  const bad = [];
+  for (const p of [...QUESTS, 'corporate-quests', 'teenager-quests', 'adult-corporate-quests', 'horror-quests', 'city-quests', 'interactive-quests']) {
+    const { pg, ctx } = await open(browser, srv.url, p, 1440);
+    const xs = await pg.evaluate(() => [...document.querySelectorAll('main h2')].filter((h) => h.offsetParent && !h.closest('.lead2,.slant,.cover,.story')).map((h) => Math.round(h.getBoundingClientRect().left)));
+    const u = [...new Set(xs)];
+    if (u.length > 1) bad.push(`${p}: левые края ${u.join(', ')}`);
+    await ctx.close();
+  }
+  assert.deepEqual(bad, []);
+});
