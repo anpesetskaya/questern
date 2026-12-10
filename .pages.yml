@@ -41,7 +41,7 @@ content:
             options:
               multiple: true
               values:
-                - { value: all, label: Детям от 10 лет }
+                - { value: all, label: Для детей и подростков }
                 - { value: adult, label: Для взрослых }
                 - { value: corp, label: На корпоратив }
           - name: place
@@ -49,8 +49,8 @@ content:
             type: select
             options:
               values:
-                - { value: out, label: На улице }
-                - { value: in, label: В помещении }
+                - { value: out, label: Улица }
+                - { value: in, label: Помещение }
       - name: cover
         label: Обложка
         type: object
@@ -197,4 +197,6 @@ content:
       - { name: address, label: Адрес, type: string }
       - { name: company, label: ИП, type: string }
       - { name: ogrnip, label: ОГРНИП, type: string }
+      - { name: site_url, label: Адрес сайта, type: string, description: 'Например https://questern24.ru — для карты сайта и превью ссылок' }
+      - { name: index, label: Показывать сайт поисковикам, type: boolean, description: 'Включить после переезда на свой домен' }
       - { name: lead_url, label: Адрес приёма заявок, type: string, description: 'Ссылка на обработчик заявок (Telegram-бот). Пусто — формы работают в режиме превью.' }
