@@ -1,4 +1,4 @@
-name: Сборка и публикация сайта
+name: Сборка, тесты и публикация сайта
 on:
   push:
     branches: [main]
@@ -18,8 +18,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-save sharp || echo "sharp недоступен — фото не сжимаются"
-      - run: node build.mjs
+      - run: npm install --no-save sharp playwright@1.63.0 || npm install --no-save playwright@1.63.0
+      - run: npx playwright install --with-deps chromium
+      # npm test сначала собирает сайт, потом проверяет его. Если хоть один тест упал — сайт НЕ публикуется,
+      # на живом сайте остаётся прошлая рабочая версия.
+      - run: npm test
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
