@@ -142,7 +142,8 @@ export function renderQuest(q, ctx) {
   const tabs = q.tabs || [];
   const tabBtns = tabs.map((x, i) => `<button type="button" data-tab-btn="tab${i + 1}" aria-pressed="false">${t(x.label)}</button>`).join('');
   const tabBodies = tabs.map((x, i) => {
-    const li = [['dur', x.duration], ['loc', x.place], ['price', x.price], ['age', x.age]].filter(([, v]) => v).map(([k, v]) => `<li class="i-${k}"><strong>${t(v)}</strong></li>`).join('');
+    const LBL = { dur: 'Длительность', loc: 'Где', price: 'Стоимость', age: 'Возраст' };
+    const li = [['dur', x.duration], ['loc', x.place], ['price', x.price], ['age', x.age]].filter(([, v]) => v).map(([k, v]) => `<li class="i-${k}"><span class="k">${LBL[k]}</span><strong>${t(v)}</strong></li>`).join('');
     return `<div class="tz-tab tabw" data-tab="tab${i + 1}" hidden>
 <section class="tb tb43"><div class="wrap tx"><ul>${li}</ul></div></section>
 <section class="tb tb128"><div class="wrap"><h3>Что входит в стоимость?</h3><div class="tx"><ul>${(x.includes || []).map((y) => `<li>${t(y)}</li>`).join('')}</ul></div></div></section>
