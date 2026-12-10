@@ -30,7 +30,7 @@ export function questCard(q) {
   <span class="qc__tags">${(c.tags || []).map((x) => `<span>${t(x)}</span>`).join('')}</span>
   <span class="qc__t">${t(q.name)}</span>
   <span class="qc__d">${t(c.text)}</span>
-  <span class="qc__go">Подробнее о квесте</span>
+  <span class="qc__go">Узнать больше</span>
 </a>`;
 }
 
@@ -166,9 +166,9 @@ ${story}
 <section class="tb tb60"><div class="wrap"><h2 data-reveal><strong>отзывы наших клиентов</strong></h2></div></section>
 ${reviewsCarousel(ctx)}
 <section class="tb tb60 tbprice"><div class="wrap"><h2 data-reveal><strong>СКОЛЬКО СТОИТ </strong><br/><strong>«${NAME}»?</strong></h2><p class=sub data-reveal>${t(q.price_subtitle)}</p></div></section>
-<section class="tb tbtabs"><div class="qtabs" role="group" aria-label="Для кого квест">${tabBtns}</div></section>
+<section class="tb tbtabs">${tabs.length > 1 ? '<p class="qtabs__hint">Выберите, для кого квест:</p>' : ''}<div class="qtabs" role="group" aria-label="Для кого квест">${tabBtns}</div></section>
 ${tabBodies}
-<section class="slant slant--lead"><div class="wrap lead2"><h2 class="lead2__h" data-reveal>заказать квест <em>«${name}»:</em></h2><div class="lead2__b" data-reveal><form class="form lead2__form" data-lead novalidate><label class="vh" for="l2n">Ваше имя</label><input id="l2n" name="name" placeholder="Ваше имя" autocomplete="name" required><label class="vh" for="l2p">Телефон</label><input id="l2p" name="phone" type="tel" placeholder="+7 (000) 000-00-00" autocomplete="tel" required>${CONSENT}<button class="btn btn--call" type="submit">Отправить</button></form><p class="form__ok" hidden></p></div></div></section>
+<section class="slant slant--lead"><div class="wrap lead2"><h2 class="lead2__h" data-reveal>заказать квест <em>«${name}»:</em></h2><div class="lead2__b" data-reveal><form class="form lead2__form" data-lead novalidate><label class="vh" for="l2n">Ваше имя</label><input id="l2n" name="name" placeholder="Ваше имя" autocomplete="name" required><label class="vh" for="l2p">Телефон</label><input id="l2p" name="phone" type="tel" placeholder="+7 (000) 000-00-00" autocomplete="tel" required>${CONSENT}<button class="btn btn--call" type="submit">Жду звонка</button></form><p class="form__ok" hidden></p></div></div></section>
 </main>`;
 }
 
